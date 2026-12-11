@@ -1,8 +1,8 @@
 // Acuario Azulmar · la pecera 3D
-// Los peces payaso usan un modelo 3D (modelos/pez-payaso.glb) generado con IA; los demás están hechos con código.
+// Los peces payaso y cirujano usan modelos 3D (carpeta modelos/); el amarillo está hecho con código.
 // En todos, el cuerpo ondula al nadar, la boca se abre y salen burbujas.
 // El pez grande del inicio mira hacia el mouse y, si tocas la pecera, sopla burbujas.
-// Si el modelo no carga, los peces payaso se hacen con código y la página sigue igual.
+// Si un modelo no carga, ese pez se hace con código y la página sigue igual.
 
 import * as THREE from "../../vendor/three.module.min.js";
 
@@ -23,13 +23,19 @@ const ESPECIES = {
 };
 
 export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
-  let modelo = null;
-  try {
-    modelo = await cargarModelo(new URL("../modelos/pez-payaso.glb", import.meta.url));
-  } catch (error) {
-    console.warn("Modelo del pez no disponible, se usa el pez hecho con código:", error);
-  }
-  const nuevoPez = (especie) => (especie === "payaso" && modelo ? crearPezModelo(modelo) : crearPez(especie, texEscamas));
+  // Los modelos se descargan a la vez; el que falle se reemplaza por el pez hecho con código
+  const modelos = {};
+  await Promise.all(
+    Object.entries(MODELOS).map(async ([especie, { archivo }]) => {
+      try {
+        modelos[especie] = await cargarModelo(new URL(`../modelos/${archivo}`, import.meta.url));
+      } catch (error) {
+        console.warn(`Modelo ${archivo} no disponible, se usa el pez hecho con código:`, error);
+      }
+    })
+  );
+  const nuevoPez = (especie) =>
+    modelos[especie] ? crearPezModelo(modelos[especie], MODELOS[especie]) : crearPez(especie, texEscamas);
 
   const esTel = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   let aspecto = innerWidth / Math.max(1, innerHeight);
@@ -65,7 +71,7 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
   const cantidad = sinMovimiento ? 5 : esTel ? 6 : 11;
   for (let i = 0; i < cantidad; i++) {
     const r = Math.random();
-    const pez = nuevoPez(r < (modelo ? 0.6 : 0.4) ? "payaso" : r < 0.75 ? "cirujano" : "amarillo");
+    const pez = nuevoPez(r < 0.4 ? "payaso" : r < 0.75 ? "cirujano" : "amarillo");
     reiniciarFondo(pez, true);
     escena.add(pez.grupo);
     peces.push(pez);
@@ -486,26 +492,7 @@ function crearPez(especie, texEscamas) {
     pectorales.push(pivote);
   }
 
-  const ojos = [];
-  // Ojos: globo negro brillante con un aro dorado (el iris) y un punto de luz
-  const matOjo = new THREE.MeshPhysicalMaterial({ color: 0x050505, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
-  const matIris = new THREE.MeshPhysicalMaterial({ color: 0xc8901e, roughness: 0.3, metalness: 0.2, clearcoat: 0.8 });
-  const matBrillo = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const geoOjo = new THREE.SphereGeometry(0.07, 24, 16);
-  const geoIris = new THREE.TorusGeometry(0.056, 0.013, 10, 28);
-  const geoBrillo = new THREE.SphereGeometry(0.012, 8, 6);
-  for (const lado of [1, -1]) {
-    const ojo = new THREE.Group();
-    ojo.position.set(L * 0.66, H * 0.22, lado * 0.205);
-    const iris = new THREE.Mesh(geoIris, matIris);
-    iris.position.z = lado * 0.04;
-    const brillo = new THREE.Mesh(geoBrillo, matBrillo);
-    brillo.position.set(0.02, 0.024, lado * 0.066);
-    ojo.add(new THREE.Mesh(geoOjo, matOjo), iris, brillo);
-    ojo.userData.lado = lado;
-    interno.add(ojo);
-    ojos.push(ojo);
-  }
+  const ojos = agregarOjos(interno, L * 0.66, H * 0.22, 0.205, 1);
 
   // Boca: labio de arriba fijo, mandíbula que gira, y la garganta oscura que se ve al abrir
   const colorCabeza = colorDe(especie, 0.97, 0, new THREE.Color(), new THREE.Color());
@@ -568,40 +555,46 @@ async function cargarModelo(url) {
   mapa.colorSpace = THREE.SRGBColorSpace;
   mapa.anisotropy = 4;
   mapa.needsUpdate = true;
-  return { geo, mapa };
+  // La boca viene en los "extras" del modelo (la pone scripts/inflar_pez.py); si no, la del pez payaso
+  const boca = gltf.nodes?.[0]?.extras?.boca ?? [1.4, 0.095];
+  return { geo, mapa, boca: new THREE.Vector2(boca[0], boca[1]) };
 }
 
-// Zona de la boca en el modelo (la cabeza está en +X): la mandíbula gira hacia abajo sobre este punto
-const BOCA_X = 1.4;
-const BOCA_Y = 0.095;
+// Cada especie con modelo 3D. "ojo" tapa el ojo del modelo cuando sale feo (x, y, z, escala); null = se deja el de la foto.
+// "foto" = modelo inflado desde una foto (scripts/inflar_pez.py): la foto ya trae su luz, así que lleva menos brillo.
+const MODELOS = {
+  payaso: { archivo: "pez-payaso.glb", ojo: [1.2, 0.192, 0.3, 1.05] },
+  cirujano: { archivo: "pez-cirujano.glb", ojo: null, foto: true },
+};
 
-function crearPezModelo({ geo, mapa }) {
-  const uniforms = { uTiempo: { value: Math.random() * 10 }, uAmp: { value: 0.11 }, uBoca: { value: 0 } };
-  const mat = new THREE.MeshPhysicalMaterial({
-    map: mapa,
-    roughness: 0.42,
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.25,
-    sheen: 0.3,
-    sheenColor: new THREE.Color(0xffe2c4),
-    envMapIntensity: 0.85,
-  });
+function crearPezModelo({ geo, mapa, boca }, { ojo, foto }) {
+  const uniforms = {
+    uTiempo: { value: Math.random() * 10 },
+    uAmp: { value: 0.11 },
+    uBoca: { value: 0 },
+    uBocaPos: { value: boca }, // punto sobre el que gira la mandíbula (la cabeza está en +X)
+  };
+  const mat = new THREE.MeshPhysicalMaterial(
+    foto
+      ? { map: mapa, roughness: 0.62, clearcoat: 0.25, clearcoatRoughness: 0.4, envMapIntensity: 0.45 }
+      : { map: mapa, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25, sheen: 0.3, sheenColor: new THREE.Color(0xffe2c4), envMapIntensity: 0.85 }
+  );
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
     sh.vertexShader =
-      "uniform float uTiempo;\nuniform float uAmp;\nuniform float uBoca;\nvarying float vBoca;\n" +
+      "uniform float uTiempo;\nuniform float uAmp;\nuniform float uBoca;\nuniform vec2 uBocaPos;\nvarying float vBoca;\n" +
       sh.vertexShader.replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
         // Mandíbula: la parte de abajo de la punta gira hacia abajo; el labio de arriba sube un poco
-        float punta = smoothstep(${(BOCA_X - 0.04).toFixed(3)}, ${(BOCA_X + 0.08).toFixed(3)}, position.x);
-        float abajo = punta * (1.0 - smoothstep(${(BOCA_Y - 0.04).toFixed(3)}, ${(BOCA_Y + 0.01).toFixed(3)}, position.y)) * smoothstep(-0.45, -0.25, position.y);
-        float arriba = punta * smoothstep(${(BOCA_Y + 0.01).toFixed(3)}, ${(BOCA_Y + 0.06).toFixed(3)}, position.y) * (1.0 - smoothstep(0.32, 0.5, position.y));
+        vec2 rb = position.xy - uBocaPos;
+        float punta = smoothstep(-0.04, 0.08, rb.x);
+        float abajo = punta * (1.0 - smoothstep(-0.04, 0.01, rb.y)) * smoothstep(-0.55, -0.35, rb.y);
+        float arriba = punta * smoothstep(0.01, 0.06, rb.y) * (1.0 - smoothstep(0.22, 0.4, rb.y));
         float ang = -0.65 * uBoca * abajo + 0.2 * uBoca * arriba;
-        vec2 rel = transformed.xy - vec2(${BOCA_X.toFixed(3)}, ${BOCA_Y.toFixed(3)});
-        transformed.xy = vec2(${BOCA_X.toFixed(3)}, ${BOCA_Y.toFixed(3)}) + mat2(cos(ang), sin(ang), -sin(ang), cos(ang)) * rel;
+        transformed.xy = uBocaPos + mat2(cos(ang), sin(ang), -sin(ang), cos(ang)) * (transformed.xy - uBocaPos);
         // La piel que se estira entre los labios es la garganta: se pinta oscura
-        vBoca = uBoca * punta * (1.0 - abajo) * (1.0 - arriba) * step(-0.2, position.y) * step(position.y, 0.3);
+        vBoca = uBoca * punta * (1.0 - abajo) * (1.0 - arriba) * step(-0.3, rb.y) * step(rb.y, 0.2);
         // Nado: una onda que crece hacia la cola
         float cola = clamp((${L.toFixed(2)} - position.x) / ${(2 * L).toFixed(2)}, 0.0, 1.4);
         transformed.z += sin(position.x * 2.1 - uTiempo * 6.5) * uAmp * cola * cola;`
@@ -621,12 +614,39 @@ function crearPezModelo({ geo, mapa }) {
   interno.rotation.y = -Math.PI / 2; // la cabeza (+X) pasa a mirar hacia +Z, para usar lookAt
   interno.scale.setScalar(0.9);
   const marca = new THREE.Object3D(); // de aquí salen las burbujas
-  marca.position.set(L * 1.02, BOCA_Y, 0);
+  marca.position.set(boca.x + 0.25, boca.y, 0);
   interno.add(malla, marca);
+  const ojos = ojo ? agregarOjos(interno, ...ojo) : [];
   const grupo = new THREE.Group();
   grupo.add(interno);
   const fijar = (apertura) => (uniforms.uBoca.value = apertura);
-  return { grupo, uniforms, pectorales: [], ojos: [], boca: { fijar, marca, anim: 0, pendientes: 0, soltadas: 0 } };
+  return { grupo, uniforms, pectorales: [], ojos, boca: { fijar, marca, anim: 0, pendientes: 0, soltadas: 0 } };
+}
+
+// Ojos: globo negro brillante con un aro dorado (el iris) y un punto de luz
+const matOjo = new THREE.MeshPhysicalMaterial({ color: 0x050505, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
+const matIris = new THREE.MeshPhysicalMaterial({ color: 0xc8901e, roughness: 0.3, metalness: 0.2, clearcoat: 0.8 });
+const matBrillo = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const geoOjo = new THREE.SphereGeometry(0.07, 24, 16);
+const geoIris = new THREE.TorusGeometry(0.056, 0.013, 10, 28);
+const geoBrillo = new THREE.SphereGeometry(0.012, 8, 6);
+
+function agregarOjos(interno, x, y, z, escala) {
+  const ojos = [];
+  for (const lado of [1, -1]) {
+    const ojo = new THREE.Group();
+    ojo.position.set(x, y, lado * z);
+    ojo.scale.setScalar(escala);
+    const iris = new THREE.Mesh(geoIris, matIris);
+    iris.position.z = lado * 0.04;
+    const brillo = new THREE.Mesh(geoBrillo, matBrillo);
+    brillo.position.set(0.02, 0.024, lado * 0.066);
+    ojo.add(new THREE.Mesh(geoOjo, matOjo), iris, brillo);
+    ojo.userData.lado = lado;
+    interno.add(ojo);
+    ojos.push(ojo);
+  }
+  return ojos;
 }
 
 // El ojo del lado de atrás se esconde: si no, asoma por el borde cuando el pez gira hacia la cámara
