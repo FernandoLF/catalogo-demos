@@ -81,11 +81,16 @@ Si quieres un acabado más fotográfico, se puede generar un modelo 3D con IA:
 - El pez payaso 3D se generó con **TRELLIS** (Hugging Face, licencia MIT) y se optimizó a `sitio/acuario/modelos/pez-payaso.glb`
   (375 KB: textura JPEG, normales suaves, cabeza hacia +X). Meshy pide plan de pago para descargar.
 
-### Siguiente (opcional): más especies con modelo 3D
+### Más especies: con una sola foto basta
 
-Con la misma receta de TRELLIS (Simplify 0.95, Texture Size 1024), genera:
+No hace falta TRELLIS: una **foto del pez de perfil, con fondo blanco y la cabeza a la izquierda** se convierte en 3D con:
 
-| Archivo | Imagen de entrada (genérala primero con este prompt) |
+```
+python scripts/inflar_pez.py originales/acuario/pez-<especie>.jpg sitio/acuario/modelos/pez-<especie>.glb
+```
+
+y se agrega en `MODELOS` dentro de `sitio/acuario/js/pecera.js`. Ya está hecho el **pez cirujano**.
+
+| Falta | Prompt para la foto |
 |---|---|
-| `originales/acuario/pez-cirujano.glb` | `Realistic blue tang surgeonfish, royal blue body with black palette marking and yellow tail, side profile, fins spread, isolated on plain white background, studio lighting` |
-| `originales/acuario/pez-amarillo.glb` | `Realistic yellow tang fish, bright lemon yellow body, side profile, fins spread, isolated on plain white background, studio lighting` |
+| `originales/acuario/pez-amarillo.jpg` | `Realistic photograph of a yellow tang fish, bright lemon yellow body, perfect side profile with the head pointing left, fins spread, isolated on a pure white background, studio lighting, sharp focus` |
