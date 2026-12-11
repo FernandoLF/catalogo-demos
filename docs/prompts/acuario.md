@@ -89,8 +89,8 @@ No hace falta TRELLIS: una **foto del pez de perfil, con fondo blanco y la cabez
 python scripts/inflar_pez.py originales/acuario/pez-<especie>.jpg sitio/acuario/modelos/pez-<especie>.glb
 ```
 
-y se agrega en `MODELOS` dentro de `sitio/acuario/js/pecera.js`. Ya está hecho el **pez cirujano**.
+y se agrega en `MODELOS` dentro de `sitio/acuario/js/pecera.js`. Ya están hechos el **cirujano**, el **amarillo** y el **betta**.
 
 | Falta | Prompt para la foto |
 |---|---|
-| `originales/acuario/pez-amarillo.jpg` | `Realistic photograph of a yellow tang fish, bright lemon yellow body, perfect side profile with the head pointing left, fins spread, isolated on a pure white background, studio lighting, sharp focus` |
+| ✅ `pez-amarillo` y `pez-betta` hechos | Cualquier otro pez: foto de perfil, cabeza a la izquierda, fondo blanco |

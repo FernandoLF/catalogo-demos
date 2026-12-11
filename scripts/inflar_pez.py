@@ -22,18 +22,23 @@ COLUMNAS = 90  # resolución de la malla a lo largo del pez
 
 
 def mascara(im: Image.Image) -> np.ndarray:
-    """Pez = todo lo que no es el fondo blanco conectado con los bordes."""
+    """Pez = lo que no es blanco. Los huecos blancos grandes (entre aletas) quedan abiertos."""
     a = np.asarray(im.convert("RGB")).astype(np.int16)
     blanco = (a.min(axis=2) > 228) & (np.ptp(a, axis=2) < 30)
-    etiquetas, _ = ndimage.label(blanco)
-    bordes = set(np.unique(np.concatenate([etiquetas[0], etiquetas[-1], etiquetas[:, 0], etiquetas[:, -1]]))) - {0}
-    fondo = np.isin(etiquetas, list(bordes))
-    pez = ndimage.binary_opening(~fondo, iterations=2)
+    pez = ndimage.binary_opening(~blanco, iterations=2)
     etiquetas, n = ndimage.label(pez)
     if n == 0:
         sys.exit("No se encontró el pez: ¿la foto tiene fondo blanco?")
     tamanos = ndimage.sum(pez, etiquetas, range(1, n + 1))
-    return ndimage.binary_fill_holes(etiquetas == (int(np.argmax(tamanos)) + 1))
+    pez = etiquetas == (int(np.argmax(tamanos)) + 1)
+    # Huecos: los chiquitos (brillos blancos de la foto) se rellenan; los grandes (el espacio entre
+    # una aleta y el cuerpo) se dejan abiertos, para que no salga una mancha blanca
+    huecos, n = ndimage.label(ndimage.binary_fill_holes(pez) & ~pez)
+    if n:
+        areas = ndimage.sum(np.ones_like(pez), huecos, range(1, n + 1))
+        chicos = [k + 1 for k, a in enumerate(areas) if a < pez.sum() * 0.0015]
+        pez |= np.isin(huecos, chicos)
+    return pez
 
 
 def textura(im: Image.Image, pez: np.ndarray) -> bytes:
