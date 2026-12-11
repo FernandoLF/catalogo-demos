@@ -94,7 +94,7 @@ async function cargarPecera() {
   if (!canvas || ahorro || !soportaWebGL()) return;
   try {
     const { iniciarPecera } = await import("./pecera.js");
-    iniciarPecera(canvas, { sinMovimiento });
+    await iniciarPecera(canvas, { sinMovimiento });
   } catch (error) {
     // Si la pecera falla, la página sigue funcionando con el fondo de agua en CSS
     console.warn("Pecera 3D no disponible:", error);

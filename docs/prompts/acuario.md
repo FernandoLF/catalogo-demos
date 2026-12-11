@@ -74,3 +74,18 @@ Si quieres un acabado más fotográfico, se puede generar un modelo 3D con IA:
    ```
 3. Descárgalo en formato **GLB**, que pese **menos de 5 MB**, y guárdalo como `originales/acuario/pez.glb`.
 4. Yo le pongo el nado y la boca que se abre con el mismo truco que hoy: deformar la mandíbula en el shader.
+
+### Estado
+
+- Las 6 imágenes ya están en la página (convertidas a `.webp` en `sitio/acuario/img/`).
+- El pez payaso 3D se generó con **TRELLIS** (Hugging Face, licencia MIT) y se optimizó a `sitio/acuario/modelos/pez-payaso.glb`
+  (375 KB: textura JPEG, normales suaves, cabeza hacia +X). Meshy pide plan de pago para descargar.
+
+### Siguiente (opcional): más especies con modelo 3D
+
+Con la misma receta de TRELLIS (Simplify 0.95, Texture Size 1024), genera:
+
+| Archivo | Imagen de entrada (genérala primero con este prompt) |
+|---|---|
+| `originales/acuario/pez-cirujano.glb` | `Realistic blue tang surgeonfish, royal blue body with black palette marking and yellow tail, side profile, fins spread, isolated on plain white background, studio lighting` |
+| `originales/acuario/pez-amarillo.glb` | `Realistic yellow tang fish, bright lemon yellow body, side profile, fins spread, isolated on plain white background, studio lighting` |

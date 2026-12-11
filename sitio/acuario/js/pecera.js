@@ -1,6 +1,8 @@
 // Acuario Azulmar · la pecera 3D
-// Peces hechos con código (Three.js): el cuerpo ondula al nadar, la mandíbula se abre y salen burbujas.
+// Los peces payaso usan un modelo 3D (modelos/pez-payaso.glb) generado con IA; los demás están hechos con código.
+// En todos, el cuerpo ondula al nadar, la boca se abre y salen burbujas.
 // El pez grande del inicio mira hacia el mouse y, si tocas la pecera, sopla burbujas.
+// Si el modelo no carga, los peces payaso se hacen con código y la página sigue igual.
 
 import * as THREE from "../../vendor/three.module.min.js";
 
@@ -20,7 +22,15 @@ const ESPECIES = {
   amarillo: { cuerpo: 0xffcf0d, lomo: 0xf0b400, vientre: 0xfff27a, aleta: 0xffd21a, cola: 0xffd21a, espina: true },
 };
 
-export function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
+export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
+  let modelo = null;
+  try {
+    modelo = await cargarModelo(new URL("../modelos/pez-payaso.glb", import.meta.url));
+  } catch (error) {
+    console.warn("Modelo del pez no disponible, se usa el pez hecho con código:", error);
+  }
+  const nuevoPez = (especie) => (especie === "payaso" && modelo ? crearPezModelo(modelo) : crearPez(especie, texEscamas));
+
   const esTel = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   let aspecto = innerWidth / Math.max(1, innerHeight);
 
@@ -55,12 +65,12 @@ export function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
   const cantidad = sinMovimiento ? 5 : esTel ? 6 : 11;
   for (let i = 0; i < cantidad; i++) {
     const r = Math.random();
-    const pez = crearPez(r < 0.4 ? "payaso" : r < 0.75 ? "cirujano" : "amarillo", texEscamas);
+    const pez = nuevoPez(r < (modelo ? 0.6 : 0.4) ? "payaso" : r < 0.75 ? "cirujano" : "amarillo");
     reiniciarFondo(pez, true);
     escena.add(pez.grupo);
     peces.push(pez);
   }
-  const heroe = crearPez("payaso", texEscamas);
+  const heroe = nuevoPez("payaso");
   heroe.esHeroe = true;
   const ancla = document.querySelector(".hero__ancla");
   heroe.uniforms.uAmp.value = 0.07;
@@ -160,7 +170,7 @@ export function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     if (b.anim <= 0) return;
     b.anim += dt / 1.1;
     const apertura = Math.sin(Math.min(1, b.anim) * Math.PI);
-    b.pivote.rotation.z = -0.62 * apertura;
+    b.fijar(apertura);
     // Las burbujas salen mientras la boca está abierta
     const debe = Math.floor(THREE.MathUtils.clamp((b.anim - 0.25) / 0.5, 0, 1) * b.pendientes);
     while (b.soltadas < debe) {
@@ -174,7 +184,7 @@ export function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     }
     if (b.anim >= 1) {
       b.anim = 0;
-      b.pivote.rotation.z = 0;
+      b.fijar(0);
     }
   }
 
@@ -519,7 +529,104 @@ function crearPez(especie, texEscamas) {
 
   const grupo = new THREE.Group();
   grupo.add(interno);
-  return { grupo, uniforms, pectorales, ojos, boca: { pivote, marca, anim: 0, pendientes: 0, soltadas: 0 } };
+  const fijar = (apertura) => (pivote.rotation.z = -0.62 * apertura);
+  return { grupo, uniforms, pectorales, ojos, boca: { fijar, marca, anim: 0, pendientes: 0, soltadas: 0 } };
+}
+
+// =====================================================================
+// Pez con el modelo 3D generado con IA
+// =====================================================================
+
+// Lee el .glb a mano: es un solo objeto con posiciones, normales, UV y una textura JPEG.
+// Así no hace falta traer el cargador completo de Three.js.
+async function cargarModelo(url) {
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const buf = await resp.arrayBuffer();
+  const vista = new DataView(buf);
+  if (vista.getUint32(0, true) !== 0x46546c67) throw new Error("No es un archivo glb");
+  const largoJson = vista.getUint32(12, true);
+  const gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, largoJson)));
+  const inicioBin = 20 + largoJson + 8;
+  const bytesDe = (indiceVista) => {
+    const v = gltf.bufferViews[indiceVista];
+    return buf.slice(inicioBin + (v.byteOffset || 0), inicioBin + (v.byteOffset || 0) + v.byteLength);
+  };
+  const acceso = (i, Tipo) => new Tipo(bytesDe(gltf.accessors[i].bufferView));
+
+  const prim = gltf.meshes?.[0]?.primitives?.[0];
+  if (!prim) throw new Error("El modelo no trae geometría");
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(acceso(prim.attributes.POSITION, Float32Array), 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(acceso(prim.attributes.NORMAL, Float32Array), 3));
+  geo.setAttribute("uv", new THREE.BufferAttribute(acceso(prim.attributes.TEXCOORD_0, Float32Array), 2));
+  geo.setIndex(new THREE.BufferAttribute(acceso(prim.indices, Uint32Array), 1));
+
+  const imagen = gltf.images[0];
+  const mapa = new THREE.Texture(await createImageBitmap(new Blob([bytesDe(imagen.bufferView)], { type: imagen.mimeType })));
+  mapa.flipY = false; // en glTF la textura ya viene orientada
+  mapa.colorSpace = THREE.SRGBColorSpace;
+  mapa.anisotropy = 4;
+  mapa.needsUpdate = true;
+  return { geo, mapa };
+}
+
+// Zona de la boca en el modelo (la cabeza está en +X): la mandíbula gira hacia abajo sobre este punto
+const BOCA_X = 1.4;
+const BOCA_Y = 0.095;
+
+function crearPezModelo({ geo, mapa }) {
+  const uniforms = { uTiempo: { value: Math.random() * 10 }, uAmp: { value: 0.11 }, uBoca: { value: 0 } };
+  const mat = new THREE.MeshPhysicalMaterial({
+    map: mapa,
+    roughness: 0.42,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.25,
+    sheen: 0.3,
+    sheenColor: new THREE.Color(0xffe2c4),
+    envMapIntensity: 0.85,
+  });
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniforms);
+    sh.vertexShader =
+      "uniform float uTiempo;\nuniform float uAmp;\nuniform float uBoca;\nvarying float vBoca;\n" +
+      sh.vertexShader.replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+        // Mandíbula: la parte de abajo de la punta gira hacia abajo; el labio de arriba sube un poco
+        float punta = smoothstep(${(BOCA_X - 0.04).toFixed(3)}, ${(BOCA_X + 0.08).toFixed(3)}, position.x);
+        float abajo = punta * (1.0 - smoothstep(${(BOCA_Y - 0.04).toFixed(3)}, ${(BOCA_Y + 0.01).toFixed(3)}, position.y)) * smoothstep(-0.45, -0.25, position.y);
+        float arriba = punta * smoothstep(${(BOCA_Y + 0.01).toFixed(3)}, ${(BOCA_Y + 0.06).toFixed(3)}, position.y) * (1.0 - smoothstep(0.32, 0.5, position.y));
+        float ang = -0.65 * uBoca * abajo + 0.2 * uBoca * arriba;
+        vec2 rel = transformed.xy - vec2(${BOCA_X.toFixed(3)}, ${BOCA_Y.toFixed(3)});
+        transformed.xy = vec2(${BOCA_X.toFixed(3)}, ${BOCA_Y.toFixed(3)}) + mat2(cos(ang), sin(ang), -sin(ang), cos(ang)) * rel;
+        // La piel que se estira entre los labios es la garganta: se pinta oscura
+        vBoca = uBoca * punta * (1.0 - abajo) * (1.0 - arriba) * step(-0.2, position.y) * step(position.y, 0.3);
+        // Nado: una onda que crece hacia la cola
+        float cola = clamp((${L.toFixed(2)} - position.x) / ${(2 * L).toFixed(2)}, 0.0, 1.4);
+        transformed.z += sin(position.x * 2.1 - uTiempo * 6.5) * uAmp * cola * cola;`
+      );
+    sh.fragmentShader =
+      "varying float vBoca;\n" +
+      sh.fragmentShader.replace(
+        "#include <map_fragment>",
+        `#include <map_fragment>
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.09, 0.01, 0.01), clamp(vBoca * 1.6, 0.0, 0.92));`
+      );
+  };
+  mat.customProgramCacheKey = () => "pez-modelo";
+
+  const malla = new THREE.Mesh(geo, mat);
+  const interno = new THREE.Group();
+  interno.rotation.y = -Math.PI / 2; // la cabeza (+X) pasa a mirar hacia +Z, para usar lookAt
+  interno.scale.setScalar(0.9);
+  const marca = new THREE.Object3D(); // de aquí salen las burbujas
+  marca.position.set(L * 1.02, BOCA_Y, 0);
+  interno.add(malla, marca);
+  const grupo = new THREE.Group();
+  grupo.add(interno);
+  const fijar = (apertura) => (uniforms.uBoca.value = apertura);
+  return { grupo, uniforms, pectorales: [], ojos: [], boca: { fijar, marca, anim: 0, pendientes: 0, soltadas: 0 } };
 }
 
 // El ojo del lado de atrás se esconde: si no, asoma por el borde cuando el pez gira hacia la cámara
