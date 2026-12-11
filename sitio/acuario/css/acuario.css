@@ -41,7 +41,14 @@ p { margin: 0 0 1em; color: var(--suave); }
     color-mix(in oklab, #07507f, #010409 calc(var(--prof) * 100%)) 55%,
     color-mix(in oklab, #032844, #000206 calc(var(--prof) * 100%)) 100%);
 }
-.oceano__rayos, .oceano__causticas { position: absolute; inset: 0; pointer-events: none; }
+.oceano__rayos, .oceano__causticas, .oceano__foto { position: absolute; inset: 0; pointer-events: none; }
+/* Foto de la superficie: se ve arriba y se apaga al bajar */
+.oceano__foto {
+  background: url("../img/fondo-superficie-1600.webp") center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  opacity: calc(0.85 - var(--prof) * 3);
+}
 .oceano__rayos {
   inset: -10% -20% 20%;
   background: repeating-linear-gradient(100deg, transparent 0 70px, rgba(200, 245, 255, 0.07) 95px, transparent 150px, rgba(200, 245, 255, 0.04) 190px, transparent 240px);
@@ -148,8 +155,10 @@ p { margin: 0 0 1em; color: var(--suave); }
 .mundo:hover { transform: translateY(-8px); border-color: rgba(63, 224, 255, 0.5); }
 .mundo h3, .mundo p, .mundo__prof { margin-inline: 8px; }
 .mundo__imagen { aspect-ratio: 4 / 5; border-radius: 16px; margin-bottom: 18px; background-size: cover; background-position: center; position: relative; overflow: hidden; }
+.mundo__imagen img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.mundo:hover .mundo__imagen img { transform: scale(1.06); }
 .mundo__imagen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(2, 15, 30, 0.55)); }
-/* Mientras llegan las fotos generadas con IA, cada mundo lleva un degradado con su color */
+/* Mientras carga la foto, cada mundo muestra un degradado con su color */
 .mundo__imagen--arrecife { background-image: radial-gradient(circle at 30% 80%, #ff8a5c 0 12%, transparent 30%), radial-gradient(circle at 75% 85%, #ff5fa2 0 10%, transparent 28%), linear-gradient(180deg, #31c4e8, #0a5f8f); }
 .mundo__imagen--abierto { background-image: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.35), transparent 45%), linear-gradient(180deg, #1b7fb8, #06345a); }
 .mundo__imagen--medusas { background-image: radial-gradient(circle at 40% 35%, rgba(255, 140, 220, 0.75), transparent 22%), radial-gradient(circle at 65% 60%, rgba(140, 160, 255, 0.7), transparent 20%), linear-gradient(180deg, #1a1450, #05061a); }
@@ -237,6 +246,7 @@ p { margin: 0 0 1em; color: var(--suave); }
   .profundimetro__zona { display: none; }
 }
 @media (max-width: 640px) {
+  .oceano__foto { background-image: url("../img/fondo-superficie-900.webp"); }
   .hero { padding-top: 40px; min-height: auto; padding-bottom: 10px; }
   /* En teléfono el pez va primero, arriba del título */
   .hero__ancla { position: relative; inset: auto; order: -1; width: 100%; height: 210px; margin-bottom: 8px; }

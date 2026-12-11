@@ -10,6 +10,13 @@
   <meta property="og:locale" content="es_LA" />
   <meta property="og:title" content="Acuario Azulmar · Demo KódIA" />
   <meta property="og:description" content="Una landing page que se vive como una pecera: peces en 3D, burbujas y un descenso a 200 metros." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/acuario/" />
+  <meta property="og:image" content="https://catalogo-demos.pages.dev/acuario/img/compartir.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pez payaso soltando burbujas sobre un arrecife de coral" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/acuario/" />
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +27,7 @@
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <div class="oceano" aria-hidden="true"><span class="oceano__rayos"></span><span class="oceano__causticas"></span></div>
+  <div class="oceano" aria-hidden="true"><span class="oceano__foto"></span><span class="oceano__rayos"></span><span class="oceano__causticas"></span></div>
   <canvas class="pecera" aria-hidden="true"></canvas>
 
   <aside class="profundimetro" aria-hidden="true">
@@ -84,25 +91,25 @@
       </header>
       <div class="mundos">
         <article class="mundo vidrio revelar">
-          <div class="mundo__imagen mundo__imagen--arrecife" role="img" aria-label="Arrecife de coral de colores"></div>
+          <div class="mundo__imagen mundo__imagen--arrecife"><img src="img/mundo-arrecife-480.webp" srcset="img/mundo-arrecife-480.webp 480w, img/mundo-arrecife-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 290px" width="480" height="600" loading="lazy" decoding="async" alt="Túnel de vidrio bajo un arrecife de coral con peces payaso y cirujanos" /></div>
           <span class="mundo__prof">0 – 30 m</span>
           <h3>Arrecife de coral</h3>
           <p>Peces payaso, cirujanos y corales vivos en el túnel de vidrio de 25 metros.</p>
         </article>
         <article class="mundo vidrio revelar">
-          <div class="mundo__imagen mundo__imagen--abierto" role="img" aria-label="Cardumen en mar abierto"></div>
+          <div class="mundo__imagen mundo__imagen--abierto"><img src="img/mundo-abierto-480.webp" srcset="img/mundo-abierto-480.webp 480w, img/mundo-abierto-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 290px" width="480" height="600" loading="lazy" decoding="async" alt="Cardumen de sardinas en mar abierto con un tiburón y una manta raya" /></div>
           <span class="mundo__prof">30 – 80 m</span>
           <h3>Mar abierto</h3>
           <p>Tiburones, rayas y un cardumen de 2,000 sardinas que se mueve como una sola ola.</p>
         </article>
         <article class="mundo vidrio revelar">
-          <div class="mundo__imagen mundo__imagen--medusas" role="img" aria-label="Medusas iluminadas"></div>
+          <div class="mundo__imagen mundo__imagen--medusas"><img src="img/mundo-medusas-480.webp" srcset="img/mundo-medusas-480.webp 480w, img/mundo-medusas-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 290px" width="480" height="600" loading="lazy" decoding="async" alt="Medusas que brillan en rosa y violeta en la oscuridad" /></div>
           <span class="mundo__prof">80 – 200 m</span>
           <h3>Sala de medusas</h3>
           <p>Medusas que brillan en la oscuridad, con música y luces que cambian con su movimiento.</p>
         </article>
         <article class="mundo vidrio revelar">
-          <div class="mundo__imagen mundo__imagen--abismo" role="img" aria-label="Criaturas bioluminiscentes del abismo"></div>
+          <div class="mundo__imagen mundo__imagen--abismo"><img src="img/mundo-abismo-480.webp" srcset="img/mundo-abismo-480.webp 480w, img/mundo-abismo-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 290px" width="480" height="600" loading="lazy" decoding="async" alt="Pez abisal con su señuelo de luz entre criaturas bioluminiscentes" /></div>
           <span class="mundo__prof">200 m +</span>
           <h3>El abismo</h3>
           <p>Criaturas que fabrican su propia luz. La sala más oscura y sorprendente del acuario.</p>
