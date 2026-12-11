@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acuario Azulmar | Sumérgete sin mojarte · Demo KódIA</title>
+  <meta name="description" content="Acuario Azulmar, demostración de KódIA: una landing page inmersiva que se vive como una pecera, con peces en 3D, burbujas y un recorrido a 200 metros de profundidad." />
+  <meta name="theme-color" content="#04263f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Acuario Azulmar · Demo KódIA" />
+  <meta property="og:description" content="Una landing page que se vive como una pecera: peces en 3D, burbujas y un descenso a 200 metros." />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/acuario.css" />
+  <script type="module" src="js/acuario.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="oceano" aria-hidden="true"><span class="oceano__rayos"></span><span class="oceano__causticas"></span></div>
+  <canvas class="pecera" aria-hidden="true"></canvas>
+
+  <aside class="profundimetro" aria-hidden="true">
+    <span class="profundimetro__valor"><b data-metros>0</b> m</span>
+    <span class="profundimetro__pista"><span class="profundimetro__marca"></span></span>
+    <span class="profundimetro__zona" data-zona>Superficie</span>
+  </aside>
+
+  <header class="barra">
+    <nav class="barra__nav contenedor" aria-label="Principal">
+      <a class="logo" href="#inicio" aria-label="Acuario Azulmar, inicio">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20c5-8 14-11 22-7l6-5v24l-6-5c-8 4-17 1-22-7z" /><circle cx="14" cy="18" r="2" /></svg>
+        <span class="logo__texto">Azul<span>mar</span></span>
+      </a>
+      <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <ul class="barra__enlaces" id="menu-principal">
+        <li><a href="#mundos">Mundos</a></li>
+        <li><a href="#experiencias">Experiencias</a></li>
+        <li><a href="#boletos">Boletos</a></li>
+        <li><a href="#visitanos">Visítanos</a></li>
+      </ul>
+      <a class="boton boton--brillo barra__cta" href="#boletos">Comprar boletos</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero contenedor" id="inicio" data-zona="Superficie">
+      <div class="hero__texto">
+        <span class="etiqueta">🫧 Un océano en el corazón de la ciudad</span>
+        <h1>Sumérgete.<br />Descubre.<br /><span class="degradado">Protege el mar.</span></h1>
+        <p class="hero__lead">Más de 120 especies, un túnel bajo el arrecife y un descenso hasta el abismo. Una aventura para toda la familia, sin mojarte.</p>
+        <div class="hero__botones">
+          <a class="boton boton--brillo" href="#boletos">Comprar boletos <span aria-hidden="true">→</span></a>
+          <a class="boton boton--vidrio" href="#mundos"><span class="boton__play" aria-hidden="true">▶</span> Iniciar el descenso</a>
+        </div>
+        <ul class="hero__chips">
+          <li class="vidrio"><span aria-hidden="true">🐢</span><div><b>Rescate marino</b><small>Programa de tortugas</small></div></li>
+          <li class="vidrio"><span aria-hidden="true">⏱️</span><div><b>90 minutos</b><small>Recorrido completo</small></div></li>
+          <li class="vidrio"><span aria-hidden="true">♿</span><div><b>Accesible</b><small>Todo el recorrido</small></div></li>
+        </ul>
+      </div>
+      <div class="hero__ancla" aria-hidden="true"><p class="hero__pista">Toca la pecera y el pez soltará burbujas</p></div>
+    </section>
+
+    <section class="cifras contenedor" aria-label="El acuario en cifras">
+      <dl class="cifras__barra vidrio">
+        <div><dt>Especies</dt><dd data-contar="120">120+</dd></div>
+        <div><dt>Litros de agua</dt><dd data-contar="2.5" data-sufijo=" M">2.5 M</dd></div>
+        <div><dt>Visitantes al año</dt><dd data-contar="85" data-sufijo=" mil">85 mil</dd></div>
+        <div><dt>Calificación</dt><dd>4.9 <span aria-hidden="true">★</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="seccion contenedor" id="mundos" data-zona="Arrecife">
+      <header class="seccion__cabeza revelar">
+        <span class="etiqueta">0 – 200 m</span>
+        <h2>Cuatro mundos <span class="degradado">bajo el agua</span></h2>
+        <p>Cada sala te lleva más profundo. Mira el profundímetro: mientras bajas, el agua cambia de color, como en el océano de verdad.</p>
+      </header>
+      <div class="mundos">
+        <article class="mundo vidrio revelar">
+          <div class="mundo__imagen mundo__imagen--arrecife" role="img" aria-label="Arrecife de coral de colores"></div>
+          <span class="mundo__prof">0 – 30 m</span>
+          <h3>Arrecife de coral</h3>
+          <p>Peces payaso, cirujanos y corales vivos en el túnel de vidrio de 25 metros.</p>
+        </article>
+        <article class="mundo vidrio revelar">
+          <div class="mundo__imagen mundo__imagen--abierto" role="img" aria-label="Cardumen en mar abierto"></div>
+          <span class="mundo__prof">30 – 80 m</span>
+          <h3>Mar abierto</h3>
+          <p>Tiburones, rayas y un cardumen de 2,000 sardinas que se mueve como una sola ola.</p>
+        </article>
+        <article class="mundo vidrio revelar">
+          <div class="mundo__imagen mundo__imagen--medusas" role="img" aria-label="Medusas iluminadas"></div>
+          <span class="mundo__prof">80 – 200 m</span>
+          <h3>Sala de medusas</h3>
+          <p>Medusas que brillan en la oscuridad, con música y luces que cambian con su movimiento.</p>
+        </article>
+        <article class="mundo vidrio revelar">
+          <div class="mundo__imagen mundo__imagen--abismo" role="img" aria-label="Criaturas bioluminiscentes del abismo"></div>
+          <span class="mundo__prof">200 m +</span>
+          <h3>El abismo</h3>
+          <p>Criaturas que fabrican su propia luz. La sala más oscura y sorprendente del acuario.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="experiencias" data-zona="Mar abierto">
+      <header class="seccion__cabeza revelar">
+        <span class="etiqueta">Todos los días</span>
+        <h2>Experiencias que <span class="degradado">no se olvidan</span></h2>
+      </header>
+      <ol class="agenda">
+        <li class="vidrio revelar"><time datetime="10:30">10:30</time><div><h3>Alimentación de rayas</h3><p>Mira de cerca cómo comen y aprende a distinguirlas.</p></div><span class="agenda__tag">Gratis con tu boleto</span></li>
+        <li class="vidrio revelar"><time datetime="12:00">12:00</time><div><h3>Charla con biólogos</h3><p>Pregunta todo lo que quieras sobre el océano y su cuidado.</p></div><span class="agenda__tag">Gratis con tu boleto</span></li>
+        <li class="vidrio revelar"><time datetime="15:00">15:00</time><div><h3>Piscina de contacto</h3><p>Toca estrellas de mar y erizos con la guía de un experto.</p></div><span class="agenda__tag">Niños desde 4 años</span></li>
+        <li class="vidrio revelar"><time datetime="17:30">17:30</time><div><h3>Noche de medusas</h3><p>La sala de medusas con luces especiales, solo los viernes.</p></div><span class="agenda__tag agenda__tag--brillo">Viernes</span></li>
+      </ol>
+    </section>
+
+    <section class="seccion contenedor" id="boletos" data-zona="Medusas">
+      <header class="seccion__cabeza revelar">
+        <span class="etiqueta">Boletos</span>
+        <h2>Elige tu <span class="degradado">inmersión</span></h2>
+        <p>Compra en línea y entra directo, sin hacer fila.</p>
+      </header>
+      <div class="boletos">
+        <article class="boleto revelar">
+          <h3>Niños</h3><p class="boleto__edad">3 a 12 años</p>
+          <p class="boleto__precio"><small>Q</small>60</p>
+          <ul><li>Recorrido completo</li><li>Experiencias del día</li><li>Menores de 3 entran gratis</li></ul>
+          <button class="boton boton--vidrio" type="button" data-demo>Comprar</button>
+        </article>
+        <article class="boleto boleto--destacado revelar">
+          <span class="boleto__cinta">Más vendido</span>
+          <h3>Familiar</h3><p class="boleto__edad">2 adultos + 2 niños</p>
+          <p class="boleto__precio"><small>Q</small>280</p>
+          <ul><li>Todo lo del boleto general</li><li>Foto familiar en el túnel</li><li>Ahorras Q30</li></ul>
+          <button class="boton boton--brillo" type="button" data-demo>Comprar</button>
+        </article>
+        <article class="boleto revelar">
+          <h3>Adultos</h3><p class="boleto__edad">13 años en adelante</p>
+          <p class="boleto__precio"><small>Q</small>95</p>
+          <ul><li>Recorrido completo</li><li>Experiencias del día</li><li>Descuento para estudiantes</li></ul>
+          <button class="boton boton--vidrio" type="button" data-demo>Comprar</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="visitanos" data-zona="Abismo">
+      <div class="visita vidrio revelar">
+        <div>
+          <span class="etiqueta">Visítanos</span>
+          <h2>Te esperamos <span class="degradado">en la superficie</span></h2>
+          <p>Zona 10, Ciudad de Guatemala. Parqueo propio y acceso para sillas de ruedas.</p>
+          <a class="boton boton--brillo" href="#boletos">Reservar mi visita</a>
+        </div>
+        <table class="horario">
+          <caption>Horario</caption>
+          <tbody>
+            <tr><th scope="row">Martes a viernes</th><td>9:00 – 18:00</td></tr>
+            <tr><th scope="row">Sábado y domingo</th><td>9:00 – 20:00</td></tr>
+            <tr><th scope="row">Lunes</th><td>Cerrado por mantenimiento</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie contenedor">
+    <p><b>Sitio de demostración.</b> Acuario Azulmar es un negocio ficticio creado para mostrar lo que se puede construir.</p>
+    <p>Diseñado y programado por <a href="https://fernandolf.github.io/kodia/" target="_blank" rel="noopener">KódIA</a> · <a href="../index.html">Ver más demos</a></p>
+  </footer>
+
+  <dialog class="aviso" id="aviso-demo" aria-labelledby="aviso-titulo">
+    <h2 id="aviso-titulo">🫧 Esto es una demostración</h2>
+    <p>En el sitio real, aquí el visitante paga su boleto en línea y lo recibe en su correo con un código QR.</p>
+    <form method="dialog"><button class="boton boton--brillo" type="submit">Entendido</button></form>
+  </dialog>
+</body>
+</html>
