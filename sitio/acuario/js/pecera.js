@@ -486,26 +486,7 @@ function crearPez(especie, texEscamas) {
     pectorales.push(pivote);
   }
 
-  const ojos = [];
-  // Ojos: globo negro brillante con un aro dorado (el iris) y un punto de luz
-  const matOjo = new THREE.MeshPhysicalMaterial({ color: 0x050505, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
-  const matIris = new THREE.MeshPhysicalMaterial({ color: 0xc8901e, roughness: 0.3, metalness: 0.2, clearcoat: 0.8 });
-  const matBrillo = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const geoOjo = new THREE.SphereGeometry(0.07, 24, 16);
-  const geoIris = new THREE.TorusGeometry(0.056, 0.013, 10, 28);
-  const geoBrillo = new THREE.SphereGeometry(0.012, 8, 6);
-  for (const lado of [1, -1]) {
-    const ojo = new THREE.Group();
-    ojo.position.set(L * 0.66, H * 0.22, lado * 0.205);
-    const iris = new THREE.Mesh(geoIris, matIris);
-    iris.position.z = lado * 0.04;
-    const brillo = new THREE.Mesh(geoBrillo, matBrillo);
-    brillo.position.set(0.02, 0.024, lado * 0.066);
-    ojo.add(new THREE.Mesh(geoOjo, matOjo), iris, brillo);
-    ojo.userData.lado = lado;
-    interno.add(ojo);
-    ojos.push(ojo);
-  }
+  const ojos = agregarOjos(interno, L * 0.66, H * 0.22, 0.205, 1);
 
   // Boca: labio de arriba fijo, mandíbula que gira, y la garganta oscura que se ve al abrir
   const colorCabeza = colorDe(especie, 0.97, 0, new THREE.Color(), new THREE.Color());
@@ -623,10 +604,38 @@ function crearPezModelo({ geo, mapa }) {
   const marca = new THREE.Object3D(); // de aquí salen las burbujas
   marca.position.set(L * 1.02, BOCA_Y, 0);
   interno.add(malla, marca);
+  // El modelo trae el ojo como un hueco gris: se le pone encima el mismo ojo brillante de los otros peces
+  const ojos = agregarOjos(interno, 1.2, 0.192, 0.3, 1.05);
   const grupo = new THREE.Group();
   grupo.add(interno);
   const fijar = (apertura) => (uniforms.uBoca.value = apertura);
-  return { grupo, uniforms, pectorales: [], ojos: [], boca: { fijar, marca, anim: 0, pendientes: 0, soltadas: 0 } };
+  return { grupo, uniforms, pectorales: [], ojos, boca: { fijar, marca, anim: 0, pendientes: 0, soltadas: 0 } };
+}
+
+// Ojos: globo negro brillante con un aro dorado (el iris) y un punto de luz
+const matOjo = new THREE.MeshPhysicalMaterial({ color: 0x050505, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 });
+const matIris = new THREE.MeshPhysicalMaterial({ color: 0xc8901e, roughness: 0.3, metalness: 0.2, clearcoat: 0.8 });
+const matBrillo = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const geoOjo = new THREE.SphereGeometry(0.07, 24, 16);
+const geoIris = new THREE.TorusGeometry(0.056, 0.013, 10, 28);
+const geoBrillo = new THREE.SphereGeometry(0.012, 8, 6);
+
+function agregarOjos(interno, x, y, z, escala) {
+  const ojos = [];
+  for (const lado of [1, -1]) {
+    const ojo = new THREE.Group();
+    ojo.position.set(x, y, lado * z);
+    ojo.scale.setScalar(escala);
+    const iris = new THREE.Mesh(geoIris, matIris);
+    iris.position.z = lado * 0.04;
+    const brillo = new THREE.Mesh(geoBrillo, matBrillo);
+    brillo.position.set(0.02, 0.024, lado * 0.066);
+    ojo.add(new THREE.Mesh(geoOjo, matOjo), iris, brillo);
+    ojo.userData.lado = lado;
+    interno.add(ojo);
+    ojos.push(ojo);
+  }
+  return ojos;
 }
 
 // El ojo del lado de atrás se esconde: si no, asoma por el borde cuando el pez gira hacia la cámara
