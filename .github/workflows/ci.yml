@@ -1,0 +1,69 @@
+# CI del catálogo: corre en cada PR y en cada push a develop, qa y main.
+# El despliegue lo hace Cloudflare Pages solo (develop y qa = vista previa, main = producción),
+# y como las tres ramas solo aceptan PR con este CI en verde, nada sin revisar llega a ningún ambiente.
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, qa, main]
+  push:
+    branches: [develop, qa, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flujo-de-ramas:
+    name: Flujo de ramas
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: main solo recibe de qa, y qa solo de develop
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          if [ "$BASE" = "main" ] && [ "$HEAD" != "qa" ]; then
+            echo "::error::A main (producción) solo se llega desde qa. Este PR viene de '$HEAD'."; exit 1
+          fi
+          if [ "$BASE" = "qa" ] && [ "$HEAD" != "develop" ]; then
+            echo "::error::A qa solo se llega desde develop. Este PR viene de '$HEAD'."; exit 1
+          fi
+          echo "Flujo correcto: $HEAD -> $BASE"
+
+  revisar:
+    name: Revisar sitio
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Seguridad y SEO de cada página
+        run: python scripts/revisar_sitio.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: HTML válido
+        run: npx --yes html-validate@9 "sitio/**/*.html"
+
+      - name: Enlaces y archivos que no existen
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir "${{ github.workspace }}/sitio" "sitio/**/*.html"
+          fail: true
+
+      - name: Secretos subidos por error
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
