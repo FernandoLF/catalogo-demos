@@ -1,5 +1,5 @@
 // Acuario Azulmar · la pecera 3D
-// Los peces payaso y cirujano usan modelos 3D (carpeta modelos/); el amarillo está hecho con código.
+// Los peces usan modelos 3D (carpeta modelos/): el payaso salió de TRELLIS y los demás de una foto (scripts/inflar_pez.py).
 // En todos, el cuerpo ondula al nadar, la boca se abre y salen burbujas.
 // El pez grande del inicio mira hacia el mouse y, si tocas la pecera, sopla burbujas.
 // Si un modelo no carga, ese pez se hace con código y la página sigue igual.
@@ -71,7 +71,9 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
   const cantidad = sinMovimiento ? 5 : esTel ? 6 : 11;
   for (let i = 0; i < cantidad; i++) {
     const r = Math.random();
-    const pez = nuevoPez(r < 0.4 ? "payaso" : r < 0.75 ? "cirujano" : "amarillo");
+    // El betta solo existe como modelo: si no carga, sale un pez amarillo hecho con código
+    const especie = r < 0.35 ? "payaso" : r < 0.6 ? "cirujano" : r < 0.85 ? "amarillo" : "betta";
+    const pez = nuevoPez(especie === "betta" && !modelos.betta ? "amarillo" : especie);
     reiniciarFondo(pez, true);
     escena.add(pez.grupo);
     peces.push(pez);
@@ -565,6 +567,8 @@ async function cargarModelo(url) {
 const MODELOS = {
   payaso: { archivo: "pez-payaso.glb", ojo: [1.2, 0.192, 0.3, 1.05] },
   cirujano: { archivo: "pez-cirujano.glb", ojo: null, foto: true },
+  amarillo: { archivo: "pez-amarillo.glb", ojo: null, foto: true },
+  betta: { archivo: "pez-betta.glb", ojo: null, foto: true },
 };
 
 function crearPezModelo({ geo, mapa, boca }, { ojo, foto }) {
