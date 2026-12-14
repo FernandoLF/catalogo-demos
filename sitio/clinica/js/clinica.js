@@ -163,7 +163,7 @@ async function cargarConsultorio(consultorio) {
   const ahorro = navigator.connection && navigator.connection.saveData;
   if (!canvas || ahorro || !soportaWebGL()) return;
   try {
-    const { iniciarConsultorio } = await import("./consultorio.js?v=4953f4ecf0");
+    const { iniciarConsultorio } = await import("./consultorio.js?v=b242cbca08");
     const escena = await iniciarConsultorio(canvas, { sinMovimiento });
     consultorio.fijar = escena.fijar;
     if (sinMovimiento) escena.fijar(1, 0);

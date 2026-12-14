@@ -44,13 +44,14 @@ p { margin: 0 0 1em; color: var(--suave); }
 .resalte { background: linear-gradient(100deg, #0e9f9b, #22c1b4); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Fotos (mientras llegan las imágenes generadas con IA, un degradado con el color de cada sala) ---------- */
-.foto { background-size: cover; background-position: center; }
-.foto--fachada { background-image: radial-gradient(ellipse at 70% 30%, rgba(255, 214, 150, 0.6), transparent 45%), linear-gradient(180deg, #8fd9d2 0%, #2a9d96 55%, #0b4f52 100%); }
-.foto--recepcion { background-image: radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.55), transparent 40%), linear-gradient(160deg, #cdeee9, #5cb9b0 60%, #1f7f7a); }
-.foto--limpieza { background-image: radial-gradient(circle at 70% 35%, rgba(255, 255, 255, 0.7), transparent 35%), linear-gradient(160deg, #e5fbff, #7fd6e6 55%, #2a8fa6); }
-.foto--ortodoncia { background-image: radial-gradient(circle at 40% 60%, rgba(255, 220, 230, 0.6), transparent 40%), linear-gradient(160deg, #f2f6f8, #9ec9cf 60%, #3f7f89); }
-.foto--ninos { background-image: radial-gradient(circle at 30% 70%, rgba(255, 236, 150, 0.7), transparent 35%), radial-gradient(circle at 75% 30%, rgba(150, 230, 255, 0.7), transparent 35%), linear-gradient(160deg, #e9fff7, #7fdcc4 60%, #2a9d83); }
-.foto--doctora { background-image: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.8), transparent 30%), linear-gradient(170deg, #d6f3ef, #57b3ab 70%, #1b6f6b); }
+/* Foto encima y el degradado debajo: se ve el degradado mientras la foto carga */
+.foto { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.foto--fachada { background-image: url("../img/fachada.webp"), radial-gradient(ellipse at 70% 30%, rgba(255, 214, 150, 0.6), transparent 45%), linear-gradient(180deg, #8fd9d2 0%, #2a9d96 55%, #0b4f52 100%); }
+.foto--recepcion { background-image: url("../img/recepcion.webp"), radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.55), transparent 40%), linear-gradient(160deg, #cdeee9, #5cb9b0 60%, #1f7f7a); }
+.foto--limpieza { background-position: 35% center; background-image: url("../img/limpieza.webp"), radial-gradient(circle at 70% 35%, rgba(255, 255, 255, 0.7), transparent 35%), linear-gradient(160deg, #e5fbff, #7fd6e6 55%, #2a8fa6); }
+.foto--ortodoncia { background-position: 55% center; background-image: url("../img/ortodoncia.webp"), radial-gradient(circle at 40% 60%, rgba(255, 220, 230, 0.6), transparent 40%), linear-gradient(160deg, #f2f6f8, #9ec9cf 60%, #3f7f89); }
+.foto--ninos { background-position: center 30%; background-image: url("../img/ninos.webp"), radial-gradient(circle at 30% 70%, rgba(255, 236, 150, 0.7), transparent 35%), radial-gradient(circle at 75% 30%, rgba(150, 230, 255, 0.7), transparent 35%), linear-gradient(160deg, #e9fff7, #7fdcc4 60%, #2a9d83); }
+.foto--doctora { background-position: center top; background-image: url("../img/doctora.webp"), radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.8), transparent 30%), linear-gradient(170deg, #d6f3ef, #57b3ab 70%, #1b6f6b); }
 
 /* ---------- Barra ---------- */
 .barra { position: fixed; top: 14px; left: 0; right: 0; z-index: 30; }
@@ -97,6 +98,9 @@ p { margin: 0 0 1em; color: var(--suave); }
 .precio { margin: 0 0 6px; font-size: 1.9rem; font-weight: 800; color: var(--teal-800); }
 .precio small { font-size: 0.85rem; font-weight: 600; color: var(--suave); margin-right: 4px; }
 .precio span { font-size: 0.95rem; font-weight: 600; color: var(--suave); }
+.precio--foto { display: flex; align-items: center; gap: 12px; }
+.precio--foto img { width: 52px; height: 52px; flex: none; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(4, 47, 51, 0.2); }
+.precio .precio__texto { font: inherit; color: inherit; }
 .sala--consultorio { background: radial-gradient(circle at 68% 45%, #0f6d6c 0%, #063b40 55%, #042f33 100%); }
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: paso; }
 .pasos li { display: grid; gap: 2px; padding: 12px 14px 12px 50px; border-radius: 16px; position: relative; background: rgba(14, 124, 123, 0.06); opacity: 0.5; transition: opacity 0.4s, background 0.4s, transform 0.4s; }
