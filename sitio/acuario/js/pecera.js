@@ -1,5 +1,6 @@
 // Acuario Azulmar · la pecera 3D
 // Los peces usan modelos 3D (carpeta modelos/): el payaso salió de TRELLIS y los demás de una foto (scripts/inflar_pez.py).
+// Un buzo (también de TRELLIS) baja con el scroll hasta el fondo.
 // En todos, el cuerpo ondula al nadar, la boca se abre y salen burbujas.
 // El pez grande del inicio mira hacia el mouse y, si tocas la pecera, sopla burbujas.
 // Si un modelo no carga, ese pez se hace con código y la página sigue igual.
@@ -71,9 +72,9 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
   const cantidad = sinMovimiento ? 5 : esTel ? 6 : 11;
   for (let i = 0; i < cantidad; i++) {
     const r = Math.random();
-    // El betta solo existe como modelo: si no carga, sale un pez amarillo hecho con código
-    const especie = r < 0.35 ? "payaso" : r < 0.6 ? "cirujano" : r < 0.85 ? "amarillo" : "betta";
-    const pez = nuevoPez(especie === "betta" && !modelos.betta ? "amarillo" : especie);
+    // El betta y el iridiscente solo existen como modelo: si no cargan, sale un cirujano hecho con código
+    const especie = r < 0.4 ? "payaso" : r < 0.65 ? "cirujano" : r < 0.85 ? "iridiscente" : "betta";
+    const pez = nuevoPez(modelos[especie] || ESPECIES[especie] ? especie : "cirujano");
     reiniciarFondo(pez, true);
     escena.add(pez.grupo);
     peces.push(pez);
@@ -105,6 +106,17 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     b.vida = 0;
     b.fase = Math.random() * 6.28;
   }
+
+  // ---------- Buzo ----------
+  // Se descarga aparte (pesa más) para no atrasar a los peces. Baja con el scroll y llega al fondo al final de la página.
+  let buzo = null;
+  cargarModelo(new URL("../modelos/buzo.glb", import.meta.url))
+    .then((m) => {
+      buzo = crearBuzo(m, texPunto, esTel);
+      escena.add(buzo.grupo);
+      if (sinMovimiento) requestAnimationFrame(cuadro);
+    })
+    .catch((error) => console.warn("Modelo del buzo no disponible:", error));
 
   // ---------- Nieve marina y bioluminiscencia ----------
   const nieve = crearParticulas(esTel ? 160 : 320, 0xd8f4ff, 0.045, 0.5, texPunto, false);
@@ -196,6 +208,39 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     }
   }
 
+  // El buzo: a la derecha, baja (o sube) siguiendo el scroll, mira hacia donde va y patea con las aletas
+  function moverBuzo(dt, prof) {
+    const p = buzo.grupo.position;
+    const z = -1.4;
+    const hh = medioAlto(z);
+    const hw = medioAncho(z);
+    const metaY = THREE.MathUtils.lerp(hh * 0.62, -hh * 0.6, THREE.MathUtils.clamp(prof / 0.97, 0, 1));
+    const antes = p.y;
+    p.y += (metaY - p.y) * (1 - Math.exp(-dt * 1.8));
+    p.x = hw * (esTel ? 0.5 : 0.64) + Math.sin(t * 0.25) * 0.3;
+    p.z = z;
+    const vy = (p.y - antes) / Math.max(dt, 1e-3);
+    buzo.vy += (vy - buzo.vy) * (1 - Math.exp(-dt * 3));
+    // Mira a la izquierda (hacia el contenido), con la cabeza hacia abajo al bajar y hacia arriba al subir
+    objetivo.set(p.x - 1, p.y + THREE.MathUtils.clamp(buzo.vy * 0.7, -1.3, 1.3), p.z + 0.35);
+    guia.position.copy(p);
+    guia.lookAt(objetivo);
+    buzo.grupo.quaternion.slerp(guia.quaternion, 1 - Math.exp(-dt * 2.5));
+    buzo.uniforms.uTiempo.value += dt * (1 + Math.min(Math.abs(buzo.vy), 2) * 1.2);
+    // Respira por el regulador: cada pocos segundos suelta una fila de burbujas
+    buzo.proxima -= dt;
+    if (buzo.proxima <= 0 && Math.abs(p.y) < hh + 0.5) {
+      buzo.regulador.getWorldPosition(tmp);
+      for (let i = 0; i < 5; i++) {
+        impulso.set((Math.random() - 0.5) * 0.15, 0.3 + i * 0.12, (Math.random() - 0.5) * 0.15);
+        soltarBurbuja(tmp, impulso, 0.06 + Math.random() * 0.08);
+      }
+      buzo.proxima = 3 + Math.random() * 2;
+    }
+    // La lámpara se enciende en lo profundo
+    buzo.luz.material.opacity = THREE.MathUtils.smoothstep(prof, 0.5, 0.85) * (0.85 + 0.15 * Math.sin(t * 7));
+  }
+
   function cuadro() {
     const dt = Math.min(reloj.getDelta(), 0.05);
     t += dt;
@@ -264,6 +309,8 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     aletear(heroe, t);
     actualizarBoca(heroe, dt);
     ocultarOjoTrasero(heroe, camara);
+
+    if (buzo) moverBuzo(dt, prof);
 
     // Burbujas: suben, se mecen, crecen un poco y desaparecen arriba
     for (const b of burbujas) {
@@ -549,7 +596,8 @@ async function cargarModelo(url) {
   geo.setAttribute("position", new THREE.BufferAttribute(acceso(prim.attributes.POSITION, Float32Array), 3));
   geo.setAttribute("normal", new THREE.BufferAttribute(acceso(prim.attributes.NORMAL, Float32Array), 3));
   geo.setAttribute("uv", new THREE.BufferAttribute(acceso(prim.attributes.TEXCOORD_0, Float32Array), 2));
-  geo.setIndex(new THREE.BufferAttribute(acceso(prim.indices, Uint32Array), 1));
+  const TiposIndice = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array };
+  geo.setIndex(new THREE.BufferAttribute(acceso(prim.indices, TiposIndice[gltf.accessors[prim.indices].componentType]), 1));
 
   const imagen = gltf.images[0];
   const mapa = new THREE.Texture(await createImageBitmap(new Blob([bytesDe(imagen.bufferView)], { type: imagen.mimeType })));
@@ -567,7 +615,7 @@ async function cargarModelo(url) {
 const MODELOS = {
   payaso: { archivo: "pez-payaso.glb", ojo: [1.2, 0.192, 0.3, 1.05] },
   cirujano: { archivo: "pez-cirujano.glb", ojo: null, foto: true },
-  amarillo: { archivo: "pez-amarillo.glb", ojo: null, foto: true },
+  iridiscente: { archivo: "pez-iridiscente.glb", ojo: null, foto: true },
   betta: { archivo: "pez-betta.glb", ojo: null, foto: true },
 };
 
@@ -651,6 +699,44 @@ function agregarOjos(interno, x, y, z, escala) {
     ojos.push(ojo);
   }
   return ojos;
+}
+
+// =====================================================================
+// Buzo (modelo de TRELLIS optimizado con scripts/optimizar_glb.py: cabeza hacia +Z, espalda hacia +Y, mide 1 de largo)
+// =====================================================================
+
+function crearBuzo({ geo, mapa }, texPunto, esTel) {
+  const uniforms = { uTiempo: { value: 0 } };
+  const mat = new THREE.MeshStandardMaterial({ map: mapa, roughness: 0.6, envMapIntensity: 0.6 });
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniforms);
+    sh.vertexShader =
+      "uniform float uTiempo;\n" +
+      sh.vertexShader.replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+        // Patada de aletas: las piernas suben y bajan, una contra la otra, más fuerte hacia las puntas
+        float pierna = 1.0 - smoothstep(-0.45, -0.1, position.z);
+        float lado = position.x > 0.0 ? 1.0 : -1.0;
+        transformed.y += sin(uTiempo * 4.0 + lado * 1.5708) * 0.07 * pierna * pierna;`
+      );
+  };
+  mat.customProgramCacheKey = () => "buzo";
+
+  const interno = new THREE.Group();
+  interno.scale.setScalar(esTel ? 1.1 : 1.8);
+  const regulador = new THREE.Object3D();
+  regulador.position.set(0, 0.17, 0.47);
+  const luz = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: texPunto, color: 0xfff1b0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })
+  );
+  luz.position.set(0, -0.2, 0.5);
+  luz.scale.setScalar(0.5);
+  interno.add(new THREE.Mesh(geo, mat), regulador, luz);
+  const grupo = new THREE.Group();
+  grupo.add(interno);
+  grupo.position.set(3, 8, -1.4); // empieza arriba, fuera de la pantalla
+  return { grupo, uniforms, regulador, luz, vy: 0, proxima: 2 };
 }
 
 // El ojo del lado de atrás se esconde: si no, asoma por el borde cuando el pez gira hacia la cámara
