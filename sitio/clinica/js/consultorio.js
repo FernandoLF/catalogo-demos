@@ -1,6 +1,7 @@
 // Clínica Sonrisa Viva · el consultorio en 3D
 // Una muela con caries que se repara mientras avanzas: 1) diagnóstico, 2) chispas de reparación, 3) escudo de protección.
-// La muela está hecha con código; cuando lleguen los modelos de IA (muela y doctorcitos) se cambian aquí.
+// La muela está hecha con código (así la caries se puede borrar poco a poco); los doctorcitos son recortes de imágenes
+// que entran por turnos: la asistente con el espejo, el doctor con el taladro y la doctora con el cepillo.
 
 import * as THREE from "../../vendor/three.module.min.js";
 
@@ -149,6 +150,30 @@ export async function iniciarConsultorio(canvas, { sinMovimiento = false } = {})
   escudo.position.y = 0.1;
   soporte.add(escudo);
 
+  // ---------- Los doctorcitos, uno por paso ----------
+  // ini/fin: en qué parte de la historia está en escena; alto: estatura en unidades de la muela
+  const equipo = [
+    { img: "img/asistente-espejo.webp", ini: -1, fin: 0.36, alto: 1.55 },
+    { img: "img/doctor-taladro.webp", ini: 0.3, fin: 0.76, alto: 1.5, taladro: true },
+    { img: "img/doctora-cepillo.webp", ini: 0.7, fin: 2, alto: 1.6 },
+  ];
+  const cargador = new THREE.TextureLoader();
+  for (const d of equipo) {
+    d.sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, toneMapped: false, depthWrite: false }));
+    d.sprite.center.set(0.5, 0); // se para sobre sus pies
+    d.sprite.visible = false;
+    soporte.add(d.sprite);
+    cargador.load(d.img, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      d.sprite.material.map = tex;
+      d.sprite.material.needsUpdate = true;
+      d.proporcion = tex.image.width / tex.image.height;
+      if (sinMovimiento) cuadro();
+    });
+  }
+  // Lugar donde se paran: a la izquierda de la muela, entre la tarjeta y el diente
+  const lugar = new THREE.Vector3(-1.7, -1.55, 0.6);
+
   // ---------- Tamaño y posición según la pantalla ----------
   function ajustar() {
     const ancho = canvas.clientWidth || innerWidth;
@@ -160,6 +185,7 @@ export async function iniciarConsultorio(canvas, { sinMovimiento = false } = {})
     // En pantalla ancha la muela va a la derecha (la tarjeta está a la izquierda); en teléfono, arriba
     soporte.position.set(vertical ? 0 : Math.min(2.2, camara.aspect * 1.05), vertical ? 0.95 : 0, 0);
     soporte.scale.setScalar(vertical ? 0.42 : 1);
+    lugar.x = vertical ? -1.4 : -1.7; // en teléfono, más pegados a la muela para que no se corten en el borde
   }
   addEventListener("resize", ajustar);
   ajustar();
@@ -202,6 +228,18 @@ export async function iniciarConsultorio(canvas, { sinMovimiento = false } = {})
     }
 
     // La muela se mece mostrando su cara de arriba (donde está la caries) y sigue un poco al mouse
+    // Los doctorcitos entran caminando desde la izquierda, dan saltitos y se van cuando termina su paso
+    for (const d of equipo) {
+      const dentro = Math.min(suave((historia - d.ini) / 0.08), 1 - suave((historia - d.fin) / 0.08));
+      d.sprite.visible = dentro > 0.01 && d.proporcion > 0;
+      if (!d.sprite.visible) continue;
+      const salto = Math.abs(Math.sin(t * (d.taladro ? 9 : 3) + d.alto * 7)) * (d.taladro ? 0.03 : 0.07);
+      d.sprite.position.set(lugar.x - (1 - dentro) * 0.9, lugar.y + salto, lugar.z);
+      d.sprite.scale.set(d.alto * d.proporcion, d.alto, 1);
+      d.sprite.material.opacity = dentro;
+      d.sprite.material.rotation = d.taladro ? Math.sin(t * 30) * 0.015 * enReparacion : Math.sin(t * 1.6 + d.alto) * 0.04;
+    }
+
     muela.rotation.y = Math.sin(t * 0.5) * 0.35 + puntero.x * 0.25 + proteger * t * 0.4;
     muela.rotation.x = 0.32 + puntero.y * 0.12;
     muela.position.y = Math.sin(t * 1.1) * 0.06;
