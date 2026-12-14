@@ -75,6 +75,7 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     // El betta y el iridiscente solo existen como modelo: si no cargan, sale un cirujano hecho con código
     const especie = r < 0.4 ? "payaso" : r < 0.65 ? "cirujano" : r < 0.85 ? "iridiscente" : "betta";
     const pez = nuevoPez(modelos[especie] || ESPECIES[especie] ? especie : "cirujano");
+    pez.especie = especie;
     reiniciarFondo(pez, true);
     escena.add(pez.grupo);
     peces.push(pez);
@@ -171,6 +172,9 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     pez.fase = Math.random() * 6.28;
     pez.amp = 0.15 + Math.random() * 0.4;
     pez.proximaBoca = 2 + Math.random() * 6;
+    // Hasta qué profundidad baja (0 a 1 de la página): los peces de arrecife no llegan al abismo
+    const [desde, hasta] = ZONAS[pez.especie] ?? [0.3, 0.45];
+    pez.profMax = desde + Math.random() * (hasta - desde);
     const hh = TAN * (CAM_Z - z);
     pez.yBase = (Math.random() * 2 - 1) * hh * 0.85;
     const hw = hh * (aspecto || 1.6);
@@ -258,6 +262,7 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
   const metaHeroe = new THREE.Vector3();
   let miraHeroe = -1; // -1 = hacia la izquierda, 1 = hacia la derecha
   let escalaHeroe = 0.8;
+  let profActual = 0;
   heroe.grupo.position.set(medioAncho(0) * 0.45, 0, 0);
   function moverHeroe(dt) {
     const hh = medioAlto(0);
@@ -271,7 +276,8 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     escalaHeroe += (metaEscala - escalaHeroe) * (1 - Math.exp(-dt * 1.5));
     heroe.grupo.scale.setScalar(escalaHeroe);
 
-    const persigue = tienePuntero && t - ultimoPuntero < 3.5;
+    const salidaHeroe = THREE.MathUtils.smoothstep(profActual, 0.3, 0.42);
+    const persigue = tienePuntero && t - ultimoPuntero < 3.5 && salidaHeroe < 0.2;
     if (persigue) {
       // Se detiene un poco antes del puntero, con la boca hacia él, para no taparlo
       const px = puntero.x * hw;
@@ -290,6 +296,10 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     const margenY = 1.1 * escalaHeroe;
     metaHeroe.x = THREE.MathUtils.clamp(metaHeroe.x, -hw + margenX, hw - margenX);
     metaHeroe.y = THREE.MathUtils.clamp(metaHeroe.y, -hh + margenY, hh - margenY - 0.4);
+    // El pez payaso vive en el arrecife: pasando el arrecife se despide nadando hacia arriba
+    // y vuelve nadando cuando regresas
+    metaHeroe.y += salidaHeroe * hh * 2.6;
+    heroe.grupo.visible = !(salidaHeroe > 0.95 && p.y > hh + 2.5);
 
     // Nado: acelera hacia la meta con una velocidad máxima y frena al llegar
     tmp.subVectors(metaHeroe, p);
@@ -320,6 +330,7 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     t += dt;
     const alto = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const prof = THREE.MathUtils.clamp(scrollY / alto, 0, 1);
+    profActual = prof;
 
     // Luz y color del agua según la profundidad
     hemi.intensity = THREE.MathUtils.lerp(1.4, 0.3, prof);
@@ -335,7 +346,12 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
       const p = pez.grupo.position;
       p.x += pez.dir * pez.vel * dt;
       const vy = Math.cos(t * 0.6 + pez.fase) * pez.amp * 0.6;
-      p.y = pez.yBase + Math.sin(t * 0.6 + pez.fase) * pez.amp;
+      // Más abajo de su zona se quedan arriba: al bajar la página "suben" y salen de la vista
+      const hz = medioAlto(p.z);
+      const fuera = THREE.MathUtils.smoothstep(prof, pez.profMax, pez.profMax + 0.18);
+      p.y = pez.yBase + Math.sin(t * 0.6 + pez.fase) * pez.amp + fuera * hz * 2.3;
+      pez.grupo.visible = fuera < 0.98;
+      if (!pez.grupo.visible) continue;
       objetivo.set(p.x + pez.dir, p.y + vy * 0.5, p.z);
       guia.position.copy(p);
       guia.lookAt(objetivo);
@@ -661,6 +677,10 @@ async function cargarModelo(url) {
   const boca = gltf.nodes?.[0]?.extras?.boca ?? [1.4, 0.095];
   return { geo, mapa, boca: new THREE.Vector2(boca[0], boca[1]) };
 }
+
+// Zona de cada especie: de qué profundidad a qué profundidad (0 a 1 de la página) pueden dejar de verse.
+// Arrecife (0 – 30 m): payaso y cirujano. Mar abierto: el iridiscente baja un poco más. En el abismo solo queda el buzo.
+const ZONAS = { payaso: [0.28, 0.38], cirujano: [0.3, 0.45], betta: [0.25, 0.35], iridiscente: [0.42, 0.58] };
 
 // Cada especie con modelo 3D. "ojo" tapa el ojo del modelo cuando sale feo (x, y, z, escala); null = se deja el de la foto.
 // "foto" = modelo inflado desde una foto (scripts/inflar_pez.py): la foto ya trae su luz, así que lleva menos brillo.
