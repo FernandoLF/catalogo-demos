@@ -82,7 +82,6 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
   const heroe = nuevoPez("payaso");
   heroe.esHeroe = true;
   const ancla = document.querySelector(".hero__ancla");
-  heroe.uniforms.uAmp.value = 0.07;
   escena.add(heroe.grupo);
   peces.push(heroe);
 
@@ -126,17 +125,22 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
   // ---------- Mouse / toque ----------
   const puntero = new THREE.Vector2(0.3, 0);
   let tienePuntero = false;
+  let ultimoPuntero = -10;
   addEventListener(
     "pointermove",
     (e) => {
       puntero.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
       tienePuntero = true;
+      ultimoPuntero = t;
     },
     { passive: true }
   );
   addEventListener("pointerdown", (e) => {
     if (e.target.closest("a, button, input, dialog, summary")) return;
-    if (scrollY < innerHeight * 0.9) abrirBoca(heroe, 6);
+    puntero.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    tienePuntero = true;
+    ultimoPuntero = t;
+    abrirBoca(heroe, 6);
   });
 
   // ---------- Tamaño ----------
@@ -247,6 +251,70 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     buzo.luz.material.opacity = THREE.MathUtils.smoothstep(prof, 0.5, 0.85) * (0.85 + 0.15 * Math.sin(t * 7));
   }
 
+  // Pez principal: nada de verdad (velocidad y aceleración), nunca se teletransporta.
+  // - Si mueves el mouse (o tocas la pantalla), va a buscarlo y da la vuelta de frente cuando cambias de lado.
+  // - Si no, pasea en el hueco del inicio (.hero__ancla); al bajar la página se queda acompañando, más pequeño.
+  const velHeroe = new THREE.Vector3();
+  const metaHeroe = new THREE.Vector3();
+  let miraHeroe = -1; // -1 = hacia la izquierda, 1 = hacia la derecha
+  let escalaHeroe = 0.8;
+  heroe.grupo.position.set(medioAncho(0) * 0.45, 0, 0);
+  function moverHeroe(dt) {
+    const hh = medioAlto(0);
+    const hw = medioAncho(0);
+    const p = heroe.grupo.position;
+    const caja = ancla ? ancla.getBoundingClientRect() : null;
+    const anclaVisible = caja && caja.bottom > innerHeight * 0.25 && caja.top < innerHeight * 0.75;
+
+    // Tamaño: el del hueco del inicio; más pequeño cuando acompaña el resto de la página
+    const metaEscala = anclaVisible ? THREE.MathUtils.clamp(((caja.width / innerWidth) * 2 * hw) / 4.6, 0.42, 1.05) : esTel ? 0.38 : 0.55;
+    escalaHeroe += (metaEscala - escalaHeroe) * (1 - Math.exp(-dt * 1.5));
+    heroe.grupo.scale.setScalar(escalaHeroe);
+
+    const persigue = tienePuntero && t - ultimoPuntero < 3.5;
+    if (persigue) {
+      // Se detiene un poco antes del puntero, con la boca hacia él, para no taparlo
+      const px = puntero.x * hw;
+      const py = puntero.y * hh;
+      const lado = p.x > px ? 1 : -1;
+      metaHeroe.set(px + lado * 1.7 * escalaHeroe, py, 0);
+    } else if (anclaVisible) {
+      const cx = ((caja.left + caja.width / 2) / innerWidth) * 2 - 1;
+      const cy = -(((caja.top + caja.height / 2) / innerHeight) * 2 - 1);
+      metaHeroe.set(cx * hw + Math.sin(t * 0.35) * 0.6 * escalaHeroe, cy * hh + Math.sin(t * 0.8) * 0.2, 0);
+    } else {
+      metaHeroe.set(hw * 0.55 + Math.sin(t * 0.2) * hw * 0.2, Math.sin(t * 0.27) * hh * 0.45, 0);
+    }
+    // Que no se salga de la pantalla
+    const margenX = 1.7 * escalaHeroe;
+    const margenY = 1.1 * escalaHeroe;
+    metaHeroe.x = THREE.MathUtils.clamp(metaHeroe.x, -hw + margenX, hw - margenX);
+    metaHeroe.y = THREE.MathUtils.clamp(metaHeroe.y, -hh + margenY, hh - margenY - 0.4);
+
+    // Nado: acelera hacia la meta con una velocidad máxima y frena al llegar
+    tmp.subVectors(metaHeroe, p);
+    const dist = tmp.length();
+    const maxVel = (persigue ? 4.2 : 1.6) * (0.6 + escalaHeroe * 0.6);
+    tmp.setLength(Math.min(maxVel, dist * 1.6));
+    velHeroe.lerp(tmp, 1 - Math.exp(-dt * (persigue ? 2.4 : 1.4)));
+    p.addScaledVector(velHeroe, dt);
+    p.z = 0;
+
+    // Hacia dónde mira: hacia donde nada; si está casi quieto, hacia el puntero
+    const rapidez = velHeroe.length();
+    if (velHeroe.x > 0.35) miraHeroe = 1;
+    else if (velHeroe.x < -0.35) miraHeroe = -1;
+    else if (persigue && Math.abs(puntero.x * hw - p.x) > 0.6) miraHeroe = Math.sign(puntero.x * hw - p.x);
+    // El 0.3 hacia la cámara hace que al dar la vuelta pase de frente, como un pez real
+    objetivo.set(p.x + miraHeroe, p.y + THREE.MathUtils.clamp(velHeroe.y * 0.35, -0.75, 0.75), p.z + 0.3);
+    guia.position.copy(p);
+    guia.lookAt(objetivo);
+    heroe.grupo.quaternion.slerp(guia.quaternion, 1 - Math.exp(-dt * 3.2));
+    // La cola late más rápido y más fuerte cuando nada rápido
+    heroe.uniforms.uTiempo.value += dt * (1.3 + rapidez * 1.1);
+    heroe.uniforms.uAmp.value = 0.06 + Math.min(rapidez, 3) * 0.025;
+  }
+
   function cuadro() {
     const dt = Math.min(reloj.getDelta(), 0.05);
     t += dt;
@@ -284,29 +352,7 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
       ocultarOjoTrasero(pez, camara);
     }
 
-    // Pez principal: vive en el hueco que deja la página (.hero__ancla), mira hacia el mouse y sube con el scroll
-    const hh = medioAlto(0);
-    const hw = medioAncho(0);
-    const caja = ancla ? ancla.getBoundingClientRect() : { left: innerWidth * 0.55, top: innerHeight * 0.2, width: innerWidth * 0.4, height: innerHeight * 0.6 };
-    const cx = ((caja.left + caja.width / 2) / innerWidth) * 2 - 1;
-    const cy = -(((caja.top + caja.height / 2) / innerHeight) * 2 - 1);
-    const anchoMundo = (caja.width / innerWidth) * 2 * hw;
-    const escalaHeroe = THREE.MathUtils.clamp(anchoMundo / 4.6, 0.42, 1.15);
-    const bx = cx * hw;
-    const by = cy * hh;
-    const px = puntero.x * hw;
-    const py = puntero.y * hh;
-    const hp = heroe.grupo.position;
-    const deriva = tienePuntero ? 0.1 : 0;
-    hp.x += (bx + (px - bx) * deriva - hp.x) * (1 - Math.exp(-dt * 2.5));
-    hp.y += (by + Math.sin(t * 0.8) * 0.15 * escalaHeroe + (py - by) * deriva - hp.y) * (1 - Math.exp(-dt * 2.5));
-    hp.z = 0;
-    heroe.grupo.scale.setScalar(escalaHeroe);
-    objetivo.set(hp.x - 2.6 + (px - hp.x) * 0.5, hp.y + (py - hp.y) * 0.4, hp.z + 0.12);
-    guia.position.copy(hp);
-    guia.lookAt(objetivo);
-    heroe.grupo.quaternion.slerp(guia.quaternion, 1 - Math.exp(-dt * 3));
-    heroe.uniforms.uTiempo.value += dt * 1.6;
+    moverHeroe(dt);
     heroe.proximaBoca = (heroe.proximaBoca ?? 2.5) - dt;
     if (heroe.proximaBoca <= 0) {
       abrirBoca(heroe, 4);

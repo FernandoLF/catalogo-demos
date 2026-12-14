@@ -79,8 +79,9 @@ p { margin: 0 0 1em; color: var(--suave); }
 }
 .etiqueta {
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; margin-bottom: 18px;
-  border: 1px solid rgba(63, 224, 255, 0.4); border-radius: 999px; background: rgba(63, 224, 255, 0.08);
-  font-size: 0.85rem; font-weight: 500; color: var(--cian); letter-spacing: 0.02em;
+  border: 1px solid rgba(63, 224, 255, 0.5); border-radius: 999px; background: rgba(2, 24, 44, 0.55);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 0.85rem; font-weight: 600; color: #e6fbff; letter-spacing: 0.02em;
 }
 
 /* ---------- Botones ---------- */
@@ -98,18 +99,59 @@ p { margin: 0 0 1em; color: var(--suave); }
 
 /* ---------- Barra ---------- */
 .barra { position: sticky; top: 14px; z-index: 20; }
+/* El menú es un pedacito de arrecife: corales en el borde de abajo y burbujas que suben */
 .barra__nav {
+  position: relative; overflow: hidden; isolation: isolate;
   display: flex; align-items: center; gap: 28px; padding: 10px 12px 10px 22px; border-radius: 999px;
-  background: rgba(4, 30, 50, 0.45); border: 1px solid var(--vidrio-borde);
+  background:
+    url("../img/arrecife-menu.svg") left bottom / auto 58% repeat-x,
+    linear-gradient(180deg, rgba(4, 44, 74, 0.55), rgba(3, 30, 52, 0.7));
+  border: 1px solid rgba(120, 230, 255, 0.35);
+  box-shadow: 0 12px 36px rgba(0, 12, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
 }
+/* Velo para que los corales no compitan con el texto */
+.barra__nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(3, 30, 52, 0.55) 30%, rgba(3, 30, 52, 0.15) 100%);
+}
+.barra__burbujas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.barra__burbujas i {
+  position: absolute; bottom: -14px; width: 8px; height: 8px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.9) 0 18%, rgba(190, 240, 255, 0.12) 40%, transparent 70%);
+  animation: burbuja-menu 7s linear infinite; opacity: 0;
+}
+.barra__burbujas i:nth-child(1) { left: 8%; animation-delay: 0s; }
+.barra__burbujas i:nth-child(2) { left: 19%; width: 5px; height: 5px; animation-delay: 2.1s; animation-duration: 6s; }
+.barra__burbujas i:nth-child(3) { left: 33%; width: 11px; height: 11px; animation-delay: 4.2s; animation-duration: 8s; }
+.barra__burbujas i:nth-child(4) { left: 46%; width: 6px; height: 6px; animation-delay: 1.2s; }
+.barra__burbujas i:nth-child(5) { left: 58%; animation-delay: 3.4s; animation-duration: 6.5s; }
+.barra__burbujas i:nth-child(6) { left: 70%; width: 5px; height: 5px; animation-delay: 5.3s; }
+.barra__burbujas i:nth-child(7) { left: 83%; width: 9px; height: 9px; animation-delay: 0.7s; animation-duration: 7.5s; }
+.barra__burbujas i:nth-child(8) { left: 93%; width: 6px; height: 6px; animation-delay: 2.9s; animation-duration: 5.5s; }
+@keyframes burbuja-menu {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(5px, -45px); }
+  85% { opacity: 0.8; }
+  100% { transform: translate(-3px, -95px); opacity: 0; }
+}
 .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.35rem; color: var(--texto); text-decoration: none; margin-right: auto; }
-.logo svg { width: 30px; height: 30px; fill: var(--cian); }
+.logo svg { width: 30px; height: 30px; fill: var(--cian); animation: nadar-logo 2.6s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(63, 224, 255, 0.6)); }
+@keyframes nadar-logo { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(2px, -2px) rotate(-5deg); } 75% { transform: translate(-2px, 1px) rotate(4deg); } }
 .logo svg circle { fill: #04263f; }
 .logo__texto span { color: var(--cian); }
-.barra__enlaces { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
-.barra__enlaces a { color: var(--suave); text-decoration: none; font-weight: 500; transition: color 0.2s; }
-.barra__enlaces a:hover, .barra__enlaces a[aria-current="true"] { color: #fff; }
+.barra__enlaces { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.barra__enlaces a { position: relative; display: inline-block; padding: 7px 12px; border-radius: 999px; color: #d4eef8; text-decoration: none; font-weight: 500; transition: color 0.2s, background 0.2s; }
+.barra__enlaces a:hover, .barra__enlaces a[aria-current="true"] { color: #fff; background: rgba(63, 224, 255, 0.14); }
+/* Al pasar el mouse, una burbuja sube desde el enlace */
+.barra__enlaces a::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px; width: 6px; height: 6px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8); opacity: 0; transform: translate(-50%, 0) scale(0.4);
+}
+.barra__enlaces a:hover::after { animation: burbuja-enlace 0.9s ease-out; }
+@keyframes burbuja-enlace { 0% { opacity: 1; transform: translate(-50%, 0) scale(0.4); } 100% { opacity: 0; transform: translate(-50%, -26px) scale(1.3); } }
 .barra__cta { padding: 11px 20px; font-size: 0.95rem; }
 .barra__menu { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--vidrio-borde); background: transparent; cursor: pointer; position: relative; }
 .barra__menu span { position: absolute; left: 13px; right: 13px; height: 2px; background: #fff; border-radius: 2px; transition: transform 0.25s, top 0.25s; }
@@ -120,8 +162,17 @@ p { margin: 0 0 1em; color: var(--suave); }
 
 /* ---------- Hero ---------- */
 .hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); display: flex; flex-direction: column; justify-content: center; padding: 60px 0 40px; position: relative; }
-.hero__texto { max-width: 600px; }
+.hero__texto { max-width: 600px; position: relative; }
+/* Sombra suave detrás del texto del inicio: se lee aunque detrás pase luz o un pez */
+.hero__texto::before {
+  content: ""; position: absolute; inset: -70px -90px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 40% 45%, rgba(1, 20, 40, 0.5), rgba(1, 20, 40, 0.2) 50%, transparent 72%);
+}
 .hero h1 { text-shadow: 0 6px 40px rgba(0, 20, 40, 0.45); }
+.hero h1 .degradado {
+  background-image: linear-gradient(100deg, #8ff3ff, #b8a6ff);
+  filter: drop-shadow(0 3px 14px rgba(0, 18, 38, 0.7));
+}
 .hero__lead { font-size: 1.15rem; max-width: 500px; color: #cfe9f6; text-shadow: 0 2px 16px rgba(0, 25, 45, 0.7); }
 .hero__botones { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 34px; }
 .hero__chips { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; }
@@ -240,7 +291,8 @@ p { margin: 0 0 1em; color: var(--suave); }
   .barra__nav { border-radius: 24px; flex-wrap: wrap; }
   .barra__enlaces { display: none; flex-basis: 100%; flex-direction: column; gap: 0; padding: 6px 0 10px; }
   .barra__enlaces.abierto { display: flex; }
-  .barra__enlaces a { display: block; padding: 12px 4px; font-size: 1.05rem; }
+  .barra__enlaces a { display: block; padding: 12px 10px; font-size: 1.05rem; }
+  .barra__nav { background-size: auto 38px, auto; }
   .profundimetro { right: 8px; }
   .profundimetro__pista { height: 120px; }
   .profundimetro__zona { display: none; }
@@ -263,6 +315,7 @@ p { margin: 0 0 1em; color: var(--suave); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .oceano__rayos, .oceano__causticas, .hero__pista { animation: none; }
+  .oceano__rayos, .oceano__causticas, .hero__pista, .logo svg { animation: none; }
+  .barra__burbujas { display: none; }
   .revelar { opacity: 1; transform: none; transition: none; }
 }

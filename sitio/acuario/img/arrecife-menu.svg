@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 72" width="640" height="72">
+  <!-- Franja de arrecife para el borde de abajo del menú: se repite a lo ancho -->
+  <defs>
+    <linearGradient id="rosa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fc0"/><stop offset="1" stop-color="#c2347a"/></linearGradient>
+    <linearGradient id="naranja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#d9551f"/></linearGradient>
+    <linearGradient id="violeta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3a8ff"/><stop offset="1" stop-color="#6a45d8"/></linearGradient>
+    <linearGradient id="verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ff0d0"/><stop offset="1" stop-color="#138a7a"/></linearGradient>
+    <radialGradient id="cerebro" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffd59a"/><stop offset="1" stop-color="#c7772f"/></radialGradient>
+  </defs>
+  <!-- Arena -->
+  <path d="M0 66 Q80 60 160 65 T320 64 T480 66 T640 64 V72 H0Z" fill="#e9c98f" opacity="0.55"/>
+  <!-- Alga -->
+  <path d="M22 70 C14 58 30 50 20 38 C12 28 26 20 22 10" stroke="url(#verde)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M32 70 C38 60 26 52 34 42 C40 34 30 28 36 20" stroke="url(#verde)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Coral de cuerno -->
+  <path d="M84 70 V46 M84 56 L72 40 M72 40 L66 30 M72 40 L78 30 M84 50 L96 36 M96 36 L92 26 M96 36 L104 28" stroke="url(#rosa)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Coral cerebro -->
+  <ellipse cx="150" cy="64" rx="26" ry="16" fill="url(#cerebro)"/>
+  <path d="M130 62 q6 -8 12 0 t12 0 t12 0 M134 56 q6 -6 12 0 t12 0" stroke="#a85a22" stroke-width="1.6" fill="none" opacity="0.7"/>
+  <!-- Abanico de mar -->
+  <path d="M230 70 L230 56 M230 58 C206 50 204 24 222 16 C236 10 256 18 258 34 C260 48 246 56 230 58Z" fill="url(#violeta)" opacity="0.9"/>
+  <path d="M230 58 L216 24 M230 58 L230 14 M230 58 L246 22 M230 58 L254 38" stroke="#efe4ff" stroke-width="1" opacity="0.6"/>
+  <!-- Anémona -->
+  <g stroke="url(#naranja)" stroke-width="3.4" stroke-linecap="round" fill="none">
+    <path d="M318 70 C312 58 304 52 300 44"/><path d="M322 70 C320 56 316 48 314 38"/><path d="M326 70 C328 56 330 46 332 36"/>
+    <path d="M330 70 C336 58 342 50 348 44"/><path d="M334 70 C342 62 350 58 356 54"/><path d="M314 70 C306 64 298 60 292 58"/>
+  </g>
+  <!-- Coral de dedos -->
+  <g fill="url(#rosa)">
+    <rect x="398" y="44" width="9" height="28" rx="4.5"/><rect x="410" y="34" width="9" height="38" rx="4.5"/>
+    <rect x="422" y="40" width="9" height="32" rx="4.5"/><rect x="434" y="50" width="9" height="22" rx="4.5"/>
+  </g>
+  <!-- Alga alta -->
+  <path d="M488 70 C480 56 496 46 486 32 C478 20 494 12 490 2" stroke="url(#verde)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Coral de cuerno violeta -->
+  <path d="M552 70 V48 M552 58 L540 44 M540 44 L534 34 M552 52 L566 40 M566 40 L562 30 M566 40 L574 32" stroke="url(#violeta)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Conchas y estrella -->
+  <path d="M612 66 l3 -8 l3 8 l8 1 l-6 5 l2 7 l-7 -4 l-7 4 l2 -7 l-6 -5z" fill="url(#naranja)" transform="translate(0 -8)"/>
+  <ellipse cx="190" cy="68" rx="6" ry="4" fill="#ffe2ef"/>
+  <ellipse cx="460" cy="68" rx="5" ry="3.5" fill="#fff0d6"/>
+</svg>
