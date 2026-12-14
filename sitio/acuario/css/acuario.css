@@ -176,8 +176,9 @@ p { margin: 0 0 1em; color: var(--suave); }
 .hero__texto { max-width: 600px; position: relative; }
 /* Sombra suave detrás del texto del inicio: se lee aunque detrás pase luz o un pez */
 .hero__texto::before {
-  content: ""; position: absolute; inset: -70px -90px; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 40% 45%, rgba(1, 20, 40, 0.5), rgba(1, 20, 40, 0.2) 50%, transparent 72%);
+  content: ""; position: absolute; inset: -120px -160px; z-index: -1; pointer-events: none;
+  /* closest-side: el degradado termina transparente justo en el borde de la caja, sin dejar una línea */
+  background: radial-gradient(closest-side, rgba(1, 20, 40, 0.5), rgba(1, 20, 40, 0.25) 55%, transparent 100%);
 }
 .hero h1 { text-shadow: 0 6px 40px rgba(0, 20, 40, 0.45); }
 /* Cálido (como el pez payaso) para que resalte sobre el agua azul */
