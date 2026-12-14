@@ -89,8 +89,19 @@ No hace falta TRELLIS: una **foto del pez de perfil, con fondo blanco y la cabez
 python scripts/inflar_pez.py originales/acuario/pez-<especie>.jpg sitio/acuario/modelos/pez-<especie>.glb
 ```
 
-y se agrega en `MODELOS` dentro de `sitio/acuario/js/pecera.js`. Ya están hechos el **cirujano**, el **amarillo** y el **betta**.
+y se agrega en `MODELOS` dentro de `sitio/acuario/js/pecera.js`. Ya están hechos el **cirujano**, el **betta** y el **iridiscente** (el amarillo se quitó: se veía de caricatura). La foto puede ser JPG con fondo blanco o PNG con fondo transparente.
 
 | Falta | Prompt para la foto |
 |---|---|
-| ✅ `pez-amarillo` y `pez-betta` hechos | Cualquier otro pez: foto de perfil, cabeza a la izquierda, fondo blanco |
+| ✅ `pez-cirujano`, `pez-betta` y `pez-iridiscente` hechos | Cualquier otro pez: foto de perfil, cabeza a la izquierda, fondo blanco |
+
+### Buzo
+
+`originales/acuario/buzo.glb` (TRELLIS, 1.8 MB) se aligeró con:
+
+```
+python scripts/optimizar_glb.py originales/acuario/buzo.glb sitio/acuario/modelos/buzo.glb
+```
+
+Queda en 635 KB. En la página baja con el scroll hasta el fondo, patea con las aletas, suelta burbujas por el regulador
+y enciende su lámpara en el abismo.

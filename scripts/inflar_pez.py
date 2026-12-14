@@ -1,4 +1,4 @@
-"""Convierte la foto de un pez de perfil (fondo blanco, cabeza a la izquierda) en un modelo 3D .glb.
+"""Convierte la foto de un pez de perfil (fondo blanco o PNG transparente, cabeza a la izquierda) en un modelo 3D .glb.
 
 El contorno se "infla": el centro del cuerpo queda grueso y las aletas delgadas. La foto se pega por
 los dos lados. Visto de perfil se ve como la foto real, y en la página nada, abre la boca y suelta burbujas.
@@ -23,9 +23,13 @@ COLUMNAS = 90  # resolución de la malla a lo largo del pez
 
 def mascara(im: Image.Image) -> np.ndarray:
     """Pez = lo que no es blanco. Los huecos blancos grandes (entre aletas) quedan abiertos."""
-    a = np.asarray(im.convert("RGB")).astype(np.int16)
-    blanco = (a.min(axis=2) > 228) & (np.ptp(a, axis=2) < 30)
-    pez = ndimage.binary_opening(~blanco, iterations=2)
+    if "A" in im.getbands():
+        # PNG con fondo transparente: el pez es lo que no es transparente
+        pez = ndimage.binary_opening(np.asarray(im.getchannel("A")) > 128, iterations=2)
+    else:
+        a = np.asarray(im.convert("RGB")).astype(np.int16)
+        blanco = (a.min(axis=2) > 228) & (np.ptp(a, axis=2) < 30)
+        pez = ndimage.binary_opening(~blanco, iterations=2)
     etiquetas, n = ndimage.label(pez)
     if n == 0:
         sys.exit("No se encontró el pez: ¿la foto tiene fondo blanco?")
