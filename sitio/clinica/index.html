@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Sonrisa Viva | Tu sonrisa en las mejores manos · Demo KódIA</title>
+  <meta name="description" content="Clínica Sonrisa Viva, demostración de KódIA: una landing page que se recorre sala por sala, con un diente en 3D que se repara mientras avanzas." />
+  <meta name="theme-color" content="#063b40" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Clínica Sonrisa Viva · Demo KódIA" />
+  <meta property="og:description" content="Recorre la clínica sala por sala y mira cómo se repara un diente en 3D." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/clinica/" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/clinica/" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/clinica.css?v=ff2dabdc27" />
+  <script type="module" src="js/clinica.js?v=143af3090a"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <nav class="barra__nav contenedor" aria-label="Principal">
+      <a class="logo" href="#inicio" aria-label="Clínica Sonrisa Viva, inicio">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6c-5 0-8 4-8 9 0 4 2 7 3 11 1 5 2 9 5 9 3 0 3-6 5-9 1-1 2-1 3 0 2 3 2 9 5 9s4-4 5-9c1-4 3-7 3-11 0-5-3-9-8-9-3 0-5 2-8 2s-5-2-8-2z" /><path class="logo__brillo" d="M10 13c1-2 3-3 5-3" /></svg>
+        <span class="logo__texto">Sonrisa<span>Viva</span></span>
+      </a>
+      <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <ul class="barra__enlaces" id="menu-principal">
+        <li><a href="#recorrido">Recorrido</a></li>
+        <li><a href="#doctora">La doctora</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#agenda">Contacto</a></li>
+      </ul>
+      <a class="boton boton--brillo barra__cta" href="#agenda">Agendar cita</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- Inicio: la clínica vista desde afuera -->
+    <section class="hero" id="inicio">
+      <div class="hero__fachada foto foto--fachada" aria-hidden="true"></div>
+      <div class="hero__contenido contenedor">
+        <div class="hero__texto vidrio">
+          <span class="etiqueta">🦷 Clínica dental · Zona 15, Guatemala</span>
+          <h1>Tu sonrisa, en las <span class="resalte">mejores manos.</span></h1>
+          <p class="hero__lead">Odontología general, ortodoncia y atención para niños, con tecnología digital y un trato que te hace sentir en casa.</p>
+          <div class="hero__botones">
+            <a class="boton boton--brillo" href="#agenda">Agendar cita</a>
+            <a class="boton boton--claro" href="#recorrido">Recorrer la clínica <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="hero__datos">
+            <li><b>12</b><span>años cuidando sonrisas</span></li>
+            <li><b>4.9 ★</b><span>en 380 opiniones</span></li>
+            <li><b>12</b><span>meses para pagar</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recorrido: al bajar, la clínica avanza de lado, sala por sala -->
+    <section class="recorrido" id="recorrido" aria-label="Recorrido por la clínica">
+      <div class="recorrido__fijo">
+        <div class="recorrido__pista">
+          <article class="sala" id="sala-recepcion" data-sala="Recepción">
+            <div class="sala__foto foto foto--recepcion" aria-hidden="true"></div>
+            <div class="sala__tarjeta vidrio">
+              <span class="sala__numero">01</span>
+              <h2>Recepción</h2>
+              <p>Llegas y te atendemos a tu hora. Café, wifi y un espacio tranquilo mientras esperas.</p>
+              <ul class="sala__lista"><li>Sin filas: tu cita tiene hora exacta</li><li>Expediente digital desde la primera visita</li><li>Parqueo propio</li></ul>
+            </div>
+          </article>
+
+          <article class="sala sala--consultorio" id="sala-consultorio" data-sala="Consultorio">
+            <canvas class="consultorio__lienzo" aria-hidden="true"></canvas>
+            <div class="sala__tarjeta vidrio">
+              <span class="sala__numero">02</span>
+              <h2>Consultorio</h2>
+              <p>Así cuidamos cada diente. Sigue bajando y mira el tratamiento:</p>
+              <ol class="pasos">
+                <li data-paso="1"><b>Diagnóstico</b><span>Radiografía digital y cámara intraoral: ves lo mismo que nosotros.</span></li>
+                <li data-paso="2"><b>Reparación</b><span>Retiramos la caries sin dolor y restauramos con resina del color de tu diente.</span></li>
+                <li data-paso="3"><b>Protección</b><span>Sellado y flúor para que no vuelva. Te enseñamos a cuidarlo en casa.</span></li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="sala" id="sala-limpieza" data-sala="Limpieza">
+            <div class="sala__foto foto foto--limpieza" aria-hidden="true"></div>
+            <div class="sala__tarjeta vidrio">
+              <span class="sala__numero">03</span>
+              <h2>Limpieza y blanqueamiento</h2>
+              <p>Limpieza profunda con ultrasonido y blanqueamiento seguro, sin sensibilidad.</p>
+              <p class="precio"><small>desde</small> Q350 <span>limpieza</span></p>
+              <p class="precio"><small>desde</small> Q1,200 <span>blanqueamiento</span></p>
+            </div>
+          </article>
+
+          <article class="sala" id="sala-ortodoncia" data-sala="Ortodoncia">
+            <div class="sala__foto foto foto--ortodoncia" aria-hidden="true"></div>
+            <div class="sala__tarjeta vidrio">
+              <span class="sala__numero">04</span>
+              <h2>Ortodoncia</h2>
+              <p>Brackets metálicos, estéticos o alineadores transparentes. Te mostramos en 3D cómo quedará tu sonrisa antes de empezar.</p>
+              <p class="precio"><small>desde</small> Q450 <span>al mes</span></p>
+            </div>
+          </article>
+
+          <article class="sala" id="sala-ninos" data-sala="Niños">
+            <div class="sala__foto foto foto--ninos" aria-hidden="true"></div>
+            <div class="sala__tarjeta vidrio">
+              <span class="sala__numero">05</span>
+              <h2>Sala de niños</h2>
+              <p>Una sala con juegos y doctores que hablan su idioma. La primera visita es para conocernos, sin tratamientos.</p>
+              <p class="precio"><small>primera visita</small> Q250</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Plano de la clínica: en qué sala vas y cuántas faltan -->
+        <nav class="plano vidrio" aria-label="Salas de la clínica">
+          <ol class="plano__salas"></ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="seccion contenedor doctora" id="doctora">
+      <div class="doctora__foto foto foto--doctora" role="img" aria-label="Retrato de la doctora Andrea Morales"></div>
+      <div>
+        <span class="etiqueta etiqueta--oscura">La doctora</span>
+        <h2>Dra. Andrea Morales</h2>
+        <p>Cirujana dentista con especialidad en ortodoncia. 12 años atendiendo familias en Guatemala y una sola regla: explicarte todo antes de empezar.</p>
+        <ul class="credenciales">
+          <li>Colegiada activa</li>
+          <li>Especialidad en Ortodoncia</li>
+          <li>Odontopediatría certificada</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="opiniones">
+      <span class="etiqueta etiqueta--oscura">Opiniones</span>
+      <h2>Lo que dicen nuestros pacientes</h2>
+      <ul class="opiniones">
+        <li class="opinion"><p>“Mi hija le tenía miedo al dentista. Ahora pregunta cuándo le toca volver.”</p><b>Lucía R.</b><span class="estrellas"><span aria-hidden="true">★★★★★</span><span class="oculto">5 de 5 estrellas</span></span></li>
+        <li class="opinion"><p>“Me explicaron todo con fotos antes de empezar. Cero sorpresas en el precio.”</p><b>Carlos M.</b><span class="estrellas"><span aria-hidden="true">★★★★★</span><span class="oculto">5 de 5 estrellas</span></span></li>
+        <li class="opinion"><p>“Terminé mis alineadores en 10 meses y pagué en cuotas sin intereses.”</p><b>Andrea P.</b><span class="estrellas"><span aria-hidden="true">★★★★★</span><span class="oculto">5 de 5 estrellas</span></span></li>
+      </ul>
+    </section>
+
+    <section class="seccion contenedor agenda" id="agenda">
+      <div>
+        <span class="etiqueta etiqueta--oscura">Contacto</span>
+        <h2>Agenda tu cita</h2>
+        <p>Te respondemos por WhatsApp en menos de una hora en horario de atención.</p>
+        <table class="horario">
+          <caption>Horario</caption>
+          <tbody>
+            <tr><th scope="row">Lunes a viernes</th><td>8:00 – 19:00</td></tr>
+            <tr><th scope="row">Sábado</th><td>8:00 – 13:00</td></tr>
+            <tr><th scope="row">Domingo</th><td>Solo emergencias</td></tr>
+          </tbody>
+        </table>
+        <p class="direccion">📍 Bulevar Vista Hermosa, Zona 15, Ciudad de Guatemala</p>
+      </div>
+      <form class="formulario" id="formulario-cita" action="#agenda" method="get" novalidate>
+        <label>Nombre <input name="nombre" type="text" autocomplete="name" required maxlength="80" /></label>
+        <label>Teléfono <input name="telefono" type="tel" autocomplete="tel" required inputmode="tel" pattern="[0-9 +-]{8,15}" /></label>
+        <label>¿Qué necesitas?
+          <select name="servicio" required>
+            <option value="">Elige una opción</option>
+            <option>Revisión general</option>
+            <option>Limpieza</option>
+            <option>Blanqueamiento</option>
+            <option>Ortodoncia</option>
+            <option>Consulta para niños</option>
+            <option>Emergencia</option>
+          </select>
+        </label>
+        <label>Día que prefieres <input name="dia" type="date" required /></label>
+        <button class="boton boton--brillo" type="submit">Pedir mi cita</button>
+        <p class="formulario__nota">Demo: no se envía ningún dato.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie contenedor">
+    <p><b>Sitio de demostración.</b> Clínica Sonrisa Viva es un negocio ficticio creado para mostrar lo que se puede construir.</p>
+    <p>Diseñado y programado por <a href="https://fernandolf.github.io/kodia/" target="_blank" rel="noopener">KódIA</a> · <a href="../index.html">Ver más demos</a></p>
+  </footer>
+
+  <dialog class="aviso" id="aviso-demo" aria-labelledby="aviso-titulo">
+    <h2 id="aviso-titulo">🦷 Esto es una demostración</h2>
+    <p>En el sitio real, tu solicitud llega por WhatsApp a la clínica y recibes la confirmación de tu cita en minutos.</p>
+    <form method="dialog"><button class="boton boton--brillo" type="submit">Entendido</button></form>
+  </dialog>
+</body>
+</html>
