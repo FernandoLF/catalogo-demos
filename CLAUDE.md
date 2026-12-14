@@ -22,7 +22,8 @@ Cada demo debe verse espectacular y servir después como plantilla para un clien
 - Mobile-first, accesible (contraste, `alt`, foco visible, `prefers-reduced-motion`) y SEO básico
   (un `<h1>`, `title`, `meta description`).
 - Imágenes en `.webp` optimizadas; los originales van en `originales/` (no se suben).
-- Antes de abrir un PR: `python scripts/revisar_sitio.py` y `npx html-validate "sitio/**/*.html"`.
+- Antes de abrir un PR: `python scripts/versionar.py` (versión ?v= de cada CSS/JS), `python scripts/revisar_sitio.py` y `npx html-validate "sitio/**/*.html"`.
+- Probar también con caché: las pruebas de Playwright abren un navegador limpio y no detectan CSS viejos guardados.
 
 ## Git
 - Ramas: `feature/*` → `develop` → `qa` → `main` (producción). Nunca commit directo a `develop`, `qa` ni `main`.
