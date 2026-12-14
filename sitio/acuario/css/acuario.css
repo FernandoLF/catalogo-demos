@@ -143,8 +143,19 @@ p { margin: 0 0 1em; color: var(--suave); }
 .logo svg circle { fill: #04263f; }
 .logo__texto span { color: var(--cian); }
 .barra__enlaces { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.barra__enlaces a { position: relative; display: inline-block; padding: 7px 12px; border-radius: 999px; color: #d4eef8; text-decoration: none; font-weight: 500; transition: color 0.2s, background 0.2s; }
+.barra__enlaces a { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; color: #d4eef8; text-decoration: none; font-weight: 500; transition: color 0.2s, background 0.2s; }
 .barra__enlaces a:hover, .barra__enlaces a[aria-current="true"] { color: #fff; background: rgba(63, 224, 255, 0.14); }
+/* Cada sección con su ícono marino; se mece como en el agua al pasar el mouse */
+.icono { width: 18px; height: 18px; flex: none; fill: none; stroke: #7df3ff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s; }
+.barra__enlaces a:hover .icono, .barra__enlaces a[aria-current="true"] .icono { animation: mecer 1.4s ease-in-out infinite; }
+@keyframes mecer { 0%, 100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(8deg) translateY(-2px); } }
+/* Ola que corre debajo del enlace activo o al pasar el mouse */
+.barra__enlaces a::before {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 1px; height: 6px;
+  background: url("../img/ola.svg") 0 0 / 24px 6px repeat-x; opacity: 0; transition: opacity 0.25s;
+}
+.barra__enlaces a:hover::before, .barra__enlaces a[aria-current="true"]::before { opacity: 1; animation: ola 1.2s linear infinite; }
+@keyframes ola { to { background-position: 24px 0; } }
 /* Al pasar el mouse, una burbuja sube desde el enlace */
 .barra__enlaces a::after {
   content: ""; position: absolute; left: 50%; bottom: 2px; width: 6px; height: 6px; border-radius: 50%;
@@ -292,7 +303,9 @@ p { margin: 0 0 1em; color: var(--suave); }
   .barra__nav { border-radius: 24px; flex-wrap: wrap; }
   .barra__enlaces { display: none; flex-basis: 100%; flex-direction: column; gap: 0; padding: 6px 0 10px; }
   .barra__enlaces.abierto { display: flex; }
-  .barra__enlaces a { display: block; padding: 12px 10px; font-size: 1.05rem; }
+  .barra__enlaces a { display: flex; gap: 12px; padding: 12px 10px; font-size: 1.05rem; }
+  .barra__enlaces .icono { width: 22px; height: 22px; }
+  .barra__enlaces a::before { left: 44px; right: auto; width: 96px; }
   .barra__nav { background-size: auto 38px, auto; }
   .profundimetro { right: 8px; }
   .profundimetro__pista { height: 120px; }
@@ -318,5 +331,6 @@ p { margin: 0 0 1em; color: var(--suave); }
   html { scroll-behavior: auto; }
   .oceano__rayos, .oceano__causticas, .hero__pista, .logo svg { animation: none; }
   .barra__burbujas { display: none; }
+  .barra__enlaces a:hover .icono, .barra__enlaces a[aria-current="true"] .icono, .barra__enlaces a::before { animation: none; }
   .revelar { opacity: 1; transform: none; transition: none; }
 }
