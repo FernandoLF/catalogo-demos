@@ -5,7 +5,7 @@
 
 import * as THREE from "../../vendor/three.module.min.js";
 
-const CARIES = new THREE.Vector3(0.3, 0.45, 0.72); // dónde está la caries, en coordenadas de la muela
+const CARIES = new THREE.Vector3(-0.32, 0.45, 0.72); // al frente, del lado de los doctorcitos // dónde está la caries, en coordenadas de la muela
 
 export async function iniciarConsultorio(canvas, { sinMovimiento = false } = {}) {
   const esTel = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
@@ -151,28 +151,29 @@ export async function iniciarConsultorio(canvas, { sinMovimiento = false } = {})
   soporte.add(escudo);
 
   // ---------- Los doctorcitos, uno por paso ----------
-  // ini/fin: en qué parte de la historia está en escena; alto: estatura en unidades de la muela
+  // Cada uno entra solo en su paso (no se cruzan) y se para de modo que su herramienta toque la muela:
+  // pie: dónde pisa (coordenadas de la muela); alto: estatura; ini/fin: en qué parte de la historia está en escena.
   const equipo = [
-    { img: "img/asistente-espejo.webp", ini: -1, fin: 0.36, alto: 1.55 },
-    { img: "img/doctor-taladro.webp", ini: 0.3, fin: 0.76, alto: 1.5, taladro: true },
-    { img: "img/doctora-cepillo.webp", ini: 0.7, fin: 2, alto: 1.6 },
+    { img: "img/asistente-espejo.webp", accion: "espejo", ini: -1, fin: 0.28, alto: 1.5, pie: new THREE.Vector3(-1.05, -0.95, 0.9) },
+    { img: "img/doctor-taladro.webp", accion: "taladro", ini: 0.37, fin: 0.65, alto: 1.5, pie: new THREE.Vector3(-0.4, -0.74, 0.95) },
+    { img: "img/doctora-cepillo.webp", accion: "cepillo", ini: 0.75, fin: 2, alto: 1.55, pie: new THREE.Vector3(-1.02, -0.78, 0.95) },
   ];
   const cargador = new THREE.TextureLoader();
   for (const d of equipo) {
     d.sprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, toneMapped: false, depthWrite: false }));
     d.sprite.center.set(0.5, 0); // se para sobre sus pies
     d.sprite.visible = false;
+    d.sprite.renderOrder = 2; // delante de la muela: están parados frente a ella
     soporte.add(d.sprite);
     cargador.load(d.img, (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
       d.sprite.material.map = tex;
       d.sprite.material.needsUpdate = true;
       d.proporcion = tex.image.width / tex.image.height;
       if (sinMovimiento) cuadro();
     });
   }
-  // Lugar donde se paran: a la izquierda de la muela, entre la tarjeta y el diente
-  const lugar = new THREE.Vector3(-1.7, -1.55, 0.6);
 
   // ---------- Tamaño y posición según la pantalla ----------
   function ajustar() {
@@ -185,7 +186,6 @@ export async function iniciarConsultorio(canvas, { sinMovimiento = false } = {})
     // En pantalla ancha la muela va a la derecha (la tarjeta está a la izquierda); en teléfono, arriba
     soporte.position.set(vertical ? 0 : Math.min(2.2, camara.aspect * 1.05), vertical ? 0.95 : 0, 0);
     soporte.scale.setScalar(vertical ? 0.42 : 1);
-    lugar.x = vertical ? -1.4 : -1.7; // en teléfono, más pegados a la muela para que no se corten en el borde
   }
   addEventListener("resize", ajustar);
   ajustar();
@@ -228,19 +228,31 @@ export async function iniciarConsultorio(canvas, { sinMovimiento = false } = {})
     }
 
     // La muela se mece mostrando su cara de arriba (donde está la caries) y sigue un poco al mouse
-    // Los doctorcitos entran caminando desde la izquierda, dan saltitos y se van cuando termina su paso
+    // Los doctorcitos: entran desde la izquierda, hacen lo suyo y salen antes de que entre el siguiente
     for (const d of equipo) {
-      const dentro = Math.min(suave((historia - d.ini) / 0.08), 1 - suave((historia - d.fin) / 0.08));
+      const dentro = Math.min(suave((historia - d.ini) / 0.05), 1 - suave((historia - d.fin) / 0.05));
       d.sprite.visible = dentro > 0.01 && d.proporcion > 0;
       if (!d.sprite.visible) continue;
-      const salto = Math.abs(Math.sin(t * (d.taladro ? 9 : 3) + d.alto * 7)) * (d.taladro ? 0.03 : 0.07);
-      d.sprite.position.set(lugar.x - (1 - dentro) * 0.9, lugar.y + salto, lugar.z);
+      let dx = 0;
+      let dy = 0;
+      let giro = 0;
+      if (d.accion === "espejo") {
+        giro = -0.06 + Math.sin(t * 1.4) * 0.06; // inclina el espejo como quien revisa
+        dy = Math.sin(t * 1.4) * 0.03;
+      } else if (d.accion === "taladro") {
+        dx = Math.sin(t * 47) * 0.012; // vibra con el taladro
+        dy = Math.sin(t * 53) * 0.01;
+      } else {
+        dx = Math.sin(t * 7) * 0.09; // cepilla de un lado a otro
+        giro = Math.sin(t * 7) * 0.05;
+      }
+      d.sprite.position.set(d.pie.x + dx - (1 - dentro) * 0.8, d.pie.y + dy, d.pie.z);
       d.sprite.scale.set(d.alto * d.proporcion, d.alto, 1);
       d.sprite.material.opacity = dentro;
-      d.sprite.material.rotation = d.taladro ? Math.sin(t * 30) * 0.015 * enReparacion : Math.sin(t * 1.6 + d.alto) * 0.04;
+      d.sprite.material.rotation = giro;
     }
 
-    muela.rotation.y = Math.sin(t * 0.5) * 0.35 + puntero.x * 0.25 + proteger * t * 0.4;
+    muela.rotation.y = Math.sin(t * 0.5) * 0.18 + puntero.x * 0.15 + proteger * Math.sin(t * 0.8) * 0.3;
     muela.rotation.x = 0.32 + puntero.y * 0.12;
     muela.position.y = Math.sin(t * 1.1) * 0.06;
     renderer.render(escena, camara);
