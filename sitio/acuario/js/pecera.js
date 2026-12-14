@@ -221,8 +221,14 @@ export async function iniciarPecera(canvas, { sinMovimiento = false } = {}) {
     p.z = z;
     const vy = (p.y - antes) / Math.max(dt, 1e-3);
     buzo.vy += (vy - buzo.vy) * (1 - Math.exp(-dt * 3));
-    // Mira a la izquierda (hacia el contenido), con la cabeza hacia abajo al bajar y hacia arriba al subir
-    objetivo.set(p.x - 1, p.y + THREE.MathUtils.clamp(buzo.vy * 0.7, -1.3, 1.3), p.z + 0.35);
+    // Como un buzo de verdad: baja de cabeza (unos 60°), sube con la cabeza arriba y se endereza al llegar al fondo.
+    // Recuerda el último sentido, para no acostarse cada vez que el scroll se detiene.
+    if (buzo.vy < -0.05) buzo.sentido = -1;
+    else if (buzo.vy > 0.05) buzo.sentido = 1;
+    const enFondo = prof > 0.95;
+    const metaAng = enFondo ? 0 : buzo.sentido < 0 ? -1.05 : 0.6;
+    buzo.ang += (metaAng - buzo.ang) * (1 - Math.exp(-dt * 1.5));
+    objetivo.set(p.x - Math.cos(buzo.ang), p.y + Math.sin(buzo.ang), p.z + 0.35);
     guia.position.copy(p);
     guia.lookAt(objetivo);
     buzo.grupo.quaternion.slerp(guia.quaternion, 1 - Math.exp(-dt * 2.5));
@@ -736,7 +742,7 @@ function crearBuzo({ geo, mapa }, texPunto, esTel) {
   const grupo = new THREE.Group();
   grupo.add(interno);
   grupo.position.set(3, 8, -1.4); // empieza arriba, fuera de la pantalla
-  return { grupo, uniforms, regulador, luz, vy: 0, proxima: 2 };
+  return { grupo, uniforms, regulador, luz, vy: 0, sentido: -1, ang: -1.05, proxima: 2 };
 }
 
 // El ojo del lado de atrás se esconde: si no, asoma por el borde cuando el pez gira hacia la cámara
