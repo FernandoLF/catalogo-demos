@@ -41,7 +41,7 @@ Cada demo debe verse espectacular y servir después como plantilla para un clien
 | Clínica Sonrisa Viva | `clinica/` | Hecha |
 | Rumbo Quetzal (agencia) | `agencia/` | Hecha |
 | Camino Chapín (turismo) | `turismo/` | Hecha |
-| Casa Bruma (spa y retiro) | `spa/` | En curso: ver `docs/ideas/spa.md` |
+| Casa Bruma (spa y retiro) | `spa/` | Hecha (idea en `docs/ideas/spa.md`) |
 | Gimnasio o yoga | — | Pendiente |
 | Tienda de café con Supabase (carrito y pedidos) | — | Pendiente |
 
