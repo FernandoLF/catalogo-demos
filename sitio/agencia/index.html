@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumbo Quetzal | Agencia de viajes desde Guatemala · Demo KódIA</title>
+  <meta name="description" content="Rumbo Quetzal, demostración de KódIA: una landing de agencia de viajes con un globo terráqueo en 3D y un avión que vuela desde Guatemala a cada destino." />
+  <meta name="theme-color" content="#081226" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_LA" />
+  <meta property="og:title" content="Rumbo Quetzal · Demo KódIA" />
+  <meta property="og:description" content="Baja y mira cómo el avión sale de Guatemala hacia cada destino en un globo 3D." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/agencia/" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/agencia/" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/agencia.css?v=1265b7dbf8" />
+  <script type="module" src="js/agencia.js?v=8866af442d"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <nav class="barra__nav contenedor" aria-label="Principal">
+      <a class="logo" href="#inicio" aria-label="Rumbo Quetzal, inicio">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22 36 8 26 34l-6-9-9 5 3-8z" /><path class="logo__linea" d="M20 25 36 8" /></svg>
+        <span class="logo__texto">Rumbo<span>Quetzal</span></span>
+      </a>
+      <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <ul class="barra__enlaces" id="menu-principal">
+        <li><a href="#inicio">Destinos</a></li>
+        <li><a href="#paquetes">Paquetes</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#cotiza">Cotiza</a></li>
+      </ul>
+      <a class="boton boton--sol barra__cta" href="#cotiza">Cotizar viaje</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- La ruta: el globo se queda fijo mientras bajas y el avión vuela a cada destino -->
+    <section class="ruta" id="inicio" aria-label="Destinos desde Guatemala">
+      <div class="ruta__fijo">
+        <canvas class="ruta__lienzo" aria-hidden="true"></canvas>
+        <div class="ruta__paradas contenedor">
+          <article class="parada parada--portada" data-parada="Guatemala">
+            <span class="etiqueta">✈ Salidas desde La Aurora, Guatemala</span>
+            <h1>El mundo empieza <span class="resalte">aquí.</span></h1>
+            <p class="parada__lead">Vuelo, hotel y traslados en un solo paquete, con asesoría de principio a fin. Baja y despega con nosotros.</p>
+            <div class="parada__botones">
+              <a class="boton boton--sol" href="#cotiza">Cotizar mi viaje</a>
+              <a class="boton boton--vidrio" href="#paquetes">Ver paquetes</a>
+            </div>
+            <ul class="datos">
+              <li><b>18</b><span>años viajando</span></li>
+              <li><b>40+</b><span>destinos</span></li>
+              <li><b>12</b><span>cuotas sin intereses</span></li>
+            </ul>
+          </article>
+
+          <article class="parada vidrio" data-parada="Cancún" data-lat="21.16" data-lon="-86.85">
+            <div class="parada__foto foto foto--cancun" aria-hidden="true"></div>
+            <p class="parada__vuelo">GUA → CUN · vuelo directo · 1 h 45 min</p>
+            <h2>Cancún, México</h2>
+            <p>Mar turquesa, cenotes y pirámides a una hora de casa. Ideal para la primera salida en familia.</p>
+            <ul class="incluye"><li>Vuelo</li><li>Hotel todo incluido</li><li>Traslados</li></ul>
+            <p class="precio"><small>desde</small> Q5,900 <span>por persona · 5 días</span></p>
+            <a class="boton boton--sol" href="#cotiza" data-cotizar="Cancún">Cotizar Cancún</a>
+          </article>
+
+          <article class="parada vidrio" data-parada="Cartagena" data-lat="10.39" data-lon="-75.51">
+            <div class="parada__foto foto foto--cartagena" aria-hidden="true"></div>
+            <p class="parada__vuelo">GUA → CTG · 1 escala · 5 h aprox.</p>
+            <h2>Cartagena, Colombia</h2>
+            <p>Calles de colores, balcones con flores y atardeceres en la muralla. Islas del Rosario incluidas.</p>
+            <ul class="incluye"><li>Vuelo</li><li>Hotel en la ciudad amurallada</li><li>Tour en lancha</li></ul>
+            <p class="precio"><small>desde</small> Q7,400 <span>por persona · 6 días</span></p>
+            <a class="boton boton--sol" href="#cotiza" data-cotizar="Cartagena">Cotizar Cartagena</a>
+          </article>
+
+          <article class="parada vidrio" data-parada="Machu Picchu" data-lat="-13.16" data-lon="-72.55">
+            <div class="parada__foto foto foto--machu" aria-hidden="true"></div>
+            <p class="parada__vuelo">GUA → CUZ · vía Lima · 8 h aprox.</p>
+            <h2>Machu Picchu, Perú</h2>
+            <p>La ciudad inca entre las nubes. Cusco, el Valle Sagrado y el tren panorámico hasta Aguas Calientes.</p>
+            <ul class="incluye"><li>Vuelos</li><li>Tren panorámico</li><li>Guía en español</li></ul>
+            <p class="precio"><small>desde</small> Q9,800 <span>por persona · 7 días</span></p>
+            <a class="boton boton--sol" href="#cotiza" data-cotizar="Machu Picchu">Cotizar Machu Picchu</a>
+          </article>
+
+          <article class="parada vidrio" data-parada="Nueva York" data-lat="40.71" data-lon="-74.01">
+            <div class="parada__foto foto foto--nuevayork" aria-hidden="true"></div>
+            <p class="parada__vuelo">GUA → JFK · vuelo directo · 5 h</p>
+            <h2>Nueva York, EE. UU.</h2>
+            <p>Broadway, Central Park y compras. Te ayudamos con la cita de la visa antes de reservar.</p>
+            <ul class="incluye"><li>Vuelo</li><li>Hotel en Manhattan</li><li>Asesoría de visa</li></ul>
+            <p class="precio"><small>desde</small> Q8,900 <span>por persona · 6 días</span></p>
+            <a class="boton boton--sol" href="#cotiza" data-cotizar="Nueva York">Cotizar Nueva York</a>
+          </article>
+
+          <article class="parada vidrio" data-parada="Madrid" data-lat="40.42" data-lon="-3.70">
+            <div class="parada__foto foto foto--madrid" aria-hidden="true"></div>
+            <p class="parada__vuelo">GUA → MAD · vuelo directo · 10 h 30 min</p>
+            <h2>Madrid, España</h2>
+            <p>Tapas, museos y la puerta a Europa. Combínalo con Toledo o súmale París y Roma.</p>
+            <ul class="incluye"><li>Vuelo</li><li>Hotel céntrico</li><li>Tour a Toledo</li></ul>
+            <p class="precio"><small>desde</small> Q12,500 <span>por persona · 8 días</span></p>
+            <a class="boton boton--sol" href="#cotiza" data-cotizar="Madrid">Cotizar Madrid</a>
+          </article>
+        </div>
+        <!-- Itinerario: en qué destino vas -->
+        <nav class="itinerario" aria-label="Destinos">
+          <ol class="itinerario__paradas"></ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="paquetes">
+      <span class="etiqueta etiqueta--clara">Paquetes</span>
+      <h2>Ofertas de temporada</h2>
+      <ul class="paquetes">
+        <li class="paquete">
+          <div class="paquete__foto foto foto--roatan" aria-hidden="true"></div>
+          <div class="paquete__texto">
+            <span class="paquete__sello">Semana Santa</span>
+            <h3>Roatán, Honduras</h3>
+            <p>Arrecife, arena blanca y snorkel. 4 días con vuelo directo.</p>
+            <p class="precio precio--chico"><small>desde</small> Q4,200</p>
+          </div>
+        </li>
+        <li class="paquete">
+          <div class="paquete__foto foto foto--europa" aria-hidden="true"></div>
+          <div class="paquete__texto">
+            <span class="paquete__sello">Salida en grupo</span>
+            <h3>Europa clásica</h3>
+            <p>Madrid, París y Roma en 12 días, con guía desde Guatemala.</p>
+            <p class="precio precio--chico"><small>desde</small> Q21,900</p>
+          </div>
+        </li>
+        <li class="paquete">
+          <div class="paquete__foto foto foto--orlando" aria-hidden="true"></div>
+          <div class="paquete__texto">
+            <span class="paquete__sello">En familia</span>
+            <h3>Orlando y sus parques</h3>
+            <p>7 días con entradas a parques, hotel con piscina y carro.</p>
+            <p class="precio precio--chico"><small>desde</small> Q10,800</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="seccion contenedor" id="beneficios" aria-labelledby="beneficios-titulo">
+      <h2 id="beneficios-titulo">Viajas tranquilo</h2>
+      <ul class="beneficios">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h4" /></svg><b>Hasta 12 cuotas</b><span>Sin intereses con tarjetas de crédito participantes.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 13v4a2 2 0 0 0 2 2h1v-6H4" /></svg><b>Asistencia 24/7</b><span>Un asesor por WhatsApp durante todo tu viaje.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><circle cx="12" cy="10" r="3" /><path d="M9 17h6" /></svg><b>Visas y pasaporte</b><span>Te guiamos con citas, formularios y requisitos.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M14 19c0-2.4 1.4-4 3-4s3 1.6 3 4" /></svg><b>Grupos y bodas</b><span>Tarifas especiales para 10 personas o más.</span></li>
+      </ul>
+    </section>
+
+    <section class="seccion contenedor" id="opiniones">
+      <span class="etiqueta etiqueta--clara">Opiniones</span>
+      <h2>Lo que cuentan al volver</h2>
+      <ul class="opiniones">
+        <li class="opinion"><p>“Nos armaron Cancún con los niños y no tuvimos que preocuparnos por nada. Hasta el traslado nos esperaba.”</p><b>Familia Pérez</b><span class="estrellas"><span aria-hidden="true">★★★★★</span><span class="oculto">5 de 5 estrellas</span></span></li>
+        <li class="opinion"><p>“Me ayudaron con la cita de la visa y en tres semanas ya estaba en Nueva York.”</p><b>Daniela G.</b><span class="estrellas"><span aria-hidden="true">★★★★★</span><span class="oculto">5 de 5 estrellas</span></span></li>
+        <li class="opinion"><p>“Machu Picchu era el sueño de mi mamá. Lo pagamos en cuotas y fue perfecto.”</p><b>Jorge L.</b><span class="estrellas"><span aria-hidden="true">★★★★★</span><span class="oculto">5 de 5 estrellas</span></span></li>
+      </ul>
+    </section>
+
+    <section class="seccion contenedor cotiza" id="cotiza">
+      <div>
+        <span class="etiqueta etiqueta--clara">Cotiza</span>
+        <h2>Tu pase de abordar empieza aquí</h2>
+        <p>Cuéntanos a dónde quieres ir y te mandamos opciones por WhatsApp en menos de una hora, en horario de oficina.</p>
+        <p class="direccion">📍 Centro Comercial Las Américas, local 12, Zona 14, Ciudad de Guatemala</p>
+      </div>
+      <form class="pase" id="formulario-cotiza" action="#cotiza" method="get" novalidate>
+        <div class="pase__ruta" aria-hidden="true">
+          <div><b class="pase__codigo">GUA</b><span class="pase__ciudad">Guatemala</span></div>
+          <svg viewBox="0 0 24 24"><path d="M2 13 22 5l-6 15-3-6-6 3 2-5z" /></svg>
+          <div><b class="pase__codigo pase__codigo--destino">???</b><span class="pase__ciudad pase__ciudad--destino">Elige tu destino</span></div>
+        </div>
+        <div class="pase__campos">
+          <label>Destino
+            <select name="destino" required>
+              <option value="">Elige uno</option>
+              <option data-codigo="CUN">Cancún</option>
+              <option data-codigo="CTG">Cartagena</option>
+              <option data-codigo="CUZ">Machu Picchu</option>
+              <option data-codigo="JFK">Nueva York</option>
+              <option data-codigo="MAD">Madrid</option>
+              <option data-codigo="RTB">Roatán</option>
+              <option data-codigo="MCO">Orlando</option>
+              <option data-codigo="???">Otro destino</option>
+            </select>
+          </label>
+          <label>Salida <input name="salida" type="date" required /></label>
+          <label>Viajeros <input name="viajeros" type="number" min="1" max="30" value="2" required inputmode="numeric" /></label>
+          <label>Nombre <input name="nombre" type="text" autocomplete="name" required maxlength="80" /></label>
+          <label class="pase__ancho">WhatsApp <input name="whatsapp" type="tel" autocomplete="tel" required inputmode="tel" pattern="[0-9 +-]{8,15}" /></label>
+        </div>
+        <div class="pase__pie">
+          <span class="pase__barras" aria-hidden="true"></span>
+          <button class="boton boton--sol" type="submit">Pedir cotización</button>
+        </div>
+        <p class="pase__nota">Demo: no se envía ningún dato.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie contenedor">
+    <p><b>Sitio de demostración.</b> Rumbo Quetzal es un negocio ficticio creado para mostrar lo que se puede construir. Precios de ejemplo.</p>
+    <p>Diseñado y programado por <a href="https://fernandolf.github.io/kodia/" target="_blank" rel="noopener">KódIA</a> · <a href="../index.html">Ver más demos</a></p>
+  </footer>
+
+  <dialog class="aviso" id="aviso-demo" aria-labelledby="aviso-titulo">
+    <h2 id="aviso-titulo">✈ Esto es una demostración</h2>
+    <p>En el sitio real, tu solicitud llega por WhatsApp a un asesor y recibes opciones de vuelo y hotel en minutos.</p>
+    <form method="dialog"><button class="boton boton--sol" type="submit">Entendido</button></form>
+  </dialog>
+</body>
+</html>
