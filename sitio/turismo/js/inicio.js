@@ -15,7 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
 function iniciarViaje(camino) {
   const seccion = document.querySelector(".viaje");
   const portada = seccion?.querySelector(".portada");
-  const svg = seccion?.querySelector(".mapa__svg");
   const paradas = [...(seccion?.querySelectorAll(".parada") ?? [])];
   const lista = seccion?.querySelector(".cinta__nudos");
   const cinta = seccion?.querySelector(".cinta");
@@ -42,23 +41,9 @@ function iniciarViaje(camino) {
 
   const ajustarAlto = () => seccion.style.setProperty("height", `${(MAPA + n + FIN + 1) * innerHeight}px`);
   const tramo = () => (seccion.offsetHeight - innerHeight) / (MAPA + n + FIN);
-  // El punto del mapa hacia donde se hace el zoom: Antigua, la primera parada
-  const ajustarZoom = () => {
-    if (!svg) return;
-    const w = svg.clientWidth;
-    const h = svg.clientHeight;
-    const vb = svg.viewBox.baseVal;
-    const escala = Math.min(w / vb.width, h / vb.height);
-    const x = (w - vb.width * escala) / 2 + (157 - vb.x) * escala;
-    const y = (h - vb.height * escala) / 2 + (341 - vb.y) * escala;
-    seccion.style.setProperty("--ox", `${x}px`);
-    seccion.style.setProperty("--oy", `${y}px`);
-  };
   ajustarAlto();
-  ajustarZoom();
   addEventListener("resize", () => {
     ajustarAlto();
-    ajustarZoom();
     pedir();
   });
 
@@ -150,7 +135,7 @@ async function cargarCamino(camino, paradas) {
   const ahorro = navigator.connection && navigator.connection.saveData;
   if (!canvas || ahorro || !soportaWebGL()) return;
   try {
-    const { iniciarCamino } = await import("./camino.js?v=b52cf93ad8");
+    const { iniciarCamino } = await import("./camino.js?v=f07ec1b0f5");
     const escena = await iniciarCamino(canvas, { paradas, sinMovimiento, fin: FIN });
     camino.fijar = escena.fijar;
     document.querySelector(".viaje")?.classList.add("viaje--3d");

@@ -85,33 +85,22 @@ p { margin: 0 0 1em; color: var(--suave); }
    Sin JS las paradas van una debajo de otra. Con JS la sección mide varias pantallas y todo queda fijo. */
 .viaje { position: relative; background: linear-gradient(180deg, #9fd8ee, #d9f0f6); }
 .viaje__lienzo { display: none; }
-.portada { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 30px; min-height: 100vh; min-height: 100svh; padding: 110px max(4vw, 20px) 60px; background: repeating-radial-gradient(circle at 20% 120%, transparent 0 22px, rgba(255, 255, 255, 0.18) 22px 24px), linear-gradient(180deg, #8fd0ea, #bfe6f2); overflow: hidden; }
+.portada { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 30px; min-height: 100vh; min-height: 100svh; padding: 90px max(4vw, 20px) 40px; background: radial-gradient(ellipse at 70% 50%, #f3ead6, #e6d7b8 80%); overflow: hidden; }
 .portada__texto { position: relative; z-index: 1; max-width: 560px; padding: 30px; border-radius: 10px; background: var(--papel); box-shadow: var(--sombra-papel); transform: rotate(-1deg); }
 .portada__texto p:not(.sello) { font-size: 1.1rem; }
-.mapa { margin: 0; }
-.mapa__svg { display: block; width: 100%; max-height: 78vh; overflow: visible; filter: drop-shadow(0 14px 18px rgba(30, 70, 90, 0.3)); }
-.mapa__sombra { fill: #f3e6c9; transform: translate(6px, 8px); }
-.mapa__tierra { fill: #a9d47f; }
-.mapa__selva { fill: #3f8f55; }
-.mapa__altiplano { fill: #c4dd8c; }
-.mapa__costa { fill: #e9da9e; }
-.mapa__lago { fill: #3e93cf; }
-.mapa__borde { fill: none; stroke: var(--papel); stroke-width: 3; stroke-linejoin: round; }
-.mapa__olas path { fill: none; stroke: rgba(255, 255, 255, 0.8); stroke-width: 2.5; stroke-linecap: round; }
-.mapa__mar { font: italic 700 15px var(--titulo); fill: #2d6f8f; }
-.mapa__volcanes use { fill: #6d7f9a; }
-.mapa__volcanes .blanco, .mapa__parada .blanco { fill: #fff; }
-.mapa__parada circle { fill: var(--rojo); stroke: #fff; stroke-width: 2; }
-.mapa__parada use { fill: var(--maiz); }
-.mapa__parada[data-parada="tikal"] use { fill: #d6c7a9; }
-.mapa__parada[data-parada="semuc"] use { fill: #2fc1c4; }
-.mapa__parada[data-parada="livingston"] use { fill: var(--selva); }
-.mapa__parada[data-parada="chichicastenango"] use { fill: var(--tinta); }
-.mapa__parada .tronco { fill: #8a6239; }
-.mapa__parada text { font: 800 15px var(--texto); fill: var(--tinta); paint-order: stroke; stroke: var(--papel); stroke-width: 5px; stroke-linejoin: round; }
-.mapa__parada .guia { fill: none; stroke: var(--tinta); stroke-width: 1.2; stroke-dasharray: 3 3; }
-.mapa__rosa path { fill: var(--tinta); }
-.mapa__rosa text { font: 800 14px var(--titulo); fill: var(--tinta); text-anchor: middle; }
+/* El mapa ilustrado y sus pines (posiciones medidas sobre la ilustración) */
+.mapa { position: relative; justify-self: center; height: min(82vh, 760px); aspect-ratio: 3 / 4; margin: 0; }
+.mapa__img { width: 100%; height: 100%; border-radius: 6px; -webkit-mask: radial-gradient(ellipse 72% 70% at 50% 50%, #000 72%, transparent 100%); mask: radial-gradient(ellipse 72% 70% at 50% 50%, #000 72%, transparent 100%); }
+.mapa__pines { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.pin { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: var(--papel); color: var(--tinta); font-weight: 800; font-size: 0.85rem; text-decoration: none; white-space: nowrap; box-shadow: var(--sombra-papel); transform: translate(-50%, -50%); transition: transform 0.25s; }
+.pin b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--rojo); color: #fff; font-size: 0.75rem; }
+.pin:hover, .pin:focus-visible { transform: translate(-50%, -50%) scale(1.08); }
+.pin--tikal { left: 59%; top: 20%; }
+.pin--semuc { left: 50%; top: 61%; }
+.pin--livingston { left: 82%; top: 46%; }
+.pin--chichicastenango { left: 22%; top: 46%; }
+.pin--atitlan { left: 16%; top: 72%; }
+.pin--antigua { left: 43%; top: 87%; }
 .portada__baja { display: none; }
 .paradas { display: grid; gap: 34px; padding: 50px max(4vw, 20px) 80px; }
 .cinta { display: none; }
@@ -127,6 +116,9 @@ p { margin: 0 0 1em; color: var(--suave); }
 .ficha--platillo { background: #fde3cf; }
 .ficha--idioma { background: #e1effa; }
 .ficha--traje { background: #f6e1ef; }
+.ficha__plato { position: absolute; top: -22px; right: -12px; width: 86px; height: auto; filter: drop-shadow(0 6px 6px rgba(70, 45, 20, 0.25)); transform: rotate(6deg); }
+.ficha--platillo b { padding-right: 62px; }
+.ficha--platillo span:last-child { padding-right: 40px; }
 .ficha__icono { position: absolute; top: 6px; right: 8px; font-size: 1.3rem; }
 .ficha small { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--suave); }
 .ficha b { font-family: var(--titulo); font-size: 1.05rem; line-height: 1.2; padding-right: 26px; }
@@ -138,7 +130,8 @@ p { margin: 0 0 1em; color: var(--suave); }
 .viaje--viva .portada { position: absolute; inset: 0; z-index: 2; opacity: calc(1 - var(--salida, 0)); visibility: visible; }
 .viaje--viva .portada.fuera { visibility: hidden; }
 .viaje--viva .portada__texto { transform: translateY(calc(var(--zoom, 0) * -60px)) rotate(-1deg); opacity: calc(1 - var(--zoom, 0) * 2.2); }
-.viaje--viva .mapa__svg { transform-origin: var(--ox, 50%) var(--oy, 60%); transform: scale(calc(1 + var(--zoom, 0) * var(--zoom, 0) * 9)); }
+.viaje--viva .mapa { transform-origin: 43% 76%; transform: scale(calc(1 + var(--zoom, 0) * var(--zoom, 0) * 9)); }
+.viaje--viva .mapa__pines { opacity: calc(1 - var(--zoom, 0) * 3); }
 .viaje--viva .portada__baja { position: absolute; left: 50%; bottom: 22px; display: grid; justify-items: center; gap: 4px; margin: 0; transform: translateX(-50%); color: var(--tinta); font-weight: 800; opacity: calc(1 - var(--zoom, 0) * 4); }
 .viaje--viva .portada__baja span { padding: 6px 14px; border-radius: 999px; background: var(--papel); box-shadow: var(--sombra-papel); }
 .viaje--viva .portada__baja::after { content: ""; width: 14px; height: 14px; border-right: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta); transform: rotate(45deg); animation: bajar 1.6s ease-in-out infinite; }
@@ -206,7 +199,7 @@ p { margin: 0 0 1em; color: var(--suave); }
 .postal:nth-child(even) { transform: rotate(0.6deg); }
 .postal:hover { transform: rotate(0) translateY(-4px); }
 .postal[hidden] { display: none; }
-.postal__dibujo { align-self: center; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 4px; background: linear-gradient(180deg, #9fd8ee, #e8f6fa); }
+.postal__dibujo { align-self: center; width: 100%; height: auto; }
 .postal__texto { position: relative; padding: 8px 4px 6px 20px; border-left: 2px dashed rgba(43, 33, 24, 0.2); margin-left: 16px; }
 .postal__texto h2 { font-size: 1.45rem; padding-right: 86px; }
 .postal__texto > p { font-size: 0.95rem; }
@@ -261,7 +254,10 @@ p { margin: 0 0 1em; color: var(--suave); }
   .viaje--viva .portada { padding-top: 84px; }
   .portada__texto { padding: 20px; }
   .portada__texto p:not(.sello) { font-size: 1rem; }
-  .mapa__svg { max-height: 46vh; margin-inline: auto; }
+  .mapa { height: 50vh; }
+  .pin { padding: 3px; }
+  .pin span { display: none; }
+  .viaje--viva .portada__baja { display: none; }
 }
 @media (max-width: 640px) {
   .cabecera { top: 10px; }

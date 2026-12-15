@@ -5,8 +5,16 @@
 import * as THREE from "../../vendor/three.module.min.js";
 import { pintarEscena, pintarArbol, pintarNube, pintarCerros, pintarPapel } from "./papel.js";
 
-// Cuando lleguen las ilustraciones, cada parada usa su imagen en lugar del dibujo hecho con código
-const IMAGENES = {};
+// La ilustración de cada parada (papel recortado, sin fondo) y su proporción ancho / alto.
+// Si una parada no tiene imagen, se usa el dibujo hecho con código (papel.js).
+const IMAGENES = {
+  antigua: ["img/paradas/antigua.webp", 1.396],
+  atitlan: ["img/paradas/atitlan.webp", 1.43],
+  chichicastenango: ["img/paradas/chichicastenango.webp", 1.407],
+  semuc: ["img/paradas/semuc.webp", 1.404],
+  tikal: ["img/paradas/tikal.webp", 1.381],
+  livingston: ["img/paradas/livingston.webp", 1.453],
+};
 
 // Cielo de cada parada: arriba, horizonte y cuánta luz hay
 const CIELOS = {
@@ -123,16 +131,19 @@ export async function iniciarCamino(canvas, { paradas, sinMovimiento = false, fi
     grupo.lookAt(mira.x, 0, mira.z);
 
     const ancho = 11;
-    const alto = (ancho * 2) / 3;
-    const mat = new THREE.MeshBasicMaterial({ map: textura(pintarEscena(p.id)), transparent: true, alphaTest: 0.05, side: THREE.DoubleSide });
+    const imagen = IMAGENES[p.id];
+    const alto = ancho / (imagen ? imagen[1] : 1.5);
+    const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, opacity: imagen ? 0 : 1 }); // invisible hasta que cargue la imagen
     matLaminas.push(mat);
-    if (IMAGENES[p.id]) {
-      cargador.load(IMAGENES[p.id], (t) => {
+    if (imagen) {
+      cargador.load(imagen[0], (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 8;
         mat.map = t;
+        mat.opacity = 1;
         mat.needsUpdate = true;
       });
-    }
+    } else mat.map = textura(pintarEscena(p.id));
     const lamina = new THREE.Mesh(new THREE.PlaneGeometry(ancho, alto), mat);
     lamina.position.set(0, alto / 2 + 0.35, 0);
     // La base de cartón donde se para la maqueta
