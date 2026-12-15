@@ -1,14 +1,14 @@
 // Casa Bruma · el sonido del lugar, sintetizado en el navegador (sin archivos de audio).
 // Base musical: un acorde suave que respira (como música de spa) y un cuenco tibetano cada tanto.
-// Encima, el lugar: olitas que llegan de vez en cuando, gotitas, brisa, lluvia o vapor según el aroma.
-// Nada de ruido grave constante: es lo que suena a "soplar un micrófono".
+// Encima, el lugar con sonidos sueltos: gotitas, pájaros, campanitas y lluvia hecha de gotas sobre hojas.
+// Sin ruido continuo (agua o viento hechos con ruido suenan a siseo o a soplar un micrófono).
 // El navegador solo deja sonar audio después de un toque: por eso todo arranca en encender().
 
 const MEZCLA = {
-  lavanda: { musica: 1, olas: 0.55, brisa: 0.05, lluvia: 0, vapor: 0, gotas: 0.7 },
-  bosque: { musica: 0.7, olas: 0.25, brisa: 0.03, lluvia: 0.22, vapor: 0, gotas: 0 },
-  frutos: { musica: 1, olas: 0.4, brisa: 0, lluvia: 0.07, vapor: 0, gotas: 0.5 },
-  eucalipto: { musica: 0.85, olas: 0.3, brisa: 0, lluvia: 0, vapor: 0.05, gotas: 0.35 },
+  lavanda: { musica: 1, lluvia: 0 },
+  bosque: { musica: 0.75, lluvia: 1 },
+  frutos: { musica: 1, lluvia: 0 },
+  eucalipto: { musica: 0.9, lluvia: 0 },
 };
 
 // Dos acordes que se alternan despacio (Re mayor 9 y Si menor 7): abiertos y tranquilos
@@ -20,7 +20,8 @@ const ACORDES = [
 export function crearSonido() {
   /** @type {AudioContext | null} */
   let ctx = null;
-  let maestro, eco, capas = {}, voces = [];
+  let maestro, eco, pizca, capas = {}, voces = [];
+  let relojLluvia = 0;
   let aroma = "lavanda";
   let activo = false;
   let temporizadores = [];
@@ -47,26 +48,6 @@ export function crearSonido() {
       for (let i = 0; i < borde; i++) { d[i] *= i / borde; d[largo - 1 - i] *= i / borde; }
     }
     return buf;
-  }
-
-  function capaDeRuido(buf, graves, agudos, q = 0.5) {
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    const pasaAltos = ctx.createBiquadFilter();
-    pasaAltos.type = "highpass";
-    pasaAltos.frequency.value = graves;
-    const pasaBajos = ctx.createBiquadFilter();
-    pasaBajos.type = "lowpass";
-    pasaBajos.frequency.value = agudos;
-    pasaBajos.Q.value = q;
-    const nivel = ctx.createGain(); // cuánto de esta capa según el aroma
-    nivel.gain.value = 0;
-    const ola = ctx.createGain(); // envolvente que va y viene
-    ola.gain.value = 1;
-    src.connect(pasaAltos).connect(pasaBajos).connect(ola).connect(nivel).connect(maestro);
-    src.start(ctx.currentTime + Math.random() * 0.3);
-    return { nivel, ola, pasaBajos };
   }
 
   // Un eco largo y suave que da sensación de espacio abierto
@@ -96,12 +77,15 @@ export function crearSonido() {
     maestro.connect(compresor).connect(ctx.destination);
     eco = crearEco();
 
-    const rosa = ruidoRosa(5);
-    capas.olas = capaDeRuido(rosa, 320, 1300, 0.4); // agua que llega a la orilla
-    capas.olas.ola.gain.value = 0.15;
-    capas.brisa = capaDeRuido(rosa, 900, 2600, 0.3); // aire entre las hojas, muy bajito
-    capas.lluvia = capaDeRuido(rosa, 1200, 6500, 0.3);
-    capas.vapor = capaDeRuido(rosa, 2500, 7000, 0.6);
+    pizca = ruidoRosa(0.12); // un pedacito de ruido: cada gota de lluvia es un instante de esto
+    capas.lluvia = { nivel: ctx.createGain() };
+    capas.lluvia.nivel.gain.value = 0;
+    const brilloLluvia = ctx.createBiquadFilter();
+    brilloLluvia.type = "bandpass";
+    brilloLluvia.frequency.value = 3800;
+    brilloLluvia.Q.value = 0.6;
+    capas.lluvia.entrada = brilloLluvia;
+    brilloLluvia.connect(capas.lluvia.nivel).connect(maestro);
 
     // Música: cada voz es un par de senos casi iguales (se mecen solos) por un filtro suave
     const filtroMusica = ctx.createBiquadFilter();
@@ -138,7 +122,7 @@ export function crearSonido() {
   function aplicarMezcla(suave = 1.6) {
     const m = MEZCLA[aroma];
     const t = ctx.currentTime;
-    for (const k of ["olas", "brisa", "lluvia", "vapor", "musica"]) capas[k].nivel.gain.setTargetAtTime(m[k] ?? 0, t, suave);
+    for (const k of ["lluvia", "musica"]) capas[k].nivel.gain.setTargetAtTime(m[k] ?? 0, t, suave);
   }
 
   // ---------- Música que respira ----------
@@ -183,18 +167,6 @@ export function crearSonido() {
     tono(base * 5.4, "sine", t, 0.01, 0.01, 3);
   }
 
-  function ola() {
-    // una ola pequeña: sube en ~1,5 s y se retira en ~3 s
-    const g = capas.olas.ola.gain;
-    const t = ctx.currentTime;
-    const fuerza = 0.5 + Math.random() * 0.5;
-    g.cancelScheduledValues(t);
-    g.setTargetAtTime(fuerza, t, 0.6);
-    g.setTargetAtTime(0.12, t + 1.6, 1.1);
-    capas.olas.pasaBajos.frequency.setTargetAtTime(900 + fuerza * 900, t, 0.6);
-    capas.olas.pasaBajos.frequency.setTargetAtTime(800, t + 1.6, 1.2);
-  }
-
   function gotita(fuerza = 0.5) {
     const t = ctx.currentTime + 0.01;
     const f = 700 + Math.random() * 700;
@@ -222,12 +194,28 @@ export function crearSonido() {
     tono(f, "sine", t, 0.016, 0.005, 2.6, Math.random() * 1.4 - 0.7);
   }
 
-  function chorroDeVapor() {
-    const g = capas.vapor.ola.gain;
-    const t = ctx.currentTime;
-    g.cancelScheduledValues(t);
-    g.setTargetAtTime(4, t, 0.3);
-    g.setTargetAtTime(1, t + 1.5, 1.2);
+  // Lluvia sobre hojas: muchas gotas cortitas y suaves, cada una en un lugar distinto del espacio
+  function lluviaDeGotas() {
+    clearInterval(relojLluvia);
+    if (!activo || aroma !== "bosque") return;
+    relojLluvia = window.setInterval(() => {
+      const t0 = ctx.currentTime + 0.05;
+      const n = 3 + Math.floor(Math.random() * 4);
+      for (let k = 0; k < n; k++) {
+        const t = t0 + Math.random() * 0.1;
+        const src = ctx.createBufferSource();
+        src.buffer = pizca;
+        const g = ctx.createGain();
+        const pico = 0.04 + Math.random() * 0.1;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(pico, t + 0.002);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.02 + Math.random() * 0.03);
+        const p = ctx.createStereoPanner();
+        p.pan.value = Math.random() * 2 - 1;
+        src.connect(g).connect(p).connect(capas.lluvia.entrada);
+        src.start(t, Math.random() * 0.06, 0.06);
+      }
+    }, 100);
   }
 
   // Cada sonido suelto lleva su propio reloj al azar
@@ -243,13 +231,13 @@ export function crearSonido() {
   function programar() {
     temporizadores.forEach(clearTimeout);
     temporizadores = [];
+    clearInterval(relojLluvia);
     if (!activo) return;
     repetir(tocarAcorde, 14000, 18000);
-    repetir(ola, 3500, 7000);
-    if (aroma === "lavanda") { repetir(cuenco, 14000, 20000); repetir(() => gotita(0.4), 1800, 4500); }
-    if (aroma === "bosque") repetir(pajaro, 2500, 6500);
-    if (aroma === "frutos") { repetir(campanita, 1600, 3800); repetir(() => gotita(0.3), 2500, 6000); }
-    if (aroma === "eucalipto") { repetir(chorroDeVapor, 7000, 11000); repetir(() => gotita(0.35), 2200, 5000); }
+    if (aroma === "lavanda") { repetir(cuenco, 14000, 20000); repetir(() => gotita(0.35), 2500, 6000); }
+    if (aroma === "bosque") { repetir(pajaro, 2500, 6500); lluviaDeGotas(); }
+    if (aroma === "frutos") { repetir(campanita, 1800, 4200); repetir(() => gotita(0.3), 3000, 7000); }
+    if (aroma === "eucalipto") { repetir(cuenco, 16000, 24000); repetir(() => gotita(0.35), 1500, 4000); }
   }
 
   return {
@@ -263,7 +251,6 @@ export function crearSonido() {
       aplicarMezcla(1);
       tocarAcorde();
       cuenco();
-      window.setTimeout(ola, 1200);
       programar();
       return true;
     },
@@ -272,6 +259,7 @@ export function crearSonido() {
       activo = false;
       temporizadores.forEach(clearTimeout);
       temporizadores = [];
+      clearInterval(relojLluvia);
       maestro.gain.setTargetAtTime(0, ctx.currentTime, 0.5);
       window.setTimeout(() => { if (!activo) ctx.suspend(); }, 2500);
     },

@@ -6,7 +6,7 @@ const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const AROMAS = {
   lavanda: {
     titulo: "Lavanda y flor de orquídea",
-    texto: "Calma la mente y prepara el cuerpo para un sueño profundo. Pétalos lila cayendo, viento suave y un cuenco que vibra.",
+    texto: "Calma la mente y prepara el cuerpo para un sueño profundo. Pétalos lila cayendo, música suave y un cuenco que vibra.",
   },
   bosque: {
     titulo: "Bosque nuboso después de la lluvia",
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // El sonido se prepara (sin sonar) para que la entrada lo pueda encender con el primer toque
   try {
-    const { crearSonido } = await import("./sonido.js?v=e9602acb14");
+    const { crearSonido } = await import("./sonido.js?v=1c2554287c");
     escena.sonido = crearSonido();
   } catch { /* sin sonido */ }
 
@@ -192,18 +192,17 @@ function iniciarRituales() {
 
 // ---------- Un día: el cielo cambia con el scroll ----------
 const CIELOS = [
-  // hora, color de arriba, color de abajo, volcanes
-  [5.5, [61, 53, 102], [199, 154, 184], [92, 74, 126]],
-  [6.6, [243, 184, 200], [253, 226, 196], [156, 132, 190]],
-  [9, [190, 204, 240], [244, 230, 246], [150, 140, 200]],
-  [13, [170, 196, 242], [238, 240, 251], [140, 136, 196]],
-  [16, [233, 183, 212], [253, 224, 194], [154, 126, 186]],
-  [18.4, [124, 92, 168], [247, 167, 124], [96, 70, 132]],
-  [19.6, [46, 41, 82], [109, 79, 134], [40, 32, 66]],
-  [21, [26, 24, 56], [62, 50, 99], [28, 24, 50]],
+  // hora, tinte que multiplica la foto (rgb), fuerza del tinte, brillo, saturación, tono, sol visible
+  [5.5, [70, 62, 140], 0.8, 0.6, 0.7, -10, 0],
+  [6.6, [255, 196, 212], 0.35, 1.02, 0.95, -6, 1],
+  [9, [196, 222, 255], 0.5, 1.2, 0.62, -18, 1],
+  [13, [212, 232, 255], 0.55, 1.3, 0.55, -22, 1],
+  [16, [255, 222, 196], 0.32, 1.12, 0.85, -4, 1],
+  [18.4, [255, 255, 255], 0, 1, 1.08, 0, 0.4],
+  [19.6, [92, 78, 170], 0.72, 0.72, 0.85, -8, 0],
+  [21, [38, 38, 102], 0.88, 0.55, 0.7, -12, 0],
 ];
 const mezclar = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
-const rgb = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 function iniciarDia() {
@@ -215,16 +214,23 @@ function iniciarDia() {
   const luna = seccion?.querySelector(".astro--luna");
   if (!seccion || !cielo || !hora || !sol || !luna) return;
   let actual = 5.5, meta = 5.5, corriendo = false, previo = 0;
+  const escenas = [...seccion.querySelectorAll(".escena")];
+  const pie = seccion.querySelector(".escenas__pie");
+  let escenaActual = 0, esperaPie = 0;
 
   const pintar = (h) => {
     let i = 0;
     while (i < CIELOS.length - 2 && h > CIELOS[i + 1][0]) i++;
-    const [h0, a0, b0, m0] = CIELOS[i];
-    const [h1, a1, b1, m1] = CIELOS[i + 1];
-    const k = Math.min(1, Math.max(0, (h - h0) / (h1 - h0)));
-    cielo.style.setProperty("--cielo-a", rgb(mezclar(a0, a1, k)));
-    cielo.style.setProperty("--cielo-b", rgb(mezclar(b0, b1, k)));
-    cielo.style.setProperty("--montes", rgb(mezclar(m0, m1, k)));
+    const c0 = CIELOS[i], c1 = CIELOS[i + 1];
+    const k = Math.min(1, Math.max(0, (h - c0[0]) / (c1[0] - c0[0])));
+    const entre = (j) => c0[j] + (c1[j] - c0[j]) * k;
+    const tinte = mezclar(c0[1], c1[1], k);
+    cielo.style.setProperty("--tinte", `${tinte[0]} ${tinte[1]} ${tinte[2]}`);
+    cielo.style.setProperty("--tinte-a", entre(2).toFixed(3));
+    cielo.style.setProperty("--brillo", entre(3).toFixed(3));
+    cielo.style.setProperty("--sat", entre(4).toFixed(3));
+    cielo.style.setProperty("--tono", `${entre(5).toFixed(1)}deg`);
+    cielo.style.setProperty("--sol", entre(6).toFixed(3));
     const noche = Math.max(suave(18.8, 20, h), 1 - suave(5.5, 6.3, h));
     cielo.style.setProperty("--noche", noche.toFixed(3));
     // el sol hace un arco de 6:00 a 18:30; la luna sale después
@@ -235,11 +241,21 @@ function iniciarDia() {
     const m = Math.min(1, Math.max(0, (h - 18.6) / 3));
     luna.style.setProperty("--x", `${(0.9 - 0.25 * m) * w}px`);
     luna.style.setProperty("--y", `${al * 0.6 - m * al * 0.42}px`);
+    cielo.style.setProperty("--luna-x", `${(0.9 - 0.25 * m) * 100}%`);
     const hh = Math.floor(h), mm = Math.floor((h - hh) * 4) * 15;
     hora.textContent = `${hh}:${String(mm).padStart(2, "0")}`;
     let activo = 0;
     items.forEach((li, k) => { if (h >= Number(li.getAttribute("data-hora")) - 0.5) activo = k; });
     items.forEach((li, k) => { li.classList.toggle("ahora", k === activo); li.classList.toggle("vecina", k === activo + 1); });
+    if (activo !== escenaActual) {
+      escenaActual = activo;
+      escenas.forEach((img, k) => img.classList.toggle("es-visible", k === activo));
+      if (pie) {
+        pie.classList.add("cambiando");
+        clearTimeout(esperaPie);
+        esperaPie = window.setTimeout(() => { pie.textContent = items[activo]?.getAttribute("data-escena") ?? ""; pie.classList.remove("cambiando"); }, 500);
+      }
+    }
   };
 
   const animar = (t) => {
