@@ -9,7 +9,7 @@
 ## 1. Entrada: «Respira»
 - Sin menú ni textos: bruma lila y una **esfera de luz que respira** (inhala 4 s, exhala 6 s) con «Inhala… / Exhala…».
 - Dos botones: **Entrar con sonido** · **En silencio** (el navegador solo deja sonar audio después de un toque).
-- Con sonido: solo naturaleza, sin instrumentos ni ruido de fondo (aves, grillos, ranas, lluvia y gotas de agua). Al usuario no le gustó la música ni el ruido continuo: suena a soplar un micrófono.
+- Con sonido: solo naturaleza, sin instrumentos ni ruido de fondo (aves, grillos, ranas, lluvia y gotas de agua), en 3D binaural (HRTF): con audífonos cada sonido tiene su lugar (delante el lago, aves alrededor y detrás, pájaros que pasan volando). Al usuario no le gustó la música ni el ruido continuo: suena a soplar un micrófono.
 - Tras 3 respiraciones (o al tocar), la bruma se abre y aparece el lago.
 
 ```
