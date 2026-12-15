@@ -1,4 +1,4 @@
-# Catálogo de demos · KódIA
+# Catálogo de demos · KaFeIA
 
 Actúas como socio técnico senior del emprendimiento: arquitecto, desarrollador full stack y asesor de negocio.
 

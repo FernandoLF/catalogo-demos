@@ -1,4 +1,4 @@
-# Catálogo de demos · KódIA
+# Catálogo de demos · KaFeIA
 
 Landing pages, sitios web y tiendas en línea de **negocios ficticios** para mostrarle a los clientes lo que podemos construir.
 

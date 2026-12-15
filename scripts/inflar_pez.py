@@ -155,7 +155,7 @@ def escribir_glb(ruta, pos, normales, uv, idx, jpg, boca):
         binario += pad(p)
         off = len(binario)
     gltf = {
-        "asset": {"version": "2.0", "generator": "KodIA inflar_pez.py"},
+        "asset": {"version": "2.0", "generator": "KaFeIA inflar_pez.py"},
         "scene": 0,
         "scenes": [{"nodes": [0]}],
         "nodes": [{"name": "pez", "mesh": 0, "extras": {"boca": boca}}],
