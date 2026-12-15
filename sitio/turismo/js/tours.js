@@ -1,12 +1,6 @@
-// Camino Chapín · página de tours: dibuja cada postal y filtra por tipo de viaje
-import { pintarEscena } from "./papel.js";
+// Camino Chapín · página de tours: filtra las postales por tipo de viaje
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Las postales usan el mismo dibujo de papel de cada parada del camino
-  document.querySelectorAll("canvas[data-escena]").forEach((c) => {
-    if (c instanceof HTMLCanvasElement) pintarEscena(c.dataset.escena ?? "", c, 600);
-  });
-
   const botones = [...document.querySelectorAll("[data-filtro]")];
   const postales = [...document.querySelectorAll(".postal")];
   const conteo = document.querySelector(".conteo");
