@@ -8,42 +8,95 @@ const ORIGEN = { nombre: "Guatemala", lat: 14.58, lon: -90.53 };
 
 document.addEventListener("DOMContentLoaded", () => {
   iniciarMenu();
+  iniciarTablero();
+  iniciarAterrizaje();
   iniciarCotizacion();
-  const globo = { fijar: () => {} };
+  const globo = { fijar: (_y, _ver) => {} };
   const destinos = iniciarRuta(globo);
   cargarGlobo(globo, destinos);
 });
 
+// Menú: la ventanilla abre la cabina del avión; cada ventanilla de la cabina lleva a una sección
 function iniciarMenu() {
-  const boton = document.querySelector(".barra__menu");
-  const lista = document.querySelector(".barra__enlaces");
-  if (!boton || !lista) return;
-  const cerrar = () => {
-    lista.classList.remove("abierto");
-    boton.setAttribute("aria-expanded", "false");
-    boton.setAttribute("aria-label", "Abrir menú");
-  };
+  const boton = document.querySelector(".ventanilla");
+  const cabina = document.getElementById("cabina");
+  if (!boton || !(cabina instanceof HTMLDialogElement) || typeof cabina.showModal !== "function") return;
+  boton.setAttribute("aria-expanded", "false");
   boton.addEventListener("click", () => {
-    const abierto = lista.classList.toggle("abierto");
-    boton.setAttribute("aria-expanded", String(abierto));
-    boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    cabina.showModal();
+    boton.setAttribute("aria-expanded", "true");
+    // Las persianas suben un momento después de abrir, para que se vea el movimiento
+    requestAnimationFrame(() => requestAnimationFrame(() => cabina.classList.add("lista")));
   });
-  lista.querySelectorAll("a").forEach((a) => a.addEventListener("click", cerrar));
+  cabina.addEventListener("close", () => {
+    cabina.classList.remove("lista");
+    boton.setAttribute("aria-expanded", "false");
+  });
+  cabina.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => cabina.close()));
+}
 
-  // Marca en el menú la sección donde vas
-  const enlaces = new Map([...lista.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
+// Tablero de salidas: muestra dónde vas; al cambiar, cada letra gira hasta la nueva
+const LETRAS = 12;
+const tablero = (() => {
+  const caja = document.querySelector(".tablero__letras");
+  if (!caja) return { poner() {} };
+  const paletas = Array.from({ length: LETRAS }, () => {
+    const p = document.createElement("span");
+    p.className = "paleta";
+    return p;
+  });
+  caja.replaceChildren(...paletas);
+  const ABC = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+  let actual = "";
+  let vuelta = 0;
+  return {
+    poner(texto) {
+      const corto = texto.toUpperCase().slice(0, LETRAS);
+      const nuevo = corto.padStart(corto.length + Math.floor((LETRAS - corto.length) / 2), " ").padEnd(LETRAS, " "); // centrado
+      if (nuevo === actual) return;
+      actual = nuevo;
+      const esta = ++vuelta;
+      paletas.forEach((p, k) => {
+        const fin = nuevo[k];
+        if (sinMovimiento || p.textContent === fin) {
+          p.textContent = fin;
+          return;
+        }
+        let pasos = 3 + k; // las de la derecha giran un poco más, como en el aeropuerto
+        const girar = () => {
+          if (esta !== vuelta) return;
+          p.classList.remove("gira");
+          void p.offsetWidth; // reinicia la animación del giro
+          p.classList.add("gira");
+          p.textContent = --pasos > 0 ? ABC[Math.floor(Math.random() * ABC.length)] : fin;
+          if (pasos > 0) setTimeout(girar, 55);
+        };
+        setTimeout(girar, k * 25);
+      });
+    },
+  };
+})();
+
+// Qué dice el tablero: en la ruta, la parada actual; abajo, la sección donde vas
+let zona = "inicio";
+let paradaNombre = "Guatemala";
+function iniciarTablero() {
+  const nombres = { paquetes: "Paquetes", beneficios: "Beneficios", opiniones: "Opiniones", cotiza: "Cotiza" };
   const observador = new IntersectionObserver(
     (entradas) => {
       for (const e of entradas) {
-        if (e.isIntersecting) enlaces.forEach((a, id) => a.setAttribute("aria-current", String(id === e.target.id)));
+        if (!e.isIntersecting) continue;
+        zona = e.target.id;
+        tablero.poner(zona === "inicio" ? paradaNombre : nombres[zona] ?? "");
       }
     },
     { rootMargin: "-45% 0px -50% 0px" }
   );
-  enlaces.forEach((_, id) => {
+  ["inicio", ...Object.keys(nombres)].forEach((id) => {
     const s = document.getElementById(id);
     if (s) observador.observe(s);
   });
+  tablero.poner(paradaNombre);
 }
 
 // La ruta: parada 0 es Guatemala (la portada) y luego un destino por parada
@@ -72,11 +125,12 @@ function iniciarRuta(globo) {
     // Sin animación: las tarjetas van una debajo de otra y el globo muestra todas las rutas
     lista.closest(".itinerario")?.remove();
     seccion.classList.add("ruta--quieta");
-    globo.fijar(destinos.length, 1);
+    globo.fijar(destinos.length);
     return destinos;
   }
 
   seccion.classList.add("ruta--viva");
+  const itinerario = seccion.querySelector(".itinerario");
   const n = paradas.length - 1; // destinos
   const ajustarAlto = () => seccion.style.setProperty("height", `${(PORTADA + n + 1) * innerHeight}px`);
   ajustarAlto();
@@ -104,16 +158,19 @@ function iniciarRuta(globo) {
     // Primero la portada; luego un tramo por destino: el avión vuela y después se queda en el destino
     const y = x - PORTADA;
     const i = Math.min(Math.max(Math.floor(y), 0), n - 1);
-    const f = y - i;
-    const vuelo = suave(f / VUELO);
     const destino = y < 0 ? -1 : i;
-    globo.fijar(destino, destino < 0 ? 0 : vuelo, enPantalla);
+    globo.fijar(y, enPantalla);
+    // Al terminar el recorrido la barra de destinos se desvanece (no se cruza con el logo al subir)
+    itinerario?.classList.toggle("fin", scrollY > seccion.offsetTop + seccion.offsetHeight - innerHeight * 1.02);
 
     const parada = destino < 0 ? 0 : i + 1;
     if (parada !== actual) {
       actual = parada;
+      paradaNombre = paradas[parada].dataset.parada ?? "";
+      if (zona === "inicio") tablero.poner(paradaNombre);
       paradas.forEach((p, k) => {
         p.classList.toggle("actual", k === parada);
+        p.classList.toggle("pasada", k < parada);
         p.toggleAttribute("inert", k !== parada); // las tarjetas ocultas no reciben clics ni foco
       });
       botones.forEach((b, k) => b.setAttribute("aria-current", String(k === parada)));
@@ -131,9 +188,25 @@ function iniciarRuta(globo) {
   return destinos;
 }
 
-function suave(x) {
-  const t = Math.min(Math.max(x, 0), 1);
-  return t * t * (3 - 2 * t);
+// Aterrizaje: al bajar, el sol sube y las nubes se abren (una variable CSS de 0 a 1)
+function iniciarAterrizaje() {
+  const banda = document.querySelector(".aterrizaje");
+  if (!banda || sinMovimiento) return;
+  let pendiente = false;
+  const pintar = () => {
+    pendiente = false;
+    const r = banda.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const avance = Math.min(Math.max((innerHeight - r.top) / (innerHeight + r.height), 0), 1);
+    banda.style.setProperty("--subida", avance.toFixed(3));
+  };
+  addEventListener("scroll", () => {
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(pintar);
+    }
+  }, { passive: true });
+  pintar();
 }
 
 // Pase de abordar: el código del destino cambia al elegirlo, y los botones "Cotizar" de cada destino lo dejan elegido
@@ -185,10 +258,10 @@ async function cargarGlobo(globo, destinos) {
   const ahorro = navigator.connection && navigator.connection.saveData;
   if (!canvas || ahorro || !soportaWebGL()) return;
   try {
-    const { iniciarGlobo } = await import("./globo.js?v=3c34ff0984");
-    const escena = await iniciarGlobo(canvas, { origen: ORIGEN, destinos, sinMovimiento });
+    const { iniciarGlobo } = await import("./globo.js?v=ffefb46333");
+    const escena = await iniciarGlobo(canvas, { origen: ORIGEN, destinos, sinMovimiento, parteVuelo: VUELO });
     globo.fijar = escena.fijar;
-    if (sinMovimiento) escena.fijar(destinos.length, 1);
+    if (sinMovimiento) escena.fijar(destinos.length);
     document.querySelector(".ruta")?.classList.add("ruta--globo");
     dispatchEvent(new Event("scroll"));
   } catch (error) {

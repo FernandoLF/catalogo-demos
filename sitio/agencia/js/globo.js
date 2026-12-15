@@ -6,7 +6,7 @@ import * as THREE from "../../vendor/three.module.min.js";
 
 const R = 1; // radio de la Tierra
 
-export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = false }) {
+export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = false, parteVuelo = 0.55 }) {
   const esTel = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !esTel, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, esTel ? 1.5 : 2));
@@ -39,11 +39,12 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
         mal
       )
     );
-  const [dia, noche, mar, nubesTex] = await Promise.all([
+  const [dia, noche, mar, nubesTex, avionTex] = await Promise.all([
     cargar("img/tierra-dia.webp"),
     cargar("img/tierra-noche.webp"),
     cargar("img/tierra-mar.webp", false),
     cargar("img/nubes.webp", false),
+    cargar("img/avion.webp"),
   ]);
 
   const uTierra = { uSolVista: { value: new THREE.Vector3() }, uMar: { value: mar } };
@@ -140,9 +141,18 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
   });
 
   // ---------- El avioncito ----------
-  const avion = crearAvion();
+  // Es el mismo avión 3D de la página (una imagen): siempre mira a la cámara y se gira hacia donde vuela.
+  // Si va hacia la izquierda se usa la imagen en espejo, para que nunca vuele de cabeza.
+  const avion = crearAvion(avionTex);
   avion.visible = false;
   globo.add(avion);
+  const sombra = new THREE.Sprite(new THREE.SpriteMaterial({ map: texturaPunto(), color: 0x000814, opacity: 0.55, transparent: true, depthWrite: false }));
+  sombra.visible = false;
+  globo.add(sombra);
+  let rumbo = 0; // ángulo en pantalla hacia donde vuela
+  let haciaDerecha = true;
+  const p1 = new THREE.Vector3();
+  const p2 = new THREE.Vector3();
 
   // ---------- Tamaño y posición según la pantalla ----------
   function ajustar() {
@@ -160,33 +170,58 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
   ajustar();
 
   // ---------- Animación ----------
-  // estado: destino (-1 = Guatemala) y vuelo (0 a 1: cuánto ha volado el avión hacia ese destino)
+  // posicion: el avance del scroll (menos de 0 = en Guatemala; 0 a n = un tramo por destino).
+  // El globo no la usa tal cual: la persigue con suavidad, así la rueda del ratón no da saltos.
+  let posicion = -1;
+  let suavizada = -1;
   let destino = -1;
-  let vuelo = 0;
+  let vuelo = 0; // 0 a 1: cuánto ha volado el avión hacia el destino
+  let regreso = 0; // 0 a 1: al final del tramo el globo vuelve a Guatemala para el siguiente vuelo
+  const ultimo = destinos.length - 1;
+  function leer(y) {
+    if (y < 0) {
+      destino = -1;
+      vuelo = 0;
+      regreso = 0;
+      return;
+    }
+    destino = Math.min(Math.floor(y), ultimo);
+    const f = y - destino;
+    vuelo = suave(f / parteVuelo);
+    regreso = destino < ultimo ? suave((f - 0.8) / 0.2) : 0;
+  }
   let visible = false;
   let t = 0;
   const foco = { lat: origen.lat, lon: origen.lon };
   const reloj = new THREE.Clock();
   const puntero = new THREE.Vector2();
-  addEventListener("pointermove", (e) => puntero.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
+  const punteroMeta = new THREE.Vector2();
+  addEventListener("pointermove", (e) => punteroMeta.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
   const tmp = new THREE.Vector3();
   const adelante = new THREE.Vector3();
 
   function cuadro(saltar = false) {
     const dt = Math.min(reloj.getDelta(), 0.05);
     t += dt;
+    // Amortiguación exponencial: igual de suave a 30 o a 120 cuadros por segundo
+    const k = saltar ? 1 : 1 - Math.exp(-dt * 5);
+    suavizada += (posicion - suavizada) * k;
+    if (Math.abs(posicion - suavizada) < 0.0005) suavizada = posicion;
+    leer(suavizada);
+    puntero.lerp(punteroMeta, saltar ? 1 : 1 - Math.exp(-dt * 3));
 
     // Rutas: la actual se dibuja con el avión; las ya visitadas quedan tenues
     rutas.forEach((r, i) => {
       const objetivo = i < destino ? 1 : i === destino ? vuelo : 0;
-      r.mostrado = saltar ? objetivo : r.mostrado + (objetivo - r.mostrado) * Math.min(1, dt * 10);
+      r.mostrado = saltar ? objetivo : r.mostrado + (objetivo - r.mostrado) * (1 - Math.exp(-dt * 12));
       const n = Math.round(r.mostrado * r.segmentos) * r.porSegmento;
       r.tubo.geometry.setDrawRange(0, n);
-      r.tubo.material.opacity = i === destino ? 1 : i < destino ? 0.35 : 0;
+      const meta = i === destino ? 1 - regreso * 0.65 : i < destino ? 0.35 : 0;
+      r.tubo.material.opacity += (meta - r.tubo.material.opacity) * (saltar ? 1 : 1 - Math.exp(-dt * 6));
       r.etiqueta.material.opacity += ((i === destino && vuelo > 0.85 ? 1 : 0) - r.etiqueta.material.opacity) * Math.min(1, dt * 8);
       r.pin.latir(t, i === destino);
     });
-    pinOrigen.latir(t, destino < 0);
+    pinOrigen.latir(t, destino < 0 || regreso > 0.5);
     etiquetaOrigen.material.opacity += ((destino < 0 || vuelo < 0.15 ? 1 : 0) - etiquetaOrigen.material.opacity) * Math.min(1, dt * 8);
 
     // El avión sigue la ruta y el globo lo sigue a él
@@ -196,26 +231,50 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
       avion.visible = true;
       r.curva.getPointAt(vuelo, avion.position);
       r.curva.getPointAt(Math.min(vuelo + 0.01, 1), adelante);
-      avion.up.copy(avion.position).normalize();
-      avion.lookAt(adelante);
-      const escalaAvion = Math.min(1, vuelo * 12, (1 - vuelo) * 12);
-      avion.scale.setScalar(Math.max(0.001, escalaAvion));
+      const escalaAvion = Math.max(0.001, Math.min(1, vuelo * 10, (1 - vuelo) * 10));
+      avion.scale.setScalar(0.17 * escalaAvion);
+      // La sombra en el suelo, debajo del avión: da la sensación de altura
+      sombra.visible = true;
+      sombra.position.copy(avion.position).setLength(R * 1.004);
+      sombra.scale.setScalar(0.13 * escalaAvion);
       objetivo = aLatLon(tmp.copy(avion.position).normalize());
     } else {
       avion.visible = false;
-      if (r && vuelo >= 0.999) objetivo = { lat: r.d.lat, lon: r.d.lon };
+      sombra.visible = false;
+      if (r && vuelo >= 0.999) {
+        // En el destino; al final del tramo el foco se desliza de vuelta a Guatemala
+        const vd = r.v.clone().normalize();
+        const vo = vOrigen.clone().normalize();
+        objetivo = aLatLon(vd.lerp(vo, regreso).normalize());
+      }
     }
     // Suavizado: el globo gira poco a poco hacia el objetivo (por el camino más corto)
-    const k = saltar ? 1 : Math.min(1, dt * 3.2);
-    foco.lat += (objetivo.lat - foco.lat) * k;
-    foco.lon += angulo(objetivo.lon - foco.lon) * k;
+    const kGiro = saltar ? 1 : 1 - Math.exp(-dt * 4);
+    foco.lat += (objetivo.lat - foco.lat) * kGiro;
+    foco.lon += angulo(objetivo.lon - foco.lon) * kGiro;
     const v = latLon(foco.lat, foco.lon);
     globo.rotation.set(THREE.MathUtils.degToRad(foco.lat) * 0.85 + puntero.y * 0.05, -Math.atan2(v.x, v.z) + puntero.x * 0.08, 0);
     nubes.rotation.y = t * 0.006;
+
+    // Rumbo del avión en pantalla: hacia el siguiente punto de la ruta
+    if (avion.visible) {
+      globo.updateMatrixWorld(true);
+      p1.copy(avion.position).applyMatrix4(globo.matrixWorld).project(camara);
+      p2.copy(adelante).applyMatrix4(globo.matrixWorld).project(camara);
+      const meta = Math.atan2(p2.y - p1.y, (p2.x - p1.x) * camara.aspect);
+      rumbo = saltar ? meta : rumbo + angulo((meta * 180) / Math.PI - (rumbo * 180) / Math.PI) * (Math.PI / 180) * (1 - Math.exp(-dt * 8));
+      const c = Math.cos(rumbo);
+      if (c > 0.2) haciaDerecha = true;
+      else if (c < -0.2) haciaDerecha = false;
+      avion.material = haciaDerecha ? avion.userData.normal : avion.userData.espejo;
+      // En la imagen la nariz apunta a la derecha y un poco abajo (unos 24°)
+      const NARIZ = (-24 * Math.PI) / 180;
+      avion.material.rotation = haciaDerecha ? rumbo - NARIZ : rumbo - (Math.PI - NARIZ);
+    }
     estrellas.rotation.y = -THREE.MathUtils.degToRad(foco.lon) * 0.05;
 
     // En los vuelos largos la cámara se aleja un poco
-    const lejos = r ? Math.sin(Math.PI * Math.min(Math.max(vuelo, 0), 1)) * Math.min(1, r.v.angleTo(vOrigen) * 0.6) : 0;
+    const lejos = r && vuelo < 0.999 ? Math.sin(Math.PI * Math.min(Math.max(vuelo, 0), 1)) * Math.min(1, r.v.angleTo(vOrigen) * 0.6) : 0;
     camara.position.z = 4.2 + lejos * 1.1;
 
     uTierra.uSolVista.value.copy(sol).transformDirection(camara.matrixWorldInverse);
@@ -225,9 +284,8 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
   if (sinMovimiento) {
     cuadro(true);
     return {
-      fijar(d, v) {
-        destino = d;
-        vuelo = v;
+      fijar(y) {
+        posicion = suavizada = y;
         cuadro(true);
       },
     };
@@ -239,17 +297,22 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
     correr();
   });
   return {
-    // d: destino actual (-1 = Guatemala); v: cuánto ha volado (0 a 1); ver: si el globo está en pantalla
-    fijar(d, v, ver = true) {
-      destino = d;
-      vuelo = v;
+    // y: avance del scroll (ver arriba); ver: si el globo está en pantalla
+    fijar(y, ver = true) {
+      posicion = y;
       if (ver !== visible) {
         visible = ver;
+        if (visible) suavizada = y; // al volver a la sección no se repite todo el viaje
         reloj.getDelta();
         correr();
       }
     },
   };
+}
+
+function suave(x) {
+  const t = Math.min(Math.max(x, 0), 1);
+  return t * t * (3 - 2 * t);
 }
 
 // Latitud y longitud a un punto de la esfera (igual que el mapa de la textura)
@@ -331,23 +394,19 @@ function crearEtiqueta(texto) {
 }
 
 // Avión pequeño hecho con piezas simples: mira hacia +z
-function crearAvion() {
-  const blanco = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.1 });
-  const coral = new THREE.MeshStandardMaterial({ color: 0xff7a59, roughness: 0.4 });
-  const a = new THREE.Group();
-  const cuerpo = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.07, 6, 12), blanco);
-  cuerpo.rotation.x = Math.PI / 2;
-  const alas = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.003, 0.022), blanco);
-  alas.position.z = 0.004;
-  const cola = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.026, 0.016), coral);
-  cola.position.set(0, 0.013, -0.036);
-  const timon = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.002, 0.011), blanco);
-  timon.position.set(0, 0.002, -0.038);
-  a.add(cuerpo, alas, cola, timon);
-  a.scale.setScalar(1.5);
-  const envoltura = new THREE.Group(); // la escala de entrada y salida se aplica a esta
-  envoltura.add(a);
-  return envoltura;
+function crearAvion(textura) {
+  textura.wrapS = THREE.RepeatWrapping;
+  const espejoTex = textura.clone();
+  espejoTex.repeat.x = -1;
+  espejoTex.offset.x = 1;
+  espejoTex.needsUpdate = true;
+  const opciones = { transparent: true, depthTest: false, depthWrite: false };
+  const normal = new THREE.SpriteMaterial({ map: textura, ...opciones });
+  const espejo = new THREE.SpriteMaterial({ map: espejoTex, ...opciones });
+  const avion = new THREE.Sprite(normal);
+  avion.userData = { normal, espejo };
+  avion.renderOrder = 10;
+  return avion;
 }
 
 function texturaPunto() {
