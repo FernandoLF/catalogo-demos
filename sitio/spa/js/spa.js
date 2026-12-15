@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // El sonido se prepara (sin sonar) para que la entrada lo pueda encender con el primer toque
   try {
-    const { crearSonido } = await import("./sonido.js?v=d36a6806f1");
+    const { crearSonido } = await import("./sonido.js?v=e9602acb14");
     escena.sonido = crearSonido();
   } catch { /* sin sonido */ }
 
