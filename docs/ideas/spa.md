@@ -9,7 +9,7 @@
 ## 1. Entrada: «Respira»
 - Sin menú ni textos: bruma lila y una **esfera de luz que respira** (inhala 4 s, exhala 6 s) con «Inhala… / Exhala…».
 - Dos botones: **Entrar con sonido** · **En silencio** (el navegador solo deja sonar audio después de un toque).
-- Con sonido: agua, viento suave y un cuenco tibetano al ritmo de la respiración.
+- Con sonido: solo naturaleza, sin instrumentos ni ruido de fondo (aves, grillos, ranas, lluvia y gotas de agua). Al usuario no le gustó la música ni el ruido continuo: suena a soplar un micrófono.
 - Tras 3 respiraciones (o al tocar), la bruma se abre y aparece el lago.
 
 ```
@@ -29,10 +29,10 @@ Cada aroma cambia la paleta, las partículas y el sonido de **toda** la página.
 
 | Aroma | Lo que cae / flota | Sonido |
 |---|---|---|
-| 💜 Lavanda | Pétalos lila cayendo | Viento y cuenco |
-| 🌲 Bosque | Lluvia tropical y alguna hoja; las gotas hacen ondas en el lago | Pájaros, arroyo y lluvia |
-| 🍊 Frutos | Gajos de cítrico, frambuesas y azahar cayendo despacio, destellos dorados | Lluvia tibia y campanitas |
-| 🌿 Eucalipto | Hojas de eucalipto girando y **vapor que sube** desde abajo | Agua de sauna, vapor |
+| 💜 Lavanda | Pétalos lila cayendo | Pajaritos, silbidos lejanos y gotas |
+| 🌲 Bosque | Lluvia tropical y alguna hoja; las gotas hacen ondas en el lago | Lluvia sobre hojas, ranas y pájaros |
+| 🍊 Frutos | Gajos de cítrico, frambuesas y azahar cayendo despacio, destellos dorados | Trinos alegres y pajaritos |
+| 🌿 Eucalipto | Hojas de eucalipto girando y **vapor que sube** desde abajo | Grillos, rocío que gotea y silbidos |
 
 **Efecto de profundidad (idea de Fernando):** las partículas van en **3 capas**:
 - Fondo: pequeñas, **borrosas**, lentas y perdiéndose en un **degradado de bruma**.

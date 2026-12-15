@@ -6,7 +6,7 @@ const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const AROMAS = {
   lavanda: {
     titulo: "Lavanda y flor de orquídea",
-    texto: "Calma la mente y prepara el cuerpo para un sueño profundo. Pétalos lila cayendo, música suave y un cuenco que vibra.",
+    texto: "Calma la mente y prepara el cuerpo para un sueño profundo. Pétalos lila cayendo, pajaritos al amanecer y gotas sobre el lago.",
   },
   bosque: {
     titulo: "Bosque nuboso después de la lluvia",
@@ -14,11 +14,11 @@ const AROMAS = {
   },
   frutos: {
     titulo: "Naranja, lima y frambuesa",
-    texto: "Dulce y despierto, para recargar energía. Gajos de fruta que caen despacio, destellos dorados y campanitas.",
+    texto: "Dulce y despierto, para recargar energía. Gajos de fruta que caen despacio, destellos dorados y el trino alegre de los pájaros.",
   },
   eucalipto: {
     titulo: "Eucalipto y menta",
-    texto: "Abre la respiración y despeja la cabeza. Hojas que giran al caer y vapor que sube, como en el sauna.",
+    texto: "Abre la respiración y despeja la cabeza. Hojas que giran al caer y vapor que sube y grillos al caer la tarde.",
   },
 };
 
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // El sonido se prepara (sin sonar) para que la entrada lo pueda encender con el primer toque
   try {
-    const { crearSonido } = await import("./sonido.js?v=1c2554287c");
+    const { crearSonido } = await import("./sonido.js?v=447ffea4e6");
     escena.sonido = crearSonido();
   } catch { /* sin sonido */ }
 
