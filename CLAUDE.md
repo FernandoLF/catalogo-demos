@@ -14,6 +14,40 @@ Actúas como socio técnico senior del emprendimiento: arquitecto, desarrollador
 Demos de negocios **ficticios** (marcados como demo en el pie), un sitio estático por carpeta dentro de `sitio/`.
 Cada demo debe verse espectacular y servir después como plantilla para un cliente real.
 
+## La empresa: KaFeIA
+- **KaFeIA** = Ka(therine) + Fe(rnando) + IA; se lee "ka-fe-ía", como cafeína. Logo `<KaFeIA/>`. Antes se llamaba KódIA.
+- Lema: «Código, café e IA para que tu marca despierte».
+- Mensaje: entregamos algo innovador que **captura la atención**, hace que la marca del cliente **cobre vida** en la web,
+  lo **diferencia** y con **calidad**: algo que no todo mundo ofrece.
+- Sitio de la empresa: repo `FernandoLF/kafeia` → https://fernandolf.github.io/kafeia/ (se genera con `build_pages.py`).
+- Página personal de Fernando: repo `FernandoLF/FernandoLF.github.io` (sección «Misión extra» enlaza a KaFeIA).
+- Todas las demos firman en el pie: «Diseñado y programado por KaFeIA» con enlace al sitio.
+
+## Cómo diseñamos (lo que Fernando busca)
+- **Nunca plantilla.** Cada demo con su propio menú, formato, tipografía y forma de moverse. Si una idea ya se usó
+  en otra demo (menú, tarjetas, hero), se inventa otra. El cliente debe ver algo distinto en cada sitio.
+- **Inmersivo:** que el usuario sienta que está allí (3D, scroll que recorre un lugar, sonido opcional, partículas).
+- **Suave:** animaciones lentas y amortiguadas (`1 - exp(-dt*k)`), nada tieso ni con saltos. El scroll se suaviza.
+- **Paisajes enlazados:** cuando hay varios escenarios, se funden con degradados (nunca cortes bruscos).
+- **Profundidad:** partículas en capas (fondo borroso y lento en bruma, frente grande y nítido).
+- Las ideas se proponen primero con **croquis** y una pregunta corta; Fernando aprueba y genera las imágenes.
+- Cada idea aprobada se guarda en `docs/ideas/<demo>.md` y sus prompts de imágenes en `docs/prompts/<demo>.md`.
+- Recortes sobre fondo blanco: píxeles ≥ 247 conectados al borde = fondo; cierre, relleno, apertura, alfa difuminado.
+
+## Estado del catálogo
+| Demo | Carpeta | Estado |
+|---|---|---|
+| Acuario Azulmar | `acuario/` | Hecha |
+| Clínica Sonrisa Viva | `clinica/` | Hecha |
+| Rumbo Quetzal (agencia) | `agencia/` | Hecha |
+| Camino Chapín (turismo) | `turismo/` | Hecha |
+| Casa Bruma (spa y retiro) | `spa/` | En curso: ver `docs/ideas/spa.md` |
+| Gimnasio o yoga | — | Pendiente |
+| Tienda de café con Supabase (carrito y pedidos) | — | Pendiente |
+
+Pendiente de Fernando: cuenta de Cloudflare Pages para publicar el catálogo (`catalogo-demos.pages.dev`);
+cuando esté, poner `DEMOS_URL` en `build_pages.py` del repo `kafeia`. También el correo y WhatsApp reales de KaFeIA.
+
 ## Reglas del código
 - HTML, CSS y JS sin frameworks ni paso de build. Three.js va copiado en `sitio/vendor/` (nada de CDN).
 - La CSP de `sitio/_headers` es estricta: **sin** `<script>` en línea, **sin** atributos `style=` ni `onclick=`,
@@ -22,6 +56,7 @@ Cada demo debe verse espectacular y servir después como plantilla para un clien
 - Mobile-first, accesible (contraste, `alt`, foco visible, `prefers-reduced-motion`) y SEO básico
   (un `<h1>`, `title`, `meta description`).
 - Imágenes en `.webp` optimizadas; los originales van en `originales/` (no se suben).
+- Archivos con fin de línea **LF**: normaliza (`sed -i 's/\r$//'`) antes de versionar, o el check del PR falla.
 - Antes de abrir un PR: `python scripts/versionar.py` (versión ?v= de cada CSS/JS), `python scripts/revisar_sitio.py` y `npx html-validate "sitio/**/*.html"`.
 - Probar también con caché: las pruebas de Playwright abren un navegador limpio y no detectan CSS viejos guardados.
 
