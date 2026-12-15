@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tours por Guatemala con precio | Camino Chapín · Demo KódIA</title>
+  <meta name="description" content="Tours de Camino Chapín, demostración de KódIA: Antigua, Atitlán, Chichicastenango, Semuc Champey, Tikal y Livingston con precio por persona." />
+  <meta name="theme-color" content="#2f8f5b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:title" content="Tours por Guatemala con precio | Camino Chapín · Demo KódIA" />
+  <meta property="og:description" content="Tours de Camino Chapín, demostración de KódIA: Antigua, Atitlán, Chichicastenango, Semuc Champey, Tikal y Livingston con precio por persona." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/turismo/tours.html" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/turismo/tours.html" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/turismo.css?v=146a8b6278" />
+  <script type="module" src="js/sitio.js?v=fc472ac36c"></script>
+  <script type="module" src="js/tours.js?v=c0630b3017"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Camino Chapín, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="marca__cerro" d="M2 34 14 14l7 9 6-7 11 18z" /><path class="marca__vereda" d="M18 34c2-5 8-6 6-12" /></svg>
+      <span>Camino <b>Chapín</b></span>
+    </a>
+    <button class="rotulo" type="button" aria-haspopup="dialog" aria-controls="menu-ruta">
+      <span class="rotulo__luces" aria-hidden="true"></span>
+      <span class="rotulo__texto">¿Para dónde va?</span>
+    </button>
+  </header>
+
+  <!-- Menú: el frente de una camioneta chapina; el rótulo enrollable muestra las paradas -->
+  <dialog class="camioneta" id="menu-ruta" aria-labelledby="menu-titulo">
+    <div class="camioneta__rotulo"><span id="menu-titulo">Ruta: Guatemala · todo el país</span><form method="dialog"><button class="camioneta__cerrar" type="submit" aria-label="Cerrar menú">✕</button></form></div>
+    <div class="camioneta__vidrio">
+      <nav aria-label="Principal">
+        <ol class="rollo">
+          <li><a href="index.html#viaje"><small>Salida</small>El recorrido</a></li>
+          <li><a href="index.html#antigua"><small>Parada 1</small>Antigua Guatemala</a></li>
+          <li><a href="index.html#atitlan"><small>Parada 2</small>Lago de Atitlán</a></li>
+          <li><a href="index.html#chichicastenango"><small>Parada 3</small>Chichicastenango</a></li>
+          <li><a href="index.html#semuc"><small>Parada 4</small>Semuc Champey</a></li>
+          <li><a href="index.html#tikal"><small>Parada 5</small>Tikal</a></li>
+          <li><a href="index.html#livingston"><small>Parada 6</small>Livingston</a></li>
+          <li><a href="tours.html"><small>Boletos</small>Tours</a></li>
+          <li><a href="planifica.html"><small>Arma tu viaje</small>Planifica</a></li>
+        </ol>
+      </nav>
+    </div>
+    <p class="camioneta__ayudante"><span aria-hidden="true">📣</span> ¡Súbase, súbase, que hay lugar!</p>
+    <div class="camioneta__defensa" aria-hidden="true"><span></span><span></span></div>
+  </dialog>
+
+  <main id="contenido">
+    <section class="encabezado">
+      <div class="barriletes" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="contenedor">
+        <p class="sello">Precios por persona · salida desde la Ciudad de Guatemala</p>
+        <h1>Tours con <em>precio</em> claro</h1>
+        <p>Transporte, guía local y entradas incluidas. Escoge el tuyo o combínalos en <a href="planifica.html">Planifica</a>.</p>
+        <div class="filtros" role="group" aria-label="Filtrar tours por tipo">
+          <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filtro="cultura" aria-pressed="false">🏛️ Cultura</button>
+          <button type="button" data-filtro="naturaleza" aria-pressed="false">🌿 Naturaleza</button>
+          <button type="button" data-filtro="aventura" aria-pressed="false">🧗 Aventura</button>
+          <button type="button" data-filtro="playa" aria-pressed="false">🏝️ Playa</button>
+        </div>
+      </div>
+    </section>
+    <section class="contenedor seccion-postales" aria-label="Lista de tours">
+      <p class="conteo" aria-live="polite"></p>
+      <ul class="postales">
+        <li class="postal" data-tipos="cultura aventura">
+          <canvas class="postal__dibujo" data-escena="antigua" width="600" height="400" aria-hidden="true"></canvas>
+          <div class="postal__texto">
+            <p class="postal__sello"><b>Q1,450</b><small>por persona</small></p>
+            <p class="postal__dias">2 días · 1 noche</p>
+            <h2>Antigua y el volcán Pacaya</h2>
+            <p>Camina la ciudad colonial con guía y sube al Pacaya a ver los campos de lava.</p>
+            <ul class="incluye"><li>Hotel colonial</li><li>Subida al Pacaya</li><li>Transporte</li></ul>
+            <a class="boton boton--maiz" href="planifica.html?tour=antigua">Reservar este tour</a>
+          </div>
+        </li>
+        <li class="postal" data-tipos="naturaleza cultura">
+          <canvas class="postal__dibujo" data-escena="atitlan" width="600" height="400" aria-hidden="true"></canvas>
+          <div class="postal__texto">
+            <p class="postal__sello"><b>Q2,300</b><small>por persona</small></p>
+            <p class="postal__dias">3 días · 2 noches</p>
+            <h2>Atitlán en lancha</h2>
+            <p>Panajachel, San Juan y Santiago en lancha, y el amanecer desde el Rostro Maya.</p>
+            <ul class="incluye"><li>Hotel frente al lago</li><li>Lancha privada</li><li>Amanecer guiado</li></ul>
+            <a class="boton boton--maiz" href="planifica.html?tour=atitlan">Reservar este tour</a>
+          </div>
+        </li>
+        <li class="postal" data-tipos="cultura">
+          <canvas class="postal__dibujo" data-escena="chichicastenango" width="600" height="400" aria-hidden="true"></canvas>
+          <div class="postal__texto">
+            <p class="postal__sello"><b>Q650</b><small>por persona</small></p>
+            <p class="postal__dias">1 día</p>
+            <h2>Mercado de Chichicastenango</h2>
+            <p>Salida jueves o domingo, con almuerzo típico y tiempo libre en el mercado.</p>
+            <ul class="incluye"><li>Transporte</li><li>Almuerzo</li><li>Guía bilingüe</li></ul>
+            <a class="boton boton--maiz" href="planifica.html?tour=chichicastenango">Reservar este tour</a>
+          </div>
+        </li>
+        <li class="postal" data-tipos="aventura naturaleza">
+          <canvas class="postal__dibujo" data-escena="semuc" width="600" height="400" aria-hidden="true"></canvas>
+          <div class="postal__texto">
+            <p class="postal__sello"><b>Q2,600</b><small>por persona</small></p>
+            <p class="postal__dias">3 días · 2 noches</p>
+            <h2>Semuc y cuevas de K'an'ba</h2>
+            <p>Pozas turquesa, cuevas a la luz de las velas y tubing por el río Cahabón.</p>
+            <ul class="incluye"><li>Hospedaje en la selva</li><li>Cuevas con velas</li><li>Tubing</li></ul>
+            <a class="boton boton--maiz" href="planifica.html?tour=semuc">Reservar este tour</a>
+          </div>
+        </li>
+        <li class="postal" data-tipos="cultura naturaleza">
+          <canvas class="postal__dibujo" data-escena="tikal" width="600" height="400" aria-hidden="true"></canvas>
+          <div class="postal__texto">
+            <p class="postal__sello"><b>Q3,900</b><small>por persona</small></p>
+            <p class="postal__dias">2 días · 1 noche</p>
+            <h2>Amanecer en Tikal</h2>
+            <p>Vuelo a Flores, noche en la isla y la Gran Plaza antes de que llegue el calor.</p>
+            <ul class="incluye"><li>Vuelo a Flores</li><li>Entrada al parque</li><li>Guía certificado</li></ul>
+            <a class="boton boton--maiz" href="planifica.html?tour=tikal">Reservar este tour</a>
+          </div>
+        </li>
+        <li class="postal" data-tipos="playa cultura">
+          <canvas class="postal__dibujo" data-escena="livingston" width="600" height="400" aria-hidden="true"></canvas>
+          <div class="postal__texto">
+            <p class="postal__sello"><b>Q2,800</b><small>por persona</small></p>
+            <p class="postal__dias">3 días · 2 noches</p>
+            <h2>Livingston y Río Dulce</h2>
+            <p>Lancha por el cañón del río, Siete Altares y una noche de punta garífuna.</p>
+            <ul class="incluye"><li>Lancha por el río</li><li>Hotel en Livingston</li><li>Noche garífuna</li></ul>
+            <a class="boton boton--maiz" href="planifica.html?tour=livingston">Reservar este tour</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><b>Sitio de demostración.</b> Camino Chapín es un negocio ficticio creado para mostrar lo que se puede construir. Precios de ejemplo.</p>
+      <p>Diseñado y programado por <a href="https://fernandolf.github.io/kodia/" target="_blank" rel="noopener">KódIA</a> · <a href="../index.html">Ver más demos</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arma tu viaje por Guatemala | Camino Chapín · Demo KódIA</title>
+  <meta name="description" content="Planifica con Camino Chapín, demostración de KódIA: elige cuántos días tienes y qué te gusta, y mira al instante tu ruta sugerida por Guatemala." />
+  <meta name="theme-color" content="#2f8f5b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:title" content="Arma tu viaje por Guatemala | Camino Chapín · Demo KódIA" />
+  <meta property="og:description" content="Planifica con Camino Chapín, demostración de KódIA: elige cuántos días tienes y qué te gusta, y mira al instante tu ruta sugerida por Guatemala." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/turismo/planifica.html" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/turismo/planifica.html" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/turismo.css?v=146a8b6278" />
+  <script type="module" src="js/sitio.js?v=fc472ac36c"></script>
+  <script type="module" src="js/planifica.js?v=695cc9d126"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Camino Chapín, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="marca__cerro" d="M2 34 14 14l7 9 6-7 11 18z" /><path class="marca__vereda" d="M18 34c2-5 8-6 6-12" /></svg>
+      <span>Camino <b>Chapín</b></span>
+    </a>
+    <button class="rotulo" type="button" aria-haspopup="dialog" aria-controls="menu-ruta">
+      <span class="rotulo__luces" aria-hidden="true"></span>
+      <span class="rotulo__texto">¿Para dónde va?</span>
+    </button>
+  </header>
+
+  <!-- Menú: el frente de una camioneta chapina; el rótulo enrollable muestra las paradas -->
+  <dialog class="camioneta" id="menu-ruta" aria-labelledby="menu-titulo">
+    <div class="camioneta__rotulo"><span id="menu-titulo">Ruta: Guatemala · todo el país</span><form method="dialog"><button class="camioneta__cerrar" type="submit" aria-label="Cerrar menú">✕</button></form></div>
+    <div class="camioneta__vidrio">
+      <nav aria-label="Principal">
+        <ol class="rollo">
+          <li><a href="index.html#viaje"><small>Salida</small>El recorrido</a></li>
+          <li><a href="index.html#antigua"><small>Parada 1</small>Antigua Guatemala</a></li>
+          <li><a href="index.html#atitlan"><small>Parada 2</small>Lago de Atitlán</a></li>
+          <li><a href="index.html#chichicastenango"><small>Parada 3</small>Chichicastenango</a></li>
+          <li><a href="index.html#semuc"><small>Parada 4</small>Semuc Champey</a></li>
+          <li><a href="index.html#tikal"><small>Parada 5</small>Tikal</a></li>
+          <li><a href="index.html#livingston"><small>Parada 6</small>Livingston</a></li>
+          <li><a href="tours.html"><small>Boletos</small>Tours</a></li>
+          <li><a href="planifica.html"><small>Arma tu viaje</small>Planifica</a></li>
+        </ol>
+      </nav>
+    </div>
+    <p class="camioneta__ayudante"><span aria-hidden="true">📣</span> ¡Súbase, súbase, que hay lugar!</p>
+    <div class="camioneta__defensa" aria-hidden="true"><span></span><span></span></div>
+  </dialog>
+
+  <main id="contenido">
+    <section class="encabezado encabezado--corto">
+      <div class="contenedor">
+        <p class="sello">Gratis y sin compromiso</p>
+        <h1>Arma tu <em>viaje</em></h1>
+        <p>Dinos cuántos días tienes y qué te gusta: la ruta se arma sola mientras eliges.</p>
+      </div>
+    </section>
+    <section class="contenedor planifica">
+      <form class="planifica__form" id="form-viaje" action="planifica.html" method="get" novalidate data-demo>
+        <fieldset>
+          <legend>1. ¿Cuántos días tienes?</legend>
+          <div class="dias"><input type="range" name="dias" min="2" max="14" value="7" aria-label="Días de viaje" /><output class="dias__valor" for="form-viaje">7 días</output></div>
+        </fieldset>
+        <fieldset>
+          <legend>2. ¿Qué te gusta?</legend>
+          <div class="gustos">
+            <label><input type="checkbox" name="gustos[]" value="cultura" checked /> <span>🏛️ Cultura</span></label>
+            <label><input type="checkbox" name="gustos[]" value="naturaleza" checked /> <span>🌿 Naturaleza</span></label>
+            <label><input type="checkbox" name="gustos[]" value="aventura" /> <span>🧗 Aventura</span></label>
+            <label><input type="checkbox" name="gustos[]" value="playa" /> <span>🏝️ Playa</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>3. Tus datos</legend>
+          <div class="campos">
+            <label>Tour que no te quieres perder <select name="tour"><option value="">Ninguno en especial</option><option value="antigua">Antigua y el volcán Pacaya</option><option value="atitlan">Atitlán en lancha</option><option value="chichicastenango">Mercado de Chichicastenango</option><option value="semuc">Semuc y cuevas de K'an'ba</option><option value="tikal">Amanecer en Tikal</option><option value="livingston">Livingston y Río Dulce</option></select></label>
+            <label>Fecha de salida <input type="date" name="salida" required /></label>
+            <label>Viajeros <input type="number" name="viajeros" min="1" max="30" value="2" required inputmode="numeric" /></label>
+            <label>Nombre <input type="text" name="nombre" autocomplete="name" required maxlength="80" /></label>
+            <label class="campos__ancho">WhatsApp <input type="tel" name="whatsapp" autocomplete="tel" required inputmode="tel" pattern="[0-9 +-]{8,15}" /></label>
+          </div>
+        </fieldset>
+        <button class="boton boton--maiz" type="submit">Quiero esta ruta</button>
+        <p class="nota">Demo: no se envía ningún dato.</p>
+      </form>
+      <aside class="sugerida" aria-labelledby="sugerida-titulo">
+        <h2 id="sugerida-titulo">Tu ruta sugerida</h2>
+        <ol class="sugerida__ruta" aria-live="polite"></ol>
+        <p class="sugerida__total"></p>
+        <p class="nota">Precio aproximado por persona, sumando los tours. Te mandamos el precio final con hoteles y fechas.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><b>Sitio de demostración.</b> Camino Chapín es un negocio ficticio creado para mostrar lo que se puede construir. Precios de ejemplo.</p>
+      <p>Diseñado y programado por <a href="https://fernandolf.github.io/kodia/" target="_blank" rel="noopener">KódIA</a> · <a href="../index.html">Ver más demos</a></p>
+    </div>
+  </footer>
+  <dialog class="aviso" id="aviso-demo" aria-labelledby="aviso-titulo">
+    <h2 id="aviso-titulo">🚌 Esto es una demostración</h2>
+    <p>En el sitio real, tu solicitud le llega por WhatsApp a un asesor y te manda el itinerario con precio en menos de una hora.</p>
+    <form method="dialog"><button class="boton boton--maiz" type="submit">Entendido</button></form>
+  </dialog>
+</body>
+</html>
