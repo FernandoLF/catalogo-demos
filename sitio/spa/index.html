@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Bruma | Spa y retiro a orillas del lago de Atitlán · Demo KaFeIA</title>
+  <meta name="description" content="Casa Bruma, demostración de KaFeIA: un spa y retiro en Atitlán que se vive al abrir la página. Respiras, tocas el lago y eliges tu aroma: lavanda, bosque, frutos o eucalipto." />
+  <meta name="theme-color" content="#b59ad6" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:title" content="Casa Bruma · Demo KaFeIA" />
+  <meta property="og:description" content="Respira, toca el agua del lago y elige tu aroma. Un spa y retiro en Atitlán que te relaja desde el primer segundo." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/spa/" />
+  <meta property="og:image" content="https://catalogo-demos.pages.dev/spa/img/compartir.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/spa/" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="img/lago.webp" as="image" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/spa.css?v=b2c297b7e8" />
+  <script type="module" src="js/spa.js?v=ca5046ac39"></script>
+</head>
+<body class="spa" data-aroma="lavanda">
+  <!-- Entrada: antes de todo, respirar -->
+  <div class="entrada" id="entrada">
+    <div class="entrada__bruma entrada__bruma--izq" aria-hidden="true"></div>
+    <div class="entrada__bruma entrada__bruma--der" aria-hidden="true"></div>
+    <div class="entrada__centro">
+      <p class="entrada__marca">Casa Bruma</p>
+      <div class="esfera" aria-hidden="true"><span class="esfera__halo"></span><span class="esfera__nucleo"></span></div>
+      <p class="entrada__guia" aria-live="polite">Inhala…</p>
+      <div class="entrada__botones">
+        <button class="boton boton--luz" type="button" data-entrar="sonido">Entrar con sonido</button>
+        <button class="boton boton--velo" type="button" data-entrar="silencio">En silencio</button>
+      </div>
+      <p class="entrada__nota">Sonido suave de agua y viento · Recomendado con audífonos</p>
+    </div>
+  </div>
+
+  <!-- Escenario fijo: fondo del aroma, lago en 3D y partículas en tres capas -->
+  <div class="escenario" aria-hidden="true">
+    <div class="fondo-aroma fondo-aroma--lavanda"></div>
+    <div class="fondo-aroma fondo-aroma--bosque"></div>
+    <div class="fondo-aroma fondo-aroma--frutos"></div>
+    <div class="fondo-aroma fondo-aroma--eucalipto"></div>
+    <img class="lago-foto" src="img/lago.webp" width="1672" height="941" alt="" />
+    <canvas class="lago" id="lago"></canvas>
+    <canvas class="capa capa--fondo"></canvas>
+    <div class="bruma-capa"></div>
+    <canvas class="capa capa--medio"></canvas>
+  </div>
+
+  <button class="sonido" type="button" aria-pressed="false" aria-label="Activar sonido">
+    <span class="sonido__ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sonido__texto">Sonido</span>
+  </button>
+
+  <main id="contenido">
+    <section class="portada" id="inicio">
+      <p class="portada__lugar">Spa y retiro · Lago de Atitlán, Guatemala</p>
+      <h1>Casa Bruma</h1>
+      <p class="portada__lema">Respira. Aquí el tiempo va más despacio.</p>
+      <p class="portada__pista"><span aria-hidden="true">◌</span> Toca el agua</p>
+      <a class="portada__bajar" href="#aromas">Elige tu aroma <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="aromas" id="aromas" aria-labelledby="aromas-titulo">
+      <div class="cristal">
+        <p class="sobre">Antes de empezar</p>
+        <h2 id="aromas-titulo">Elige tu aroma</h2>
+        <p class="aromas__intro">Cada aroma cambia la luz, lo que flota en el aire y lo que escuchas. Elige el que tu cuerpo te pida hoy.</p>
+        <div class="frascos" role="group" aria-label="Aromas">
+          <button class="frasco frasco--lavanda" type="button" data-aroma="lavanda" aria-pressed="true"><span class="frasco__vidrio" aria-hidden="true"></span><b>Lavanda</b></button>
+          <button class="frasco frasco--bosque" type="button" data-aroma="bosque" aria-pressed="false"><span class="frasco__vidrio" aria-hidden="true"></span><b>Bosque</b></button>
+          <button class="frasco frasco--frutos" type="button" data-aroma="frutos" aria-pressed="false"><span class="frasco__vidrio" aria-hidden="true"></span><b>Frutos</b></button>
+          <button class="frasco frasco--eucalipto" type="button" data-aroma="eucalipto" aria-pressed="false"><span class="frasco__vidrio" aria-hidden="true"></span><b>Eucalipto</b></button>
+        </div>
+        <div class="aroma-nota" aria-live="polite">
+          <p class="aroma-nota__titulo">Lavanda y flor de orquídea</p>
+          <p class="aroma-nota__texto">Calma la mente y prepara el cuerpo para un sueño profundo. Pétalos lila cayendo, viento suave y un cuenco que vibra.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rituales" id="rituales" aria-labelledby="rituales-titulo">
+      <div class="cristal cristal--ancho">
+        <p class="sobre">Nuestros rituales</p>
+        <h2 id="rituales-titulo">Toca una piedra</h2>
+        <div class="rituales__cuerpo">
+          <div class="pila" role="group" aria-label="Rituales">
+            <button class="piedra-ritual piedra-ritual--1" type="button" data-ritual="0" aria-pressed="true"><span>Piedras volcánicas</span></button>
+            <button class="piedra-ritual piedra-ritual--2" type="button" data-ritual="1" aria-pressed="false"><span>Temazcal maya</span></button>
+            <button class="piedra-ritual piedra-ritual--3" type="button" data-ritual="2" aria-pressed="false"><span>Facial de lavanda</span></button>
+            <button class="piedra-ritual piedra-ritual--4" type="button" data-ritual="3" aria-pressed="false"><span>Baño de flores</span></button>
+            <button class="piedra-ritual piedra-ritual--5" type="button" data-ritual="4" aria-pressed="false"><span>Yoga en el muelle</span></button>
+            <button class="piedra-ritual piedra-ritual--6" type="button" data-ritual="5" aria-pressed="false"><span>Aromaterapia</span></button>
+          </div>
+          <article class="ritual" aria-live="polite">
+            <div class="ritual__fotos">
+              <img class="ritual__foto es-visible" src="img/rituales/masaje-piedras.webp" width="900" height="675" alt="Piedras volcánicas calientes y pétalos de orquídea sobre una toalla lila" loading="lazy" />
+              <img class="ritual__foto" src="img/rituales/temazcal.webp" width="900" height="675" alt="Temazcal maya de adobe con fuego en la entrada y hierbas" loading="lazy" />
+              <img class="ritual__foto" src="img/rituales/facial.webp" width="900" height="675" alt="Mascarilla de lavanda, miel, pétalos de rosa y rodillo de jade" loading="lazy" />
+              <img class="ritual__foto" src="img/rituales/bano-flores.webp" width="900" height="675" alt="Tina de piedra con agua de leche y pétalos lila flotando" loading="lazy" />
+              <img class="ritual__foto" src="img/rituales/yoga-muelle.webp" width="900" height="675" alt="Tapete de yoga sobre el muelle frente a los volcanes de Atitlán" loading="lazy" />
+              <img class="ritual__foto" src="img/rituales/aromaterapia.webp" width="900" height="675" alt="Difusor, aceites esenciales, lavanda, eucalipto y cítricos" loading="lazy" />
+            </div>
+            <h3 class="ritual__nombre">Masaje con piedras volcánicas</h3>
+            <p class="ritual__datos"><span class="ritual__tiempo">90 min</span> · <span class="ritual__precio">Q650</span></p>
+            <p class="ritual__texto">Piedras del lago, calientes, que recorren tu espalda y deshacen cada nudo. Terminas con aceite tibio de lavanda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dia" id="dia" aria-labelledby="dia-titulo">
+      <div class="dia__fijo">
+        <div class="cielo" aria-hidden="true">
+          <span class="cielo__estrellas"></span>
+          <span class="astro astro--sol"></span>
+          <span class="astro astro--luna"></span>
+          <span class="cielo__volcanes"></span>
+          <span class="cielo__agua"></span>
+        </div>
+        <div class="dia__texto">
+          <p class="sobre">Un día en el retiro</p>
+          <h2 id="dia-titulo">Del amanecer a la fogata</h2>
+          <p class="dia__hora" aria-hidden="true">6:00</p>
+          <ol class="horario">
+            <li data-hora="6"><b>6:00</b> Yoga en el muelle, con el sol saliendo entre los volcanes</li>
+            <li data-hora="9"><b>9:00</b> Desayuno de la huerta: frutas, pan de la casa y café de Atitlán</li>
+            <li data-hora="11"><b>11:00</b> Tu masaje o ritual, sin prisa</li>
+            <li data-hora="15"><b>15:00</b> Temazcal maya con hierbas y guía</li>
+            <li data-hora="18"><b>18:00</b> Atardecer en lancha por el lago</li>
+            <li data-hora="20"><b>20:00</b> Fogata, chocolate caliente y estrellas</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="reserva" id="reserva" aria-labelledby="reserva-titulo">
+      <form class="carta" id="carta" data-demo novalidate>
+        <h2 id="reserva-titulo" class="carta__saludo">Querida Casa Bruma:</h2>
+        <p class="carta__linea">
+          Me llamo <label class="sr-only" for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" type="text" required autocomplete="name" placeholder="tu nombre" />
+          y quiero llegar el <label class="sr-only" for="c-fecha">Fecha de llegada</label><input id="c-fecha" name="fecha" type="date" required />
+          con <label class="sr-only" for="c-personas">Número de personas</label><select id="c-personas" name="personas"><option>1 persona</option><option selected>2 personas</option><option>3 personas</option><option>4 personas</option></select>.
+        </p>
+        <p class="carta__linea">
+          Me encantaría vivir <label class="sr-only" for="c-ritual">Ritual</label><select id="c-ritual" name="ritual"><option>el masaje con piedras</option><option>el temazcal maya</option><option>el facial de lavanda</option><option>el baño de flores</option><option>el yoga en el muelle</option><option>la aromaterapia</option><option>un poco de todo</option></select>.
+          Pueden escribirme a <label class="sr-only" for="c-correo">Tu correo</label><input id="c-correo" name="correo" type="email" required autocomplete="email" placeholder="tu correo" />.
+        </p>
+        <p class="carta__firma">Con cariño, <span class="carta__nombre">…</span></p>
+        <button class="boton boton--luz carta__enviar" type="submit">Enviar mi carta <span aria-hidden="true">🏮</span></button>
+        <span class="linterna" aria-hidden="true"></span>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><b>Sitio de demostración.</b> Casa Bruma es un negocio ficticio creado para mostrar lo que se puede construir. Precios de ejemplo.</p>
+    <p>Diseñado y programado por <a href="https://fernandolf.github.io/kafeia/" target="_blank" rel="noopener">KaFeIA</a> · <a href="../index.html">Ver más demos</a></p>
+  </footer>
+
+  <!-- Capa del frente: pocas partículas, grandes y nítidas, por encima del contenido -->
+  <canvas class="capa capa--frente" aria-hidden="true"></canvas>
+
+  <!-- Menú: una piedrita que flota; al tocarla, el agua se abre en hojas de loto -->
+  <button class="piedrita" type="button" aria-controls="menu-loto" aria-expanded="false" aria-label="Abrir menú">
+    <span class="piedrita__piedra" aria-hidden="true"></span>
+    <span class="piedrita__onda" aria-hidden="true"></span>
+  </button>
+  <dialog class="loto" id="menu-loto" aria-label="Menú">
+    <span class="loto__agua" aria-hidden="true"></span>
+    <nav class="loto__hojas" aria-label="Secciones">
+      <a class="hoja hoja--1" href="#inicio">Inicio</a>
+      <a class="hoja hoja--2" href="#aromas">Aromas</a>
+      <a class="hoja hoja--3" href="#rituales">Rituales</a>
+      <a class="hoja hoja--4" href="#dia">Un día</a>
+      <a class="hoja hoja--5" href="#reserva">Reserva</a>
+    </nav>
+    <form method="dialog"><button class="loto__cerrar" type="submit" aria-label="Cerrar menú">✕</button></form>
+  </dialog>
+
+  <dialog class="aviso" id="aviso-demo" aria-labelledby="aviso-titulo">
+    <h2 id="aviso-titulo">🏮 Tu carta va en camino</h2>
+    <p>Esto es una demostración: en el sitio real, tu carta le llega al equipo de Casa Bruma y te responden con la disponibilidad y el precio de tu estadía.</p>
+    <form method="dialog"><button class="boton boton--luz" type="submit">Entendido</button></form>
+  </dialog>
+</body>
+</html>
