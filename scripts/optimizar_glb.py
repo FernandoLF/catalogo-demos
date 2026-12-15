@@ -71,7 +71,7 @@ def escribir_glb(ruta, pos, normales, uv, idx, jpg):
         vistas.append(v)
         binario += pad(p)
     gltf = {
-        "asset": {"version": "2.0", "generator": "KodIA optimizar_glb.py"},
+        "asset": {"version": "2.0", "generator": "KaFeIA optimizar_glb.py"},
         "scene": 0,
         "scenes": [{"nodes": [0]}],
         "nodes": [{"name": "modelo", "mesh": 0}],

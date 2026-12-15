@@ -1,4 +1,4 @@
-/* Acuario Azulmar · demo de KódIA
+/* Acuario Azulmar · demo de KaFeIA
    La página entera es una pecera: el fondo se oscurece con la profundidad (--prof, de 0 a 1, lo pone el JS). */
 :root {
   --prof: 0;
