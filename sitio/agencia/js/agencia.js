@@ -9,6 +9,7 @@ const ORIGEN = { nombre: "Guatemala", lat: 14.58, lon: -90.53 };
 document.addEventListener("DOMContentLoaded", () => {
   iniciarMenu();
   iniciarTablero();
+  iniciarAterrizaje();
   iniciarCotizacion();
   const globo = { fijar: (_y, _ver) => {} };
   const destinos = iniciarRuta(globo);
@@ -129,6 +130,7 @@ function iniciarRuta(globo) {
   }
 
   seccion.classList.add("ruta--viva");
+  const itinerario = seccion.querySelector(".itinerario");
   const n = paradas.length - 1; // destinos
   const ajustarAlto = () => seccion.style.setProperty("height", `${(PORTADA + n + 1) * innerHeight}px`);
   ajustarAlto();
@@ -158,6 +160,8 @@ function iniciarRuta(globo) {
     const i = Math.min(Math.max(Math.floor(y), 0), n - 1);
     const destino = y < 0 ? -1 : i;
     globo.fijar(y, enPantalla);
+    // Al terminar el recorrido la barra de destinos se desvanece (no se cruza con el logo al subir)
+    itinerario?.classList.toggle("fin", scrollY > seccion.offsetTop + seccion.offsetHeight - innerHeight * 1.02);
 
     const parada = destino < 0 ? 0 : i + 1;
     if (parada !== actual) {
@@ -182,6 +186,27 @@ function iniciarRuta(globo) {
   addEventListener("resize", pedir);
   actualizar();
   return destinos;
+}
+
+// Aterrizaje: al bajar, el sol sube y las nubes se abren (una variable CSS de 0 a 1)
+function iniciarAterrizaje() {
+  const banda = document.querySelector(".aterrizaje");
+  if (!banda || sinMovimiento) return;
+  let pendiente = false;
+  const pintar = () => {
+    pendiente = false;
+    const r = banda.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const avance = Math.min(Math.max((innerHeight - r.top) / (innerHeight + r.height), 0), 1);
+    banda.style.setProperty("--subida", avance.toFixed(3));
+  };
+  addEventListener("scroll", () => {
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(pintar);
+    }
+  }, { passive: true });
+  pintar();
 }
 
 // Pase de abordar: el código del destino cambia al elegirlo, y los botones "Cotizar" de cada destino lo dejan elegido
@@ -233,7 +258,7 @@ async function cargarGlobo(globo, destinos) {
   const ahorro = navigator.connection && navigator.connection.saveData;
   if (!canvas || ahorro || !soportaWebGL()) return;
   try {
-    const { iniciarGlobo } = await import("./globo.js?v=aa9bd6f088");
+    const { iniciarGlobo } = await import("./globo.js?v=ffefb46333");
     const escena = await iniciarGlobo(canvas, { origen: ORIGEN, destinos, sinMovimiento, parteVuelo: VUELO });
     globo.fijar = escena.fijar;
     if (sinMovimiento) escena.fijar(destinos.length);
