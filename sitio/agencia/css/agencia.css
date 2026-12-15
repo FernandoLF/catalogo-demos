@@ -45,34 +45,89 @@ p { margin: 0 0 1em; color: var(--suave); }
 .boton--vidrio { color: #fff; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); }
 .resalte { background: linear-gradient(100deg, var(--oro), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* ---------- Fotos (mientras llegan las imágenes generadas con IA, un degradado con los colores de cada lugar) ---------- */
-.foto { background-size: cover; background-position: center; background-repeat: no-repeat; }
-.foto--cancun { background-image: radial-gradient(circle at 75% 25%, rgba(255, 240, 180, 0.8), transparent 25%), linear-gradient(180deg, #7fdcf5 0%, #1fb5c9 45%, #f3e2b8 46%, #e9d29c 100%); }
-.foto--cartagena { background-image: linear-gradient(90deg, #f6b24a 0 20%, #e96a8a 20% 40%, #63c2b8 40% 60%, #f4e38b 60% 80%, #5d8de0 80%); }
-.foto--machu { background-image: radial-gradient(ellipse at 50% 100%, #3f7a46 0 40%, transparent 41%), linear-gradient(180deg, #cfe3ea 0%, #9db8b2 50%, #55785a 100%); }
-.foto--nuevayork { background-image: linear-gradient(0deg, #1c2440 0 30%, transparent 30%), repeating-linear-gradient(90deg, #26304f 0 22px, #313d63 22px 30px, transparent 30px 40px), linear-gradient(180deg, #ff9a6b, #8a4f9e 60%, #2b2f5e); }
-.foto--madrid { background-image: radial-gradient(circle at 30% 30%, rgba(255, 230, 160, 0.8), transparent 30%), linear-gradient(170deg, #ffcf7a, #e07a3a 55%, #8e2f2f); }
-.foto--roatan { background-image: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.7), transparent 25%), linear-gradient(180deg, #8be3f0, #23b7c8 50%, #f7e7c2 51%); }
-.foto--europa { background-image: radial-gradient(circle at 30% 30%, rgba(255, 220, 190, 0.8), transparent 30%), linear-gradient(170deg, #c9b6e8, #7a6bb8 55%, #3e3a72); }
-.foto--orlando { background-image: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.8), transparent 25%), linear-gradient(170deg, #a5dcff, #5aa8f2 55%, #ff9fb8); }
+/* ---------- Fotos ---------- */
+.foto { background-color: var(--noche-2); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.foto--cancun { background-image: url("../img/cancun.webp"); }
+.foto--cartagena { background-image: url("../img/cartagena.webp"); }
+.foto--machu { background-image: url("../img/machu-picchu.webp"); }
+.foto--nuevayork { background-image: url("../img/nueva-york.webp"); }
+.foto--madrid { background-image: url("../img/madrid.webp"); }
+.foto--roatan { background-image: url("../img/roatan.webp"); }
+.foto--europa { background-image: url("../img/europa.webp"); }
+.foto--orlando { background-image: url("../img/orlando.webp"); }
 
-/* ---------- Barra ---------- */
-.barra { position: fixed; top: 14px; left: 0; right: 0; z-index: 30; }
-.barra__nav { display: flex; align-items: center; gap: 24px; padding: 10px 12px 10px 20px; border-radius: 999px; background: rgba(8, 18, 38, 0.62); border: 1px solid rgba(143, 211, 255, 0.2); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25); }
-.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.3rem; color: #fff; text-decoration: none; margin-right: auto; }
+/* ---------- Barra: logo, tablero de salidas y la ventanilla del menú ----------
+   No es una barra: son tres piezas sueltas que flotan sobre la página. */
+.barra { position: fixed; top: 14px; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(var(--max), 92%); margin-inline: auto; pointer-events: none; }
+.barra > * { pointer-events: auto; }
+.logo { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 10px; border-radius: 999px; font-weight: 800; font-size: 1.25rem; color: #fff; text-decoration: none; background: rgba(8, 18, 38, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .logo svg { width: 30px; height: 30px; fill: var(--oro); }
 .logo .logo__linea { fill: none; stroke: var(--noche); stroke-width: 1.6; }
 .logo__texto span { color: var(--oro); }
-.barra__enlaces { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.barra__enlaces a { display: inline-block; padding: 8px 14px; border-radius: 999px; color: var(--claro); text-decoration: none; font-weight: 500; transition: background 0.2s, color 0.2s; }
-.barra__enlaces a:hover, .barra__enlaces a[aria-current="true"] { background: rgba(255, 197, 102, 0.16); color: var(--oro); }
-.barra__cta { padding: 11px 20px; font-size: 0.95rem; }
-.barra__menu { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: transparent; cursor: pointer; position: relative; }
-.barra__menu span { position: absolute; left: 13px; right: 13px; height: 2px; background: #fff; border-radius: 2px; transition: transform 0.25s, top 0.25s; }
-.barra__menu span:first-child { top: 17px; }
-.barra__menu span:last-child { top: 25px; }
-.barra__menu[aria-expanded="true"] span:first-child { top: 21px; transform: rotate(45deg); }
-.barra__menu[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
+
+/* Tablero de salidas (split-flap): cada letra es una paleta que gira */
+.tablero { display: flex; align-items: center; gap: 10px; padding: 7px 10px 7px 14px; border-radius: 12px; background: #0b0f17; border: 1px solid #2a3140; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.tablero__titulo { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro); }
+.tablero__letras { display: flex; gap: 2px; perspective: 200px; }
+.paleta { position: relative; display: grid; place-items: center; width: 18px; height: 26px; border-radius: 3px; background: linear-gradient(180deg, #232a37 0 50%, #1a202b 50%); color: #ffe7b0; font: 700 0.95rem/1 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.paleta::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.7); }
+.paleta.gira { animation: girar 0.09s linear; }
+@keyframes girar { 0% { transform: rotateX(0); } 50% { transform: rotateX(-80deg); } 100% { transform: rotateX(0); } }
+
+/* La ventanilla que abre el menú */
+.ventanilla { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border: 0; border-radius: 999px; background: rgba(8, 18, 38, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font: 700 0.95rem var(--fuente); cursor: pointer; transition: background 0.3s; }
+.ventanilla, .logo { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22); }
+.ventanilla:hover { background: var(--noche); }
+.ventanilla__marco { display: block; width: 34px; height: 44px; padding: 4px; border-radius: 15px / 18px; background: linear-gradient(145deg, #ffffff, #c9d2dd); box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.25); }
+.ventanilla__cielo { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 11px / 14px; background: linear-gradient(180deg, #4aa3f0, #bfe6ff); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35); }
+.ventanilla__cielo::before { content: ""; position: absolute; top: 55%; left: -60%; width: 26px; height: 9px; border-radius: 99px; background: #fff; box-shadow: 8px -4px 0 1px #fff; animation: nube 6s linear infinite; }
+.ventanilla__cielo::after { content: ""; position: absolute; inset: 0 0 auto; height: 0; background: #e9e1d2; transition: height 0.4s cubic-bezier(0.65, 0, 0.35, 1); }
+.ventanilla:hover .ventanilla__cielo::after, .ventanilla[aria-expanded="true"] .ventanilla__cielo::after { height: 55%; }
+@keyframes nube { to { left: 120%; } }
+
+/* La cabina (menú abierto) */
+.cabina { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--texto); background: radial-gradient(ellipse at 50% 120%, #c9d1dc, transparent 60%), repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(20, 33, 61, 0.06) calc(25% - 1px) 25%), linear-gradient(180deg, #f6f3ee, #e4e8ee); overflow-y: auto; }
+.cabina[open] { display: flex; padding-bottom: 14vh; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; }
+.cabina::backdrop { background: #0b0f17; }
+.cabina__techo { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 18px; padding: 14px max(4vw, 18px); background: linear-gradient(180deg, #ffffff, #eceae5); border-bottom: 1px solid rgba(20, 33, 61, 0.1); box-shadow: 0 8px 24px rgba(20, 33, 61, 0.08); }
+.cabina__vuelo { margin: 0 auto 0 0; font-weight: 700; color: var(--texto); }
+.cabina__senal { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; background: #20242c; color: #ffd27a; font-size: 0.8rem; font-weight: 600; box-shadow: 0 0 18px rgba(255, 210, 122, 0.35); }
+.cabina__senal svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cabina__techo form { margin: 0; }
+.cabina__cerrar { width: 44px; height: 44px; border: 0; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ff9a7e, var(--coral)); color: #2a1203; font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(255, 122, 89, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.15); }
+.cabina__fila { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); gap: clamp(18px, 4vw, 56px); list-style: none; margin: 70px 0 0; padding: 0 4vw; }
+.ventana { display: grid; justify-items: center; gap: 4px; text-align: center; text-decoration: none; color: var(--texto); opacity: 0; transform: translateY(30px); }
+.cabina[open] .ventana { animation: aparecer 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.cabina[open] li:nth-child(2) .ventana { animation-delay: 0.08s; }
+.cabina[open] li:nth-child(3) .ventana { animation-delay: 0.16s; }
+.cabina[open] li:nth-child(4) .ventana { animation-delay: 0.24s; }
+@keyframes aparecer { to { opacity: 1; transform: none; } }
+.ventana__marco { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; margin-bottom: 12px; padding: 14px; border-radius: 42% / 34%; background: linear-gradient(145deg, #ffffff, #d4dbe4 60%, #b9c3cf); box-shadow: 0 18px 40px rgba(20, 33, 61, 0.18), inset 0 -6px 12px rgba(20, 33, 61, 0.12), inset 0 4px 8px rgba(255, 255, 255, 0.9); }
+.ventana__vista, .ventana__persiana { position: absolute; inset: 14px; border-radius: 40% / 32%; }
+.ventana__vista { overflow: hidden; background-size: cover; background-position: center; }
+.ventana__vista::before { content: ""; position: absolute; inset: 0; background: inherit; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.ventana__vista::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.45); }
+.ventana__vista--destinos { background-image: url("../img/ventana-destinos.webp"); }
+.ventana__vista--paquetes { background-image: url("../img/roatan.webp"); }
+.ventana__vista--opiniones { background-image: url("../img/orlando.webp"); background-position: 62% center; }
+.ventana__vista--cotiza { background: url("../img/avion-pista.webp") center 60% / 92% no-repeat, linear-gradient(180deg, #3d95e6, #bfe6ff); }
+/* La persiana baja: al abrir el menú sube a la mitad y al pasar encima se recoge del todo */
+.ventana__persiana { overflow: hidden; }
+.ventana__persiana::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#c3b59c, #c3b59c) 50% calc(100% - 10px) / 36px 7px no-repeat, repeating-linear-gradient(180deg, #efe8db 0 10px, #e3dac9 10px 11px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25); transform: translateY(0); transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+.cabina.lista .ventana__persiana::before { transform: translateY(-58%); }
+.cabina.lista .cabina.lista li:nth-child(2) .ventana__persiana::before { transition-delay: 0.1s; }
+.cabina.lista li:nth-child(3) .ventana__persiana::before { transition-delay: 0.2s; }
+.cabina.lista li:nth-child(4) .ventana__persiana::before { transition-delay: 0.3s; }
+.ventana:hover .ventana__persiana::before, .ventana:focus-visible .ventana__persiana::before { transform: translateY(-100%); transition-delay: 0s; }
+.ventana:hover .ventana__vista::before, .ventana:focus-visible .ventana__vista::before { transform: scale(1.08); }
+.ventana b { font-size: 1.25rem; }
+.ventana small { font-size: 0.82rem; color: var(--suave); }
+.ventana:focus-visible { outline: none; }
+.ventana:focus-visible .ventana__marco { outline: 3px solid var(--coral); outline-offset: 4px; }
+.cabina__pie { margin: 0; font-size: 0.85rem; }
+.cabina__asientos { position: absolute; left: 0; right: 0; bottom: 0; height: 14vh; display: flex; justify-content: center; gap: clamp(20px, 6vw, 90px); pointer-events: none; }
+.cabina__asientos span { width: clamp(90px, 13vw, 170px); height: 100%; border-radius: 46px 46px 0 0; background: linear-gradient(180deg, #f4efe6 0 34%, #1b2c52 34%), #1b2c52; box-shadow: inset 0 -30px 40px rgba(0, 0, 0, 0.25), 0 -8px 26px rgba(20, 33, 61, 0.18); }
+.cabina__asientos span::after { content: ""; display: block; height: 4px; margin-top: calc(14vh * 0.34 + 10px); background: var(--oro); opacity: 0.8; }
 
 /* ---------- La ruta ----------
    Sin JS (o con "reducir movimiento") las tarjetas van una debajo de otra.
@@ -103,13 +158,19 @@ p { margin: 0 0 1em; color: var(--suave); }
 .ruta--viva .ruta__fijo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .ruta--globo .ruta__lienzo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 .ruta--viva .ruta__paradas { position: relative; height: 100%; padding: 100px 0 100px; gap: 0; align-items: center; pointer-events: none; }
-.ruta--viva .parada { grid-area: 1 / 1; opacity: 0; transform: translateY(24px); transition: opacity 0.5s, transform 0.5s; pointer-events: auto; }
-.ruta--viva .parada.actual { opacity: 1; transform: none; }
+.ruta--viva .parada { grid-area: 1 / 1; opacity: 0; transform: translateY(40px) scale(0.97); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: auto; }
+.ruta--viva .parada.pasada { transform: translateY(-40px) scale(0.97); }
+.ruta--viva .parada.actual { opacity: 1; transform: none; transition-delay: 0.12s; }
+.ruta--viva .parada.actual > * { animation: subir 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ruta--viva .parada.actual > :nth-child(2) { animation-delay: 0.06s; }
+.ruta--viva .parada.actual > :nth-child(3) { animation-delay: 0.12s; }
+.ruta--viva .parada.actual > :nth-child(n + 4) { animation-delay: 0.18s; }
+@keyframes subir { from { opacity: 0; transform: translateY(14px); } }
 .ruta--viva .itinerario { display: block; position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 8px; border-radius: 999px; background: rgba(8, 18, 38, 0.7); border: 1px solid rgba(143, 211, 255, 0.2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .itinerario__paradas { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .itinerario__paradas li { display: flex; align-items: center; }
 .itinerario__paradas li + li::before { content: ""; width: 14px; border-top: 2px dotted rgba(255, 255, 255, 0.3); }
-.itinerario__paradas button { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; font: 600 0.85rem var(--fuente); color: #c5d2ec; cursor: pointer; white-space: nowrap; transition: background 0.3s, color 0.3s; }
+.itinerario__paradas button { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; font: 600 0.85rem var(--fuente); color: #c5d2ec; cursor: pointer; white-space: nowrap; transition: background 0.5s, color 0.5s; }
 .itinerario__paradas button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 .itinerario__paradas button[aria-current="true"] { background: linear-gradient(100deg, var(--oro), var(--coral)); color: #2a1203; }
 .itinerario__paradas button[aria-current="true"]::before { content: "✈"; width: auto; height: auto; background: none; opacity: 1; }
@@ -136,6 +197,9 @@ p { margin: 0 0 1em; color: var(--suave); }
 .opinion p { font-size: 1.05rem; color: var(--texto); }
 .estrellas { color: #c2410c; letter-spacing: 2px; }
 .cotiza { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; padding-bottom: 90px; }
+.cotiza__texto { position: relative; }
+.cotiza__avion { width: 190px; height: auto; margin: 0 0 6px -10px; filter: drop-shadow(0 22px 18px rgba(20, 33, 61, 0.18)); animation: flotar 5s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translate(8px, -10px) rotate(-3deg); } }
 .direccion { font-weight: 600; color: var(--texto); }
 
 /* Pase de abordar */
@@ -165,17 +229,32 @@ p { margin: 0 0 1em; color: var(--suave); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .barra__menu { display: block; }
-  .barra__cta { display: none; }
-  .barra__nav { border-radius: 24px; flex-wrap: wrap; }
-  .barra__enlaces { display: none; flex-basis: 100%; flex-direction: column; padding: 6px 0 10px; }
-  .barra__enlaces.abierto { display: flex; }
-  .barra__enlaces a { display: block; padding: 12px 10px; }
+  .cabina__fila { grid-template-columns: repeat(2, minmax(0, 170px)); gap: 22px 32px; margin-top: 80px; }
+  .cabina__senal { display: none; }
   .paquetes, .opiniones, .cotiza { grid-template-columns: minmax(0, 1fr); }
   .beneficios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cotiza { gap: 30px; }
 }
 @media (max-width: 640px) {
+  .barra { top: 10px; gap: 8px; }
+  .logo { padding: 6px; }
+  .logo__texto { display: none; }
+  .tablero { gap: 6px; padding: 6px 8px; }
+  .tablero__titulo { display: none; }
+  .paleta { width: 14px; height: 22px; font-size: 0.8rem; }
+  .ventanilla { padding: 5px; }
+  .ventanilla__texto { display: none; }
+  .cabina[open] { justify-content: flex-start; }
+  .cabina__fila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; margin-top: 84px; padding: 0 6vw; }
+  .ventana__marco { padding: 10px; margin-bottom: 6px; }
+  .ventana__vista, .ventana__persiana { inset: 10px; }
+  .ventana b { font-size: 1.05rem; }
+  .ventana small { font-size: 0.72rem; line-height: 1.3; }
+  .cabina__vuelo { font-size: 0.9rem; }
+  .cabina__pie { padding: 18px 0 24px; }
+  .cabina__asientos { height: 9vh; }
+  .cabina__asientos span::after { margin-top: calc(9vh * 0.34 + 6px); }
+  .cabina[open] { padding-bottom: 9vh; }
   .ruta--viva .ruta__paradas { align-items: end; padding: 90px 0 84px; }
   .parada { padding: 18px 20px; }
   .parada--portada { padding: 0; }
@@ -202,5 +281,8 @@ p { margin: 0 0 1em; color: var(--suave); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .boton, .parada, .paquete { transition: none; }
+  .boton, .parada, .paquete, .ventana__vista::before, .ventana__persiana::before { transition: none; }
+  .ventanilla__cielo::before, .cotiza__avion, .ruta--viva .parada.actual > * { animation: none; }
+  .ventana { opacity: 1; transform: none; }
+  .cabina[open] .ventana { animation: none; }
 }

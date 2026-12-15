@@ -6,7 +6,7 @@ import * as THREE from "../../vendor/three.module.min.js";
 
 const R = 1; // radio de la Tierra
 
-export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = false }) {
+export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = false, parteVuelo = 0.55 }) {
   const esTel = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !esTel, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, esTel ? 1.5 : 2));
@@ -160,33 +160,58 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
   ajustar();
 
   // ---------- Animación ----------
-  // estado: destino (-1 = Guatemala) y vuelo (0 a 1: cuánto ha volado el avión hacia ese destino)
+  // posicion: el avance del scroll (menos de 0 = en Guatemala; 0 a n = un tramo por destino).
+  // El globo no la usa tal cual: la persigue con suavidad, así la rueda del ratón no da saltos.
+  let posicion = -1;
+  let suavizada = -1;
   let destino = -1;
-  let vuelo = 0;
+  let vuelo = 0; // 0 a 1: cuánto ha volado el avión hacia el destino
+  let regreso = 0; // 0 a 1: al final del tramo el globo vuelve a Guatemala para el siguiente vuelo
+  const ultimo = destinos.length - 1;
+  function leer(y) {
+    if (y < 0) {
+      destino = -1;
+      vuelo = 0;
+      regreso = 0;
+      return;
+    }
+    destino = Math.min(Math.floor(y), ultimo);
+    const f = y - destino;
+    vuelo = suave(f / parteVuelo);
+    regreso = destino < ultimo ? suave((f - 0.8) / 0.2) : 0;
+  }
   let visible = false;
   let t = 0;
   const foco = { lat: origen.lat, lon: origen.lon };
   const reloj = new THREE.Clock();
   const puntero = new THREE.Vector2();
-  addEventListener("pointermove", (e) => puntero.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
+  const punteroMeta = new THREE.Vector2();
+  addEventListener("pointermove", (e) => punteroMeta.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
   const tmp = new THREE.Vector3();
   const adelante = new THREE.Vector3();
 
   function cuadro(saltar = false) {
     const dt = Math.min(reloj.getDelta(), 0.05);
     t += dt;
+    // Amortiguación exponencial: igual de suave a 30 o a 120 cuadros por segundo
+    const k = saltar ? 1 : 1 - Math.exp(-dt * 5);
+    suavizada += (posicion - suavizada) * k;
+    if (Math.abs(posicion - suavizada) < 0.0005) suavizada = posicion;
+    leer(suavizada);
+    puntero.lerp(punteroMeta, saltar ? 1 : 1 - Math.exp(-dt * 3));
 
     // Rutas: la actual se dibuja con el avión; las ya visitadas quedan tenues
     rutas.forEach((r, i) => {
       const objetivo = i < destino ? 1 : i === destino ? vuelo : 0;
-      r.mostrado = saltar ? objetivo : r.mostrado + (objetivo - r.mostrado) * Math.min(1, dt * 10);
+      r.mostrado = saltar ? objetivo : r.mostrado + (objetivo - r.mostrado) * (1 - Math.exp(-dt * 12));
       const n = Math.round(r.mostrado * r.segmentos) * r.porSegmento;
       r.tubo.geometry.setDrawRange(0, n);
-      r.tubo.material.opacity = i === destino ? 1 : i < destino ? 0.35 : 0;
+      const meta = i === destino ? 1 - regreso * 0.65 : i < destino ? 0.35 : 0;
+      r.tubo.material.opacity += (meta - r.tubo.material.opacity) * (saltar ? 1 : 1 - Math.exp(-dt * 6));
       r.etiqueta.material.opacity += ((i === destino && vuelo > 0.85 ? 1 : 0) - r.etiqueta.material.opacity) * Math.min(1, dt * 8);
       r.pin.latir(t, i === destino);
     });
-    pinOrigen.latir(t, destino < 0);
+    pinOrigen.latir(t, destino < 0 || regreso > 0.5);
     etiquetaOrigen.material.opacity += ((destino < 0 || vuelo < 0.15 ? 1 : 0) - etiquetaOrigen.material.opacity) * Math.min(1, dt * 8);
 
     // El avión sigue la ruta y el globo lo sigue a él
@@ -203,19 +228,24 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
       objetivo = aLatLon(tmp.copy(avion.position).normalize());
     } else {
       avion.visible = false;
-      if (r && vuelo >= 0.999) objetivo = { lat: r.d.lat, lon: r.d.lon };
+      if (r && vuelo >= 0.999) {
+        // En el destino; al final del tramo el foco se desliza de vuelta a Guatemala
+        const vd = r.v.clone().normalize();
+        const vo = vOrigen.clone().normalize();
+        objetivo = aLatLon(vd.lerp(vo, regreso).normalize());
+      }
     }
     // Suavizado: el globo gira poco a poco hacia el objetivo (por el camino más corto)
-    const k = saltar ? 1 : Math.min(1, dt * 3.2);
-    foco.lat += (objetivo.lat - foco.lat) * k;
-    foco.lon += angulo(objetivo.lon - foco.lon) * k;
+    const kGiro = saltar ? 1 : 1 - Math.exp(-dt * 4);
+    foco.lat += (objetivo.lat - foco.lat) * kGiro;
+    foco.lon += angulo(objetivo.lon - foco.lon) * kGiro;
     const v = latLon(foco.lat, foco.lon);
     globo.rotation.set(THREE.MathUtils.degToRad(foco.lat) * 0.85 + puntero.y * 0.05, -Math.atan2(v.x, v.z) + puntero.x * 0.08, 0);
     nubes.rotation.y = t * 0.006;
     estrellas.rotation.y = -THREE.MathUtils.degToRad(foco.lon) * 0.05;
 
     // En los vuelos largos la cámara se aleja un poco
-    const lejos = r ? Math.sin(Math.PI * Math.min(Math.max(vuelo, 0), 1)) * Math.min(1, r.v.angleTo(vOrigen) * 0.6) : 0;
+    const lejos = r && vuelo < 0.999 ? Math.sin(Math.PI * Math.min(Math.max(vuelo, 0), 1)) * Math.min(1, r.v.angleTo(vOrigen) * 0.6) : 0;
     camara.position.z = 4.2 + lejos * 1.1;
 
     uTierra.uSolVista.value.copy(sol).transformDirection(camara.matrixWorldInverse);
@@ -225,9 +255,8 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
   if (sinMovimiento) {
     cuadro(true);
     return {
-      fijar(d, v) {
-        destino = d;
-        vuelo = v;
+      fijar(y) {
+        posicion = suavizada = y;
         cuadro(true);
       },
     };
@@ -239,17 +268,22 @@ export async function iniciarGlobo(canvas, { origen, destinos, sinMovimiento = f
     correr();
   });
   return {
-    // d: destino actual (-1 = Guatemala); v: cuánto ha volado (0 a 1); ver: si el globo está en pantalla
-    fijar(d, v, ver = true) {
-      destino = d;
-      vuelo = v;
+    // y: avance del scroll (ver arriba); ver: si el globo está en pantalla
+    fijar(y, ver = true) {
+      posicion = y;
       if (ver !== visible) {
         visible = ver;
+        if (visible) suavizada = y; // al volver a la sección no se repite todo el viaje
         reloj.getDelta();
         correr();
       }
     },
   };
+}
+
+function suave(x) {
+  const t = Math.min(Math.max(x, 0), 1);
+  return t * t * (3 - 2 * t);
 }
 
 // Latitud y longitud a un punto de la esfera (igual que el mapa de la textura)

@@ -11,35 +11,55 @@
   <meta property="og:title" content="Rumbo Quetzal · Demo KódIA" />
   <meta property="og:description" content="Baja y mira cómo el avión sale de Guatemala hacia cada destino en un globo 3D." />
   <meta property="og:url" content="https://catalogo-demos.pages.dev/agencia/" />
+  <meta property="og:image" content="https://catalogo-demos.pages.dev/agencia/img/compartir.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://catalogo-demos.pages.dev/agencia/" />
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/agencia.css?v=1265b7dbf8" />
-  <script type="module" src="js/agencia.js?v=8866af442d"></script>
+  <link rel="stylesheet" href="css/agencia.css?v=98ef307a13" />
+  <script type="module" src="js/agencia.js?v=c9872db975"></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="barra">
-    <nav class="barra__nav contenedor" aria-label="Principal">
-      <a class="logo" href="#inicio" aria-label="Rumbo Quetzal, inicio">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22 36 8 26 34l-6-9-9 5 3-8z" /><path class="logo__linea" d="M20 25 36 8" /></svg>
-        <span class="logo__texto">Rumbo<span>Quetzal</span></span>
-      </a>
-      <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
-        <span></span><span></span>
-      </button>
-      <ul class="barra__enlaces" id="menu-principal">
-        <li><a href="#inicio">Destinos</a></li>
-        <li><a href="#paquetes">Paquetes</a></li>
-        <li><a href="#opiniones">Opiniones</a></li>
-        <li><a href="#cotiza">Cotiza</a></li>
-      </ul>
-      <a class="boton boton--sol barra__cta" href="#cotiza">Cotizar viaje</a>
-    </nav>
+    <a class="logo" href="#inicio" aria-label="Rumbo Quetzal, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22 36 8 26 34l-6-9-9 5 3-8z" /><path class="logo__linea" d="M20 25 36 8" /></svg>
+      <span class="logo__texto">Rumbo<span>Quetzal</span></span>
+    </a>
+    <!-- Tablero de salidas: muestra dónde vas con letras que giran -->
+    <div class="tablero" aria-hidden="true">
+      <span class="tablero__titulo">Ahora en</span>
+      <span class="tablero__letras">GUATEMALA</span>
+    </div>
+    <button class="ventanilla" type="button" aria-haspopup="dialog" aria-controls="cabina">
+      <span class="ventanilla__marco" aria-hidden="true"><span class="ventanilla__cielo"></span></span>
+      <span class="ventanilla__texto">Menú</span>
+    </button>
   </header>
+
+  <!-- Menú: la cabina del avión. Cada ventanilla lleva a una parte de la página -->
+  <dialog class="cabina" id="cabina" aria-labelledby="cabina-titulo">
+    <div class="cabina__techo">
+      <p class="cabina__vuelo" id="cabina-titulo">✈ Vuelo RQ-502 · ¿A dónde vamos?</p>
+      <span class="cabina__senal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" /><path d="M8 21v-7l-2-1 1-5h10l1 5-2 1v7M9 14h6" /></svg>Abróchate el cinturón</span>
+      <form method="dialog"><button class="cabina__cerrar" type="submit" aria-label="Cerrar menú">✕</button></form>
+    </div>
+    <nav aria-label="Principal">
+      <ul class="cabina__fila">
+        <li><a class="ventana" href="#inicio"><span class="ventana__marco"><span class="ventana__vista ventana__vista--destinos"></span><span class="ventana__persiana"></span></span><b>Destinos</b><small>Asiento 1A · vuela por el globo</small></a></li>
+        <li><a class="ventana" href="#paquetes"><span class="ventana__marco"><span class="ventana__vista ventana__vista--paquetes"></span><span class="ventana__persiana"></span></span><b>Paquetes</b><small>Asiento 2A · ofertas de temporada</small></a></li>
+        <li><a class="ventana" href="#opiniones"><span class="ventana__marco"><span class="ventana__vista ventana__vista--opiniones"></span><span class="ventana__persiana"></span></span><b>Opiniones</b><small>Asiento 3A · lo que cuentan al volver</small></a></li>
+        <li><a class="ventana" href="#cotiza"><span class="ventana__marco"><span class="ventana__vista ventana__vista--cotiza"></span><span class="ventana__persiana"></span></span><b>Cotiza</b><small>Asiento 4A · tu pase de abordar</small></a></li>
+      </ul>
+    </nav>
+    <p class="cabina__pie">Toca una ventanilla para ir ahí</p>
+    <div class="cabina__asientos" aria-hidden="true"><span></span><span></span><span></span></div>
+  </dialog>
 
   <main id="contenido">
     <!-- La ruta: el globo se queda fijo mientras bajas y el avión vuela a cada destino -->
@@ -174,7 +194,8 @@
     </section>
 
     <section class="seccion contenedor cotiza" id="cotiza">
-      <div>
+      <div class="cotiza__texto">
+        <img class="cotiza__avion" src="img/avion.webp" alt="" width="640" height="597" loading="lazy" />
         <span class="etiqueta etiqueta--clara">Cotiza</span>
         <h2>Tu pase de abordar empieza aquí</h2>
         <p>Cuéntanos a dónde quieres ir y te mandamos opciones por WhatsApp en menos de una hora, en horario de oficina.</p>
