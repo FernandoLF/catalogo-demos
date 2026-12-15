@@ -16,5 +16,6 @@ a.demo:hover { transform: translateY(-6px); border-color: #22d3ee; }
 .demo--acuario { background: radial-gradient(circle at 75% 30%, rgba(255, 255, 255, 0.25) 0 3%, transparent 4%), radial-gradient(circle at 65% 55%, rgba(255, 255, 255, 0.2) 0 2%, transparent 3%), linear-gradient(160deg, #1aa3d6, #063a63 70%); }
 .demo--clinica { background: radial-gradient(circle at 75% 35%, rgba(255, 255, 255, 0.35) 0 6%, transparent 7%), linear-gradient(160deg, #2dd4bf, #0e7c7b 55%, #063b40); }
 .demo--agencia { background: radial-gradient(circle at 72% 38%, #5aa8f2 0 13%, #1d4f9a 14% 17%, transparent 18%), radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.5) 0 0.6%, transparent 0.8%), linear-gradient(160deg, #ff9a6b, #14336a 45%, #081226); }
+.demo--turismo { background: radial-gradient(circle at 78% 30%, #f2b431 0 7%, transparent 7.5%), linear-gradient(170deg, transparent 0 55%, #5fae5a 55% 70%, #2f8f5b 70%), linear-gradient(180deg, #7cc6f0, #fde7c4 60%); }
 .demo--pronto { opacity: 0.55; border-style: dashed; }
 @media (max-width: 820px) { .demos { grid-template-columns: minmax(0, 1fr); } .demo { min-height: 150px; } }
