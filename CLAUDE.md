@@ -75,6 +75,9 @@ cuando esté, poner `DEMOS_URL` en `build_pages.py` del repo `kafeia`. También 
 - La CSP de `sitio/_headers` es estricta: **sin** `<script>` en línea, **sin** atributos `style=` ni `onclick=`,
   sin `innerHTML`, sin `eval`. Estilos en `.css`, eventos con `addEventListener`.
 - Nada de `alert()` ni `confirm()`: diálogos propios con `<dialog>`.
+- Las demos en 3 niveles se arman con `generadores/<demo>.py` (lo repetido se escribe una vez). Si cambias un HTML
+  generado, pasa el cambio al generador o se pierde la próxima vez; después corre `scripts/versionar.py`.
+  Los generadores viven en el repo, nunca en carpetas temporales.
 - Mobile-first, accesible (contraste, `alt`, foco visible, `prefers-reduced-motion`) y SEO básico
   (un `<h1>`, `title`, `meta description`).
 - Imágenes en `.webp` optimizadas; los originales van en `originales/` (no se suben).
