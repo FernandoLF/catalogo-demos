@@ -34,6 +34,11 @@ Cada demo debe verse espectacular y servir después como plantilla para un clien
 - Cada idea aprobada se guarda en `docs/ideas/<demo>.md` y sus prompts de imágenes en `docs/prompts/<demo>.md`.
 - Recortes sobre fondo blanco: píxeles ≥ 247 conectados al borde = fondo; cierre, relleno, apertura, alfa difuminado.
 
+## Niveles que vendemos (todos con el sello)
+Landing (Q2,500, 1 página, 1 acción) · Sitio web (Q4,500, hasta 5 páginas) · ★ Premium (Q7,500+, inmersivo).
+El sello va en los tres: diseño cuidado, movimiento suave, lista de confianza. El Premium suma la experiencia
+(3D, sonido, partículas). Cada nivel deja ver un poco del siguiente para que den ganas de subir.
+
 ## Lista de confianza (UX/UI): toda demo la cumple antes del PR
 Revisar con capturas en escritorio (1440) y teléfono (390). Ejemplo hecho: `sitio/spa`.
 1. **Cada toque se siente:** `:active` que hunde un poco (`scale: .95`); en el teléfono no hay hover.
@@ -58,7 +63,7 @@ Revisar con capturas en escritorio (1440) y teléfono (390). Ejemplo hecho: `sit
 | Rumbo Quetzal (agencia) | `agencia/` | Hecha |
 | Camino Chapín (turismo) | `turismo/` | Hecha |
 | Casa Bruma (spa y retiro) | `spa/` | Hecha (idea en `docs/ideas/spa.md`) |
-| Brío (gimnasio, «Tu yo del futuro») | `gimnasio/` | Hecha (idea en `docs/ideas/gimnasio.md`) |
+| Brío (gimnasio, «Tu yo del futuro») | `gimnasio/` | Hecha en 3 niveles: Premium (`gimnasio/`), Sitio web (`gimnasio/sitio/`) y Landing (`gimnasio/landing/`); el catálogo los compara (`#niveles`) |
 | Tienda de café con Supabase (carrito y pedidos) | — | Pendiente |
 
 Pendiente de Fernando: cuenta de Cloudflare Pages para publicar el catálogo (`catalogo-demos.pages.dev`);

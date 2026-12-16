@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto · Brío | Sitio web · Demo KaFeIA</title>
+  <meta name="description" content="Contacto de Brío: aparta tu primera semana gratis, horario de atención y cómo llegar al gimnasio en zona 10. Demostración de KaFeIA, versión sitio web." />
+  <meta name="theme-color" content="#14161a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:title" content="Contacto · Brío | Sitio web · Demo KaFeIA" />
+  <meta property="og:description" content="Contacto de Brío: aparta tu primera semana gratis, horario de atención y cómo llegar al gimnasio en zona 10. Demostración de KaFeIA, versión sitio web." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/gimnasio/sitio/contacto.html" />
+  <meta property="og:image" content="https://catalogo-demos.pages.dev/gimnasio/img/compartir.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/gimnasio/sitio/contacto.html" />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/niveles.css?v=242468cee9" />
+  <script type="module" src="../js/niveles.js?v=257da293f1"></script>
+</head>
+<body class="sitio">
+  <header class="cabecera">
+    <div class="envoltura">
+      <a class="logo" href="index.html">BRÍO</a>
+      <button class="menu-boton" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      <nav class="navegacion" id="navegacion" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="clases.html">Clases</a>
+        <a href="coaches.html">Coaches</a>
+        <a href="precios.html">Precios</a>
+        <a href="contacto.html" aria-current="page">Contacto</a>
+        <a class="boton boton--brasa" href="contacto.html">Semana gratis</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="pagina-titulo">
+      <div class="envoltura">
+        <p class="sobre">Contacto</p>
+        <h1>Aparta tu semana gratis</h1>
+        <p>Déjanos tus datos y el coach te escribe por WhatsApp hoy mismo.</p>
+      </div>
+    </section>
+    <section class="seccion">
+      <div class="envoltura contacto">
+    <form class="formulario" data-inscripcion data-demo novalidate>
+      <h2>Tus datos</h2>
+      <p>Sin contrato y sin tarjeta.</p>
+      <div class="campo">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" type="text" required autocomplete="name" aria-describedby="a-nombre" />
+        <p class="campo__aviso" id="a-nombre" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="f-whatsapp">Tu WhatsApp</label>
+        <input id="f-whatsapp" name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9 +\-]{8,15}" aria-describedby="a-whatsapp" />
+        <p class="campo__aviso" id="a-whatsapp" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="f-meta">Lo que quieres sentir</label>
+        <select id="f-meta" name="meta"><option>Fuerza</option><option>Energía</option><option>Bajar de peso</option><option>Flexibilidad</option></select>
+      </div>
+      <div class="campo">
+        <label for="f-plan">Plan que te interesa</label>
+        <select id="f-plan" name="plan"><option>2 días por semana · Q250</option><option selected>3 días por semana · Q350</option><option>Libre · Q450</option></select>
+      </div>
+      <button class="boton boton--brasa" type="submit">Apartar mi lugar</button>
+    </form>
+        <div class="aparece">
+          <div class="mapa"><p>📍 Zona 10, Ciudad de Guatemala<br /><small>(mapa de ejemplo)</small></p></div>
+          <ul class="datos">
+            <li><b>Horario</b>Lunes a viernes de 5:30 a 21:00 · Sábado y domingo de 7:30 a 12:00</li>
+            <li><b>WhatsApp</b>5555 0000 (de ejemplo)</li>
+            <li><b>Parqueo</b>Gratis para socios</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Brío es un gimnasio imaginario. Esta es la versión <b>Sitio web</b>; mira también la <a href="../index.html">versión Premium</a>.</p>
+    <p>Diseñado y programado por <a href="https://fernandolf.github.io/kafeia/" target="_blank" rel="noopener">KaFeIA</a> · <a href="../../index.html#niveles">Comparar los 3 niveles</a></p>
+  </footer>
+  <dialog class="gracias" id="gracias" aria-labelledby="gracias-titulo">
+    <p class="gracias__icono" aria-hidden="true">♥</p>
+    <h2 id="gracias-titulo">¡Nos vemos el lunes!</h2>
+    <dl></dl>
+    <p>Esto es una demostración: en el sitio real, el coach te escribe por WhatsApp para darte la bienvenida.</p>
+    <button class="boton boton--brasa" type="button" data-cerrar>Listo</button>
+  </dialog>
+</body>
+</html>
