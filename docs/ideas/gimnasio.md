@@ -58,9 +58,15 @@ Cumple la **lista de confianza** del `CLAUDE.md` (12 puntos).
 - Botón protagonista: **«Empezar el lunes»** → nombre y WhatsApp → confirmación con tu plan (punto 11).
 - «Primera semana gratis» siempre a la mano al bajar (punto 9).
 
-## 5. Sonido (opcional, 3D como el spa)
-- Latido y respiración que aceleran con las semanas; ambiente de gimnasio suave. Por confirmar con Fernando
-  si lleva ritmo/música (en el spa no le gustaron los instrumentos).
+## 5. Sonido: latido y respiración (decidido por Fernando el 2026-12-16)
+- **Sin música ni instrumentos.** Solo el cuerpo: un **latido** y una **respiración**, en 3D binaural como el spa
+  (el latido se siente en el pecho, al centro; la respiración, cerca y al frente).
+- Semana 1: latido lento (~62 ppm) y respiración tranquila. Con el scroll, **acelera** hasta ~130 ppm en el entrenamiento
+  y la respiración se hace más profunda y rítmica; en la semana 12 baja a un latido fuerte y sereno (te recuperas rápido: estás en forma).
+- Cada meta cambia un poco el pulso: fuerza = golpes graves y firmes; energía = más rápido; bajar de peso = respiración de cardio;
+  flexibilidad = respiración larga, latido lento.
+- Botón «Entrar con sonido» / «En silencio», como en el spa. Nada de ruido continuo (al usuario le suena a soplar un micrófono):
+  la respiración se hace con soplos cortos y suaves, filtrados, nunca un siseo de fondo.
 
 ## Imágenes
 Ver `docs/prompts/gimnasio.md`. Siluetas sobre fondo blanco: yo las convierto en partículas.
