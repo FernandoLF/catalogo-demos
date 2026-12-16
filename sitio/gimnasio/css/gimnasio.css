@@ -259,3 +259,85 @@ main, .pie { position: relative; z-index: 2; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Modo receta: los ingredientes de KaFeIA sobre la página ---------- */
+.receta-boton {
+  position: fixed; bottom: 16px; left: 16px; z-index: 45; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border-radius: 999px; border: 1px dashed rgb(var(--acento-rgb) / .8); background: rgba(20, 22, 26, .72); backdrop-filter: blur(10px);
+  color: var(--cal); font: 600 .85rem var(--texto); cursor: pointer; transition: scale .12s, border-color .8s, background .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.receta-boton:hover { background: rgba(20, 22, 26, .9); }
+.receta-boton:active { scale: .95; }
+.receta-boton[aria-expanded="true"] { border-style: solid; background: var(--cal); color: var(--carbon); }
+.receta {
+  position: fixed; bottom: 72px; left: 16px; z-index: 45; width: min(380px, calc(100vw - 32px)); max-height: calc(100svh - 150px); overflow: auto;
+  padding: 18px 18px 14px; border-radius: 18px; background: rgba(20, 22, 26, .94); backdrop-filter: blur(14px);
+  border: 1px solid rgb(var(--acento-rgb) / .45); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); color: var(--cal);
+  animation: receta-sube .45s var(--curva);
+}
+@keyframes receta-sube { from { opacity: 0; translate: 0 14px; } }
+.receta__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+.receta__titulo { font: 700 1rem var(--texto); letter-spacing: 0; text-transform: none; margin: 0; }
+.receta__total { margin: 0; display: flex; flex-direction: column; align-items: flex-end; }
+.receta__total small { font-size: .72rem; color: var(--cal-suave); }
+.receta__total b { font: 400 1.9rem/1 var(--titulo); color: var(--acento); font-variant-numeric: tabular-nums; transition: color .8s; }
+.receta ul { list-style: none; margin: 0; padding: 0; }
+.receta__lista { border-top: 1px solid rgba(244, 241, 234, .12); }
+.receta__fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(244, 241, 234, .12); }
+.receta__fila > b { font-variant-numeric: tabular-nums; font-size: .9rem; white-space: nowrap; }
+.receta__fila--base { padding: 10px 0; font-size: .9rem; color: var(--cal-suave); }
+.receta__ir {
+  flex: 1; display: grid; gap: 2px; min-height: 48px; padding: 8px 0; text-align: left; background: none; border: 0; color: inherit; cursor: pointer;
+  font: 600 .9rem var(--texto);
+}
+.receta__ir small { font-weight: 400; font-size: .76rem; color: var(--cal-suave); }
+.receta__ir:hover .receta__nombre, .receta__ir:focus-visible .receta__nombre { color: var(--acento); }
+.receta__estrella { color: #ffd166; }
+.receta__sub { margin: 14px 0 6px; font: 700 .72rem var(--texto); letter-spacing: .08em; text-transform: uppercase; color: var(--cal-suave); }
+.receta__regalos li, .receta__sumar li { padding: 3px 0; font-size: .88rem; }
+.receta__pista { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: rgb(var(--acento-rgb) / .12); font-size: .8rem; }
+.receta__nota { margin: 14px 0 0; font-size: .72rem; color: var(--cal-suave); }
+.receta__pie {
+  position: sticky; bottom: -14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 12px -18px -14px; padding: 10px 18px 14px; background: rgb(20 22 26); border-top: 1px solid rgba(244, 241, 234, .12);
+}
+.receta__cafe {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--acento); color: var(--carbon);
+  font: 700 .82rem var(--texto); text-decoration: none; transition: background .8s, scale .12s;
+}
+.receta__cafe:active, .receta__desplegar:active, .receta__ir:active { scale: .97; }
+.receta__desplegar { display: none; }
+.receta--compacta > :not(.receta__cabeza, .receta__pie) { display: none; }
+.receta--compacta .receta__cabeza { margin-bottom: 0; }
+.receta--compacta .receta__desplegar {
+  display: block; width: 100%; min-height: 44px; margin-top: 4px; background: none; border: 1px solid rgba(244, 241, 234, .2); border-radius: 12px;
+  color: var(--cal); font: 600 .82rem var(--texto); cursor: pointer;
+}
+.receta--compacta .receta__pie { margin-top: 10px; }
+
+/* Etiquetas sobre la página */
+.receta-ancla { position: relative; }
+.receta-etiqueta {
+  position: absolute; top: -13px; right: 12px; z-index: 5; display: none; align-items: center; gap: 8px; padding: 4px 10px;
+  border-radius: 999px; background: var(--cal); color: var(--carbon); font: 600 .74rem var(--texto); letter-spacing: 0; text-transform: none;
+  white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); pointer-events: none;
+}
+.receta-etiqueta b { color: var(--carbon); padding-left: 8px; border-left: 1px solid rgba(20, 22, 26, .25); }
+.receta-etiqueta--abajo { top: calc(100% + 8px); right: 0; }
+.semanas__fijo > .receta-etiqueta { top: 80px; right: 50%; translate: 50% 0; }
+.en-receta .receta-etiqueta { display: inline-flex; animation: receta-sube .5s var(--curva) both; }
+.en-receta .receta-marco { outline: 2px dashed rgb(var(--acento-rgb) / .75); outline-offset: 6px; border-radius: 14px; }
+.en-receta .semanas__fijo.receta-marco { outline-offset: -10px; }
+.en-receta .pulso.receta-marco { outline-offset: 4px; border-radius: 999px; }
+.receta-marco--brilla { animation: receta-brilla 1.4s var(--curva); }
+@keyframes receta-brilla { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--acento-rgb) / 0); } 30% { box-shadow: 0 0 0 10px rgb(var(--acento-rgb) / .35); } }
+@media (max-width: 700px) {
+  .receta { left: 8px; right: 8px; width: auto; bottom: 68px; max-height: 58svh; padding: 14px 14px 10px; }
+  .receta__pie { bottom: -10px; margin: 12px -14px -10px; padding: 10px 14px; }
+  .receta-etiqueta { font-size: .68rem; right: 8px; }
+  .semanas__fijo > .receta-etiqueta { top: auto; bottom: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .receta, .en-receta .receta-etiqueta, .receta-marco--brilla { animation: none; }
+}

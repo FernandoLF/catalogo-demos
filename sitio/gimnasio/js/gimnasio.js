@@ -49,6 +49,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   iniciarEsqueletos();
   pintarMeta(estado);
 
+  // Modo receta: qué ingredientes lleva este sitio y cuánto cuesta (se carga aparte)
+  import("./receta.js?v=1fefb38c72").then(({ crearReceta }) => crearReceta({ quieto })).catch(() => { /* sin receta */ });
+
   try {
     const [{ crearSilueta, crearPolvo }, { SILUETAS }] = await Promise.all([import("./silueta.js?v=896dea1af5"), import("./siluetas.js?v=e6164b82bc")]);
     const lienzo = document.querySelector(".silueta");
