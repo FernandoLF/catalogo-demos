@@ -1,37 +1,73 @@
 // Brío · gimnasio, demo de KaFeIA. «Tu yo del futuro»: eliges qué quieres sentir, ves tu silueta
-// formarse en 12 semanas con el scroll y terminas con tu plan y tu precio.
-// La silueta, el polvo y el sonido se cargan aparte; si algo falla, la página sigue funcionando.
+// formarse en 12 semanas con el scroll, recorres el gimnasio en 3D y terminas con tu plan y tu precio.
+// En español o en inglés. La silueta, el polvo, el sonido, el 3D, el asistente y la receta se cargan aparte:
+// si algo falla, la página sigue funcionando.
 
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// ---------- Idioma ----------
+let idioma = "es";
+// Elige el texto del idioma actual: tx("hola", "hi") o tx({ es, en })
+const tx = (es, en) => (typeof es === "object" ? es[idioma] : idioma === "en" ? en : es);
+
 // Lo que vas a sentir, por etapa (semanas 1-3, 4-6, 7-9 y 10-12)
 const FRASES = {
-  fuerza: ["Aprendes la técnica, sin prisa.", "Cargar las bolsas del súper ya no pesa.", "Alguien te pregunta qué estás haciendo.", "Te ves fuerte, y lo sabes."],
-  energia: ["Te cuesta, pero vuelves.", "Subes las gradas sin parar a respirar.", "Llegas al viernes con ganas.", "Corres 5 km y sonríes al final."],
-  peso: ["Tu cuerpo despierta.", "Duermes mejor y tienes menos antojos.", "Tu ropa te queda distinto.", "Te miras al espejo y te reconoces."],
-  flexibilidad: ["Respiras y te estiras sin dolor.", "Te agachas sin que nada duela.", "Tu espalda te lo agradece.", "Tocas el piso con las palmas."],
+  es: {
+    fuerza: ["Aprendes la técnica, sin prisa.", "Cargar las bolsas del súper ya no pesa.", "Alguien te pregunta qué estás haciendo.", "Te ves fuerte, y lo sabes."],
+    energia: ["Te cuesta, pero vuelves.", "Subes las gradas sin parar a respirar.", "Llegas al viernes con ganas.", "Corres 5 km y sonríes al final."],
+    peso: ["Tu cuerpo despierta.", "Duermes mejor y tienes menos antojos.", "Tu ropa te queda distinto.", "Te miras al espejo y te reconoces."],
+    flexibilidad: ["Respiras y te estiras sin dolor.", "Te agachas sin que nada duela.", "Tu espalda te lo agradece.", "Tocas el piso con las palmas."],
+  },
+  en: {
+    fuerza: ["You learn the technique, no rush.", "Carrying the groceries feels light now.", "Someone asks what you've been doing.", "You look strong, and you know it."],
+    energia: ["It's hard, but you come back.", "You take the stairs without stopping for air.", "You reach Friday still wanting more.", "You run 5 km and smile at the end."],
+    peso: ["Your body wakes up.", "You sleep better and crave less.", "Your clothes fit differently.", "You look in the mirror and recognize yourself."],
+    flexibilidad: ["You breathe and stretch without pain.", "You bend down and nothing hurts.", "Your back thanks you.", "You touch the floor with your palms."],
+  },
 };
 // Cuánto crece cada anillo (fuerza, energía, constancia) según la meta
 const ANILLOS = {
   fuerza: [0.92, 0.7, 0.85], energia: [0.6, 0.95, 0.85], peso: [0.65, 0.85, 0.9], flexibilidad: [0.5, 0.75, 0.88],
 };
-const META_NOMBRE = { fuerza: "Fuerza", energia: "Energía", peso: "Bajar de peso", flexibilidad: "Flexibilidad" };
+const META_NOMBRE = {
+  es: { fuerza: "Fuerza", energia: "Energía", peso: "Bajar de peso", flexibilidad: "Flexibilidad" },
+  en: { fuerza: "Strength", energia: "Energy", peso: "Lose weight", flexibilidad: "Flexibility" },
+};
 const META_CLASE = { fuerza: "fuerza", energia: "funcional", peso: "boxeo", flexibilidad: "yoga" };
 // El horario de cada clase: días (0 = domingo) y franja
 const LV = [1, 2, 3, 4, 5];
 const CLASES = {
-  fuerza: { nombre: "Fuerza", coach: "Andrea", horas: [{ dias: [1, 3, 5], franja: "manana", texto: "6:00" }, { dias: [1, 3, 5], franja: "noche", texto: "19:00" }] },
-  funcional: { nombre: "Funcional", coach: "Andrea", horas: [{ dias: LV, franja: "manana", texto: "6:00" }, { dias: LV, franja: "mediodia", texto: "12:00" }, { dias: LV, franja: "noche", texto: "19:00" }] },
-  boxeo: { nombre: "Boxeo", coach: "Marvin", horas: [{ dias: [2, 4], franja: "noche", texto: "19:00" }, { dias: [6], franja: "manana", texto: "9:00" }] },
-  yoga: { nombre: "Yoga y movilidad", coach: "Lucía", horas: [{ dias: [1, 3, 5], franja: "manana", texto: "6:00" }, { dias: [6, 0], franja: "manana", texto: "8:00" }] },
+  fuerza: { nombre: { es: "Fuerza", en: "Strength" }, coach: "Andrea", horario: { es: "Lun · Mié · Vie · 6:00 y 19:00", en: "Mon · Wed · Fri · 6:00 and 19:00" }, horas: [{ dias: [1, 3, 5], franja: "manana", texto: "6:00" }, { dias: [1, 3, 5], franja: "noche", texto: "19:00" }] },
+  funcional: { nombre: { es: "Funcional", en: "Functional" }, coach: "Andrea", horario: { es: "Lun a Vie · 6:00, 12:00 y 19:00", en: "Mon to Fri · 6:00, 12:00 and 19:00" }, horas: [{ dias: LV, franja: "manana", texto: "6:00" }, { dias: LV, franja: "mediodia", texto: "12:00" }, { dias: LV, franja: "noche", texto: "19:00" }] },
+  boxeo: { nombre: { es: "Boxeo", en: "Boxing" }, coach: "Marvin", horario: { es: "Mar · Jue · 19:00 y Sáb · 9:00", en: "Tue · Thu · 19:00 and Sat · 9:00" }, horas: [{ dias: [2, 4], franja: "noche", texto: "19:00" }, { dias: [6], franja: "manana", texto: "9:00" }] },
+  yoga: { nombre: { es: "Yoga y movilidad", en: "Yoga and mobility" }, coach: "Lucía", horario: { es: "Lun · Mié · Vie · 6:00 y Sáb · Dom · 8:00", en: "Mon · Wed · Fri · 6:00 and Sat · Sun · 8:00" }, horas: [{ dias: [1, 3, 5], franja: "manana", texto: "6:00" }, { dias: [6, 0], franja: "manana", texto: "8:00" }] },
 };
-const DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
-const CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-const FRANJA = { manana: "Mañana", mediodia: "Mediodía", noche: "Noche" };
+// Las zonas del recorrido 3D (una por clase)
+const ZONAS = {
+  fuerza: { es: ["Zona de fuerza", "Tres racks, barras olímpicas y una plataforma para tus levantamientos. Tu carga queda anotada."], en: ["Strength area", "Three racks, Olympic bars and a lifting platform. Your load gets logged."] },
+  funcional: { es: ["Zona funcional", "Cajones de salto, pesas rusas y espacio para moverte en circuito."], en: ["Functional area", "Plyo boxes, kettlebells and room to move through circuits."] },
+  boxeo: { es: ["Ring de boxeo", "Un ring y cuatro sacos. Aquí se queda el estrés del día."], en: ["Boxing ring", "A ring and four bags. The day's stress stays here."] },
+  yoga: { es: ["Estudio de yoga", "Doce tapetes junto a los ventanales, con la luz de la mañana."], en: ["Yoga studio", "Twelve mats by the windows, in the morning light."] },
+};
+const ZONA_CORTO = { es: { fuerza: "Fuerza", funcional: "Funcional", boxeo: "Boxeo", yoga: "Yoga" }, en: { fuerza: "Strength", funcional: "Functional", boxeo: "Boxing", yoga: "Yoga" } };
+const DIAS = { es: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] };
+const CORTO = { es: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"], en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] };
+const FRANJA = { es: { manana: "Mañana", mediodia: "Mediodía", noche: "Noche" }, en: { manana: "Morning", mediodia: "Midday", noche: "Evening" } };
+const TITULO = {
+  es: ["Brío | Gimnasio en Ciudad de Guatemala · Demo KaFeIA", "Brío, demostración de KaFeIA: un gimnasio que te muestra a tu yo del futuro. Elige qué quieres sentir y mira tus 12 semanas, con tu plan y tu precio al final."],
+  en: ["Brío | Gym in Guatemala City · KaFeIA demo", "Brío, a KaFeIA demo: a gym that shows you your future self. Pick what you want to feel and watch your 12 weeks, with your plan and price at the end."],
+};
 
 document.addEventListener("DOMContentLoaded", async () => {
-  const estado = { meta: "fuerza", dias: new Set([1, 3, 5]), franja: "manana", ppm: 64 };
-  const escena = { silueta: null, sonido: null };
+  const estado = { meta: "fuerza", dias: new Set([1, 3, 5]), franja: "manana", ppm: 64, zona: "fuerza" };
+  const escena = { silueta: null, sonido: null, recorrido: null, asistente: null, frase: null };
+
+  // Idioma: ?lang=en, lo que elegiste antes o el de tu navegador
+  const pedido = new URLSearchParams(location.search).get("lang");
+  let guardado = null;
+  try { guardado = localStorage.getItem("brio-idioma"); } catch { /* sin almacenamiento */ }
+  const inicial = pedido === "en" || pedido === "es" ? pedido : guardado ?? (navigator.language?.toLowerCase().startsWith("en") ? "en" : "es");
+  if (inicial === "en") aplicarIdioma("en", estado, escena);
 
   try {
     const { crearLatido } = await import("./latido.js?v=d2a627c05a");
@@ -40,17 +76,30 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   iniciarEntrada(escena);
   iniciarPulso(escena);
+  iniciarIdioma(estado, escena);
   iniciarMetas(estado, escena);
   iniciarSemanas(estado, escena);
   iniciarLatidoVisual(estado, escena);
+  iniciarRecorrido(estado, escena);
   iniciarPlan(estado);
   iniciarInscripcion(estado);
   iniciarGratis();
   iniciarEsqueletos();
   pintarMeta(estado);
+  pintarZona(estado);
 
-  // Modo receta: qué ingredientes lleva este sitio y cuánto cuesta (se carga aparte)
-  import("./receta.js?v=1fefb38c72").then(({ crearReceta }) => crearReceta({ quieto })).catch(() => { /* sin receta */ });
+  // Asistente y modo receta (se cargan aparte)
+  import("./asistente.js?v=c360b1f401").then(({ crearAsistente }) => {
+    escena.asistente = crearAsistente({
+      idioma: () => idioma,
+      metaNombre: () => META_NOMBRE[idioma][estado.meta],
+      claseDeMeta: () => META_CLASE[estado.meta],
+      clase: (k) => ({ nombre: tx(CLASES[k].nombre), coach: CLASES[k].coach, horario: tx(CLASES[k].horario) }),
+      plan: () => armarPlan(estado),
+    }, { quieto, alZona: (z) => elegirZona(z, estado, escena) });
+  }).catch(() => { /* sin asistente */ })
+    // La receta va después: señala también el botón del asistente
+    .finally(() => import("./receta.js?v=7639b66505").then(({ crearReceta }) => crearReceta({ quieto })).catch(() => { /* sin receta */ }));
 
   try {
     const [{ crearSilueta, crearPolvo }, { SILUETAS }] = await Promise.all([import("./silueta.js?v=896dea1af5"), import("./siluetas.js?v=e6164b82bc")]);
@@ -64,6 +113,41 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!quieto && polvo instanceof HTMLCanvasElement) crearPolvo(polvo);
   } catch { /* sin partículas: se ven las fotos y los textos */ }
 });
+
+// ---------- Español / English ----------
+// Cada texto fijo lleva su inglés en data-en; los atributos, en data-en-<atributo>. El español se guarda al cambiar.
+function aplicarIdioma(nuevo, estado, escena) {
+  idioma = nuevo;
+  document.documentElement.lang = nuevo;
+  for (const el of document.querySelectorAll("[data-en]")) {
+    if (!el.hasAttribute("data-es")) el.setAttribute("data-es", el.textContent ?? "");
+    el.textContent = el.getAttribute(nuevo === "en" ? "data-en" : "data-es");
+  }
+  for (const el of document.querySelectorAll("*")) {
+    for (const a of [...el.attributes]) {
+      if (!a.name.startsWith("data-en-")) continue;
+      const nombre = a.name.slice(8);
+      if (!el.hasAttribute("data-es-" + nombre)) el.setAttribute("data-es-" + nombre, el.getAttribute(nombre) ?? "");
+      el.setAttribute(nombre, el.getAttribute((nuevo === "en" ? "data-en-" : "data-es-") + nombre) ?? "");
+    }
+  }
+  document.title = TITULO[nuevo][0];
+  document.querySelector('meta[name="description"]')?.setAttribute("content", TITULO[nuevo][1]);
+  marcarPulso(document.querySelector(".pulso")?.getAttribute("aria-pressed") === "true");
+  pintarMeta(estado);
+  pintarZona(estado);
+  escena.frase?.();
+  escena.recorrido?.redibujar();
+  escena.asistente?.idioma();
+}
+
+function iniciarIdioma(estado, escena) {
+  document.querySelector(".idioma")?.addEventListener("click", () => {
+    const nuevo = idioma === "es" ? "en" : "es";
+    aplicarIdioma(nuevo, estado, escena);
+    try { localStorage.setItem("brio-idioma", nuevo); } catch { /* sin almacenamiento */ }
+  });
+}
 
 // ---------- Entrada: tu corazón hoy ----------
 function iniciarEntrada(escena) {
@@ -90,7 +174,7 @@ function iniciarEntrada(escena) {
 function marcarPulso(si) {
   const b = document.querySelector(".pulso");
   b?.setAttribute("aria-pressed", String(si));
-  b?.setAttribute("aria-label", si ? "Silenciar el latido" : "Escuchar el latido");
+  b?.setAttribute("aria-label", si ? tx("Silenciar el latido", "Mute the heartbeat") : tx("Escuchar el latido", "Hear the heartbeat"));
 }
 function iniciarPulso(escena) {
   document.querySelector(".pulso")?.addEventListener("click", () => {
@@ -112,6 +196,8 @@ function iniciarMetas(estado, escena) {
     escena.silueta?.meta(m);
     escena.sonido?.meta(m);
     pintarMeta(estado);
+    escena.recorrido?.color();
+    elegirZona(META_CLASE[m], estado, escena);
     window.dispatchEvent(new Event("scroll")); // refresca frase y anillos
   }));
 }
@@ -150,7 +236,7 @@ function iniciarSemanas(estado, escena) {
       metaFrase = estado.meta;
       clearTimeout(espera);
       frase.classList.add("cambiando");
-      espera = window.setTimeout(() => { frase.textContent = FRASES[estado.meta][e]; frase.classList.remove("cambiando"); }, quieto ? 0 : 280);
+      espera = window.setTimeout(() => { frase.textContent = FRASES[idioma][estado.meta][e]; frase.classList.remove("cambiando"); }, quieto ? 0 : 280);
     }
 
     const f = Math.min(fondos.length - 1, Math.floor(p * fondos.length));
@@ -175,6 +261,8 @@ function iniciarSemanas(estado, escena) {
     estado.ppm = Math.round(ppm);
     escena.sonido?.ritmo(estado.ppm, esfuerzo);
   };
+  // Al cambiar de idioma, la frase se vuelve a escribir
+  escena.frase = () => { if (frase && etapa >= 0) frase.textContent = FRASES[idioma][estado.meta][etapa]; };
   window.addEventListener("scroll", medir, { passive: true });
   window.addEventListener("resize", medir);
   medir();
@@ -195,6 +283,49 @@ function iniciarLatidoVisual(estado, escena) {
     window.setTimeout(latir, 60000 / estado.ppm);
   };
   latir();
+}
+
+// ---------- Recorre Brío en 3D ----------
+function iniciarRecorrido(estado, escena) {
+  document.querySelectorAll(".zona").forEach((b) => b.addEventListener("click", () => {
+    const z = b.getAttribute("data-zona");
+    if (z) elegirZona(z, estado, escena);
+  }));
+  const lienzo = document.querySelector(".recorre__lienzo");
+  if (!(lienzo instanceof HTMLCanvasElement)) return;
+  import("./escena3d.js?v=379cddbfa0").then(({ crearEscena3d }) => {
+    escena.recorrido = crearEscena3d(lienzo, {
+      quieto,
+      nombres: () => ZONA_CORTO[idioma],
+      alTocar: (z) => { estado.zona = z; pintarZona(estado); },
+    });
+    escena.recorrido?.elegir(estado.zona);
+    document.querySelector(".recorre__escena")?.classList.add("lista");
+  }).catch(() => { /* sin 3D: quedan los botones y la ficha */ });
+}
+
+function elegirZona(z, estado, escena) {
+  if (!ZONAS[z]) return;
+  estado.zona = z;
+  escena.recorrido?.elegir(z);
+  pintarZona(estado);
+}
+
+function pintarZona(estado) {
+  const z = estado.zona;
+  document.querySelectorAll(".zona").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-zona") === z)));
+  const ficha = document.querySelector(".zona-ficha");
+  if (!ficha) return;
+  const [nombre, texto] = ZONAS[z][idioma];
+  const c = CLASES[z];
+  const poner = (sel, t) => { const el = ficha.querySelector(sel); if (el) el.textContent = t; };
+  poner(".zona-ficha__nombre", nombre);
+  poner(".zona-ficha__texto", texto);
+  poner(".zona-ficha__dato", `${tx(c.horario)} · Coach ${c.coach}`);
+  ficha.classList.toggle("es-tuya", META_CLASE[estado.meta] === z);
+  ficha.classList.remove("cambia");
+  void ficha.offsetWidth;
+  ficha.classList.add("cambia");
 }
 
 // ---------- Tu plan ----------
@@ -219,7 +350,7 @@ function claseDelDia(meta, dia, franja) {
   const intentos = [[tuya, true], [tuya, false], ["funcional", true], ["yoga", true], ["funcional", false], ["yoga", false]];
   for (const [c, mismaHora] of intentos) {
     const h = CLASES[c].horas.find((x) => x.dias.includes(dia) && (!mismaHora || x.franja === franja));
-    if (h) return { clase: c, ...CLASES[c], hora: h.texto, alterna: c !== tuya || !mismaHora, otraHora: c === tuya && !mismaHora };
+    if (h) return { clase: c, nombre: tx(CLASES[c].nombre), coach: CLASES[c].coach, hora: h.texto, alterna: c !== tuya || !mismaHora, otraHora: c === tuya && !mismaHora };
   }
   return null;
 }
@@ -242,32 +373,33 @@ function pintarPlan(estado) {
   const precio = document.querySelector(".ficha__precio b");
   const veces = document.querySelector(".ficha__veces");
   const boton = document.querySelector(".ficha__empezar");
-  if (nombre) nombre.textContent = META_NOMBRE[estado.meta];
+  if (nombre) nombre.textContent = META_NOMBRE[idioma][estado.meta];
   if (lista) {
     if (!plan.veces) {
       // Sin días elegidos: nunca una ficha vacía, se sugiere por dónde empezar
       const li = document.createElement("li");
       li.className = "vacio";
-      li.textContent = "Elige al menos un día. Con dos por semana ya lo notas; con tres, lo notan los demás.";
+      li.textContent = tx("Elige al menos un día. Con dos por semana ya lo notas; con tres, lo notan los demás.", "Pick at least one day. With two a week you feel it; with three, others notice.");
       lista.replaceChildren(li);
     } else {
       lista.replaceChildren(...plan.filas.map((f) => {
         const li = document.createElement("li");
         if (f.alterna) li.className = "alterna";
         const b = document.createElement("b");
-        b.textContent = CORTO[f.dia];
+        b.textContent = CORTO[idioma][f.dia];
         const texto = document.createElement("span");
         if (f.clase) {
           texto.textContent = `${f.nombre} · ${f.hora} · Coach ${f.coach}`;
           if (f.alterna) {
             const nota = document.createElement("small");
+            const tuya = tx(CLASES[META_CLASE[estado.meta]].nombre).toLowerCase();
             nota.textContent = f.otraHora
-              ? `A esa hora no hay; te queda a las ${f.hora}.`
-              : `Ese día no hay ${CLASES[META_CLASE[estado.meta]].nombre.toLowerCase()} a tu hora; esta clase también te suma.`;
+              ? tx(`A esa hora no hay; te queda a las ${f.hora}.`, `Not at that time; yours is at ${f.hora}.`)
+              : tx(`Ese día no hay ${tuya} a tu hora; esta clase también te suma.`, `No ${tuya} at your time that day; this class helps too.`);
             texto.append(nota);
           }
         } else {
-          texto.textContent = "Ese día descansas: también es parte del plan.";
+          texto.textContent = tx("Ese día descansas: también es parte del plan.", "That day you rest: it's part of the plan too.");
         }
         li.append(b, texto);
         return li;
@@ -275,10 +407,15 @@ function pintarPlan(estado) {
     }
   }
   if (precio) precio.textContent = plan.precio ? `Q${plan.precio}` : "Q0";
-  if (veces) veces.textContent = plan.veces ? `${plan.veces} ${plan.veces === 1 ? "vez" : "veces"} por semana` : "elige tus días";
+  if (veces) {
+    veces.textContent = plan.veces
+      ? tx(`${plan.veces} ${plan.veces === 1 ? "vez" : "veces"} por semana`, `${plan.veces} ${plan.veces === 1 ? "time" : "times"} a week`)
+      : tx("elige tus días", "pick your days");
+  }
   if (boton instanceof HTMLButtonElement) {
     boton.disabled = !plan.veces;
-    boton.textContent = plan.veces ? `Empezar el ${DIAS[proximoDia(plan.dias)].toLowerCase()}` : "Elige tus días";
+    const dia = DIAS[idioma][proximoDia(plan.dias)];
+    boton.textContent = plan.veces ? tx(`Empezar el ${dia.toLowerCase()}`, `Start on ${dia}`) : tx("Elige tus días", "Pick your days");
   }
 }
 
@@ -291,13 +428,15 @@ function proximoDia(dias) {
 function fechaDe(dia) {
   const f = new Date();
   do { f.setDate(f.getDate() + 1); } while (f.getDay() !== dia);
-  return f.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
+  return f.toLocaleDateString(idioma === "en" ? "en-US" : "es", { weekday: "long", day: "numeric", month: "long" });
 }
 
 // ---------- Inscripción ----------
 const AVISOS = {
-  nombre: () => "Escribe tu nombre para que el coach sepa a quién recibir.",
-  whatsapp: (c) => (c.validity.patternMismatch ? "Revisa tu número: son 8 dígitos (ej. 5555 1234)." : "Escribe tu WhatsApp: por ahí te confirmamos."),
+  nombre: () => tx("Escribe tu nombre para que el coach sepa a quién recibir.", "Write your name so the coach knows who to welcome."),
+  whatsapp: (c) => (c.validity.patternMismatch
+    ? tx("Revisa tu número: son 8 dígitos (ej. 5555 1234).", "Check your number: it's 8 digits (e.g. 5555 1234).")
+    : tx("Escribe tu WhatsApp: por ahí te confirmamos.", "Write your WhatsApp: we'll confirm there.")),
 };
 
 function iniciarInscripcion(estado) {
@@ -308,6 +447,7 @@ function iniciarInscripcion(estado) {
   const campos = [...form.querySelectorAll("input[required]")];
   const enviar = form.querySelector(".inscripcion__enviar");
   const textoEnviar = form.querySelector(".inscripcion__texto");
+  const apartar = () => tx("Apartar mi lugar", "Save my spot");
 
   // Avisos al salir del campo; se quitan en vivo apenas se corrige
   const revisados = new Set();
@@ -316,7 +456,7 @@ function iniciarInscripcion(estado) {
     const ok = c.checkValidity();
     c.setAttribute("aria-invalid", String(!ok));
     const aviso = document.getElementById(c.getAttribute("aria-describedby") || "");
-    if (aviso) aviso.textContent = ok ? "" : AVISOS[c.name]?.(c) ?? "Revisa este dato.";
+    if (aviso) aviso.textContent = ok ? "" : AVISOS[c.name]?.(c) ?? tx("Revisa este dato.", "Check this field.");
     return ok;
   };
   for (const c of campos) {
@@ -328,7 +468,11 @@ function iniciarInscripcion(estado) {
     const plan = armarPlan(estado);
     if (!plan.veces) return;
     const resumen = form.querySelector(".inscripcion__resumen");
-    if (resumen) resumen.textContent = `Plan ${META_NOMBRE[estado.meta]} · ${plan.dias.map((d) => CORTO[d]).join(", ")} · ${FRANJA[estado.franja]} · Q${plan.precio} al mes después de tu semana gratis.`;
+    const dias = plan.dias.map((d) => CORTO[idioma][d]).join(", ");
+    const meta = META_NOMBRE[idioma][estado.meta];
+    const franja = FRANJA[idioma][estado.franja];
+    if (resumen) resumen.textContent = tx(`Plan ${meta} · ${dias} · ${franja} · Q${plan.precio} al mes después de tu semana gratis.`, `${meta} plan · ${dias} · ${franja} · Q${plan.precio} a month after your free week.`);
+    if (textoEnviar) textoEnviar.textContent = apartar();
     form.hidden = false;
     listo.hidden = true;
     dialogo.showModal();
@@ -342,11 +486,11 @@ function iniciarInscripcion(estado) {
     if (malos.length) { malos[0].focus(); return; }
     enviar?.setAttribute("disabled", "");
     enviar?.classList.add("enviando");
-    if (textoEnviar) textoEnviar.textContent = "Apartando tu lugar…";
+    if (textoEnviar) textoEnviar.textContent = tx("Apartando tu lugar…", "Saving your spot…");
     window.setTimeout(() => {
       enviar?.removeAttribute("disabled");
       enviar?.classList.remove("enviando");
-      if (textoEnviar) textoEnviar.textContent = "Apartar mi lugar";
+      if (textoEnviar) textoEnviar.textContent = apartar();
       confirmar(estado, form, listo);
     }, quieto ? 300 : 1300);
   });
@@ -355,17 +499,22 @@ function iniciarInscripcion(estado) {
 // La confirmación repite tu plan con tus datos
 function confirmar(estado, form, listo) {
   const datos = new FormData(form);
-  const nombre = String(datos.get("nombre") ?? "").trim();
+  const nombre = String(datos.get("nombre") ?? "").trim().split(" ")[0];
   const plan = armarPlan(estado);
   const primero = proximoDia(plan.dias);
   const fila = plan.filas.find((f) => f.dia === primero);
+  const dia = DIAS[idioma][primero];
   const titulo = listo.querySelector(".listo__titulo");
-  if (titulo) titulo.textContent = `¡${nombre ? nombre.split(" ")[0] + ", n" : "N"}os vemos el ${DIAS[primero].toLowerCase()}!`;
+  if (titulo) {
+    titulo.textContent = idioma === "en"
+      ? `See you on ${dia}${nombre ? ", " + nombre : ""}!`
+      : `¡${nombre ? nombre + ", n" : "N"}os vemos el ${dia.toLowerCase()}!`;
+  }
   const filas = [
-    ["Tu primera clase", `${fechaDe(primero)}${fila?.hora ? ", " + fila.hora : ""}`],
-    ["Clase", fila?.nombre ? `${fila.nombre} con ${fila.coach}` : META_NOMBRE[estado.meta]],
-    ["Tu plan", `${plan.dias.map((d) => CORTO[d]).join(", ")} · Q${plan.precio} al mes`],
-    ["Te escribimos a", String(datos.get("whatsapp") ?? "")],
+    [tx("Tu primera clase", "Your first class"), `${fechaDe(primero)}${fila?.hora ? ", " + fila.hora : ""}`],
+    [tx("Clase", "Class"), fila?.nombre ? tx(`${fila.nombre} con ${fila.coach}`, `${fila.nombre} with ${fila.coach}`) : META_NOMBRE[idioma][estado.meta]],
+    [tx("Tu plan", "Your plan"), `${plan.dias.map((d) => CORTO[idioma][d]).join(", ")} · Q${plan.precio} ${tx("al mes", "a month")}`],
+    [tx("Te escribimos a", "We'll message you at"), String(datos.get("whatsapp") ?? "")],
   ];
   listo.querySelector(".listo__resumen")?.replaceChildren(...filas.flatMap(([k, v]) => {
     const dt = document.createElement("dt");
