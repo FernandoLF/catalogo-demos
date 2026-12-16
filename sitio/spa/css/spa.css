@@ -49,6 +49,12 @@ img { max-width: 100%; display: block; }
 .boton:hover { translate: 0 -2px; }
 .boton--luz { background: var(--crema); color: var(--uva); box-shadow: 0 10px 40px rgba(255, 230, 200, .45); }
 .boton--luz:hover { box-shadow: 0 14px 50px rgba(255, 230, 200, .7); }
+/* Cada toque se siente: lo que se presiona se hunde un poquito (también en el teléfono, donde no hay hover) */
+.boton, .frasco, .piedra-ritual, .sonido, .reservar, .hoja, .portada__bajar, .loto__cerrar { -webkit-tap-highlight-color: transparent; }
+.boton:active, .sonido:active, .reservar:active, .portada__bajar:active, .loto__cerrar:active { scale: .95; transition: scale .08s; }
+.frasco:active .frasco__vidrio, .piedrita:active .piedrita__piedra { scale: .92; transition: scale .08s; }
+.piedra-ritual:active, .hoja:active { scale: .95; transition: scale .08s, opacity .9s var(--curva); }
+.boton:disabled { cursor: progress; translate: none; }
 .boton--velo { background: rgba(255, 255, 255, .12); color: var(--crema); border-color: rgba(255, 255, 255, .45); backdrop-filter: blur(6px); }
 
 /* ---------- Entrada: respirar ---------- */
@@ -129,7 +135,7 @@ body[data-aroma="eucalipto"] .fondo-aroma--eucalipto { opacity: 1; }
   position: fixed; top: 18px; right: 18px; z-index: 40; display: inline-flex; align-items: center; gap: 10px;
   padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .55);
   background: rgba(255, 249, 241, .35); backdrop-filter: blur(10px); color: var(--uva);
-  font: 500 .85rem var(--letra); letter-spacing: .06em; cursor: pointer;
+  font: 500 .85rem var(--letra); letter-spacing: .06em; cursor: pointer; min-height: 44px;
 }
 .sonido__ondas { display: inline-flex; gap: 3px; align-items: center; height: 16px; }
 .sonido__ondas i { width: 3px; height: 4px; border-radius: 3px; background: currentColor; transition: height .6s var(--curva); }
@@ -138,6 +144,16 @@ body[data-aroma="eucalipto"] .fondo-aroma--eucalipto { opacity: 1; }
 .sonido__ondas i:nth-child(3) { animation-delay: -.8s !important; }
 .sonido__ondas i:nth-child(4) { animation-delay: -1.2s !important; }
 @keyframes onda-sonido { 0%, 100% { height: 4px; } 50% { height: 15px; } }
+
+/* ---------- Reservar siempre a la mano (discreto: el protagonista sigue siendo cada sección) ---------- */
+.reservar {
+  position: fixed; top: 18px; left: 18px; z-index: 40; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border-radius: 999px; background: var(--uva); color: #fff; text-decoration: none; border: 2px solid var(--acento);
+  font: 500 .85rem var(--letra); letter-spacing: .08em; box-shadow: 0 10px 30px rgba(70, 40, 100, .3);
+  opacity: 0; visibility: hidden; translate: 0 -10px;
+  transition: opacity .6s var(--curva), translate .6s var(--curva), visibility 0s .6s, border-color 1.2s var(--curva);
+}
+.reservar.visible { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .6s var(--curva), translate .6s var(--curva), visibility 0s, border-color 1.2s var(--curva); }
 
 /* ---------- Contenido ---------- */
 main { position: relative; z-index: 10; }
@@ -151,7 +167,11 @@ main { position: relative; z-index: 10; }
 .portada__lugar { letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; margin-bottom: 8px; }
 .portada__lema { font-family: var(--letra-titulo); font-style: italic; font-size: clamp(1.3rem, 3vw, 1.9rem); }
 .portada__pista { margin-top: 18vh; font-size: .9rem; letter-spacing: .14em; opacity: .9; animation: latido 4s ease-in-out infinite; }
-.portada__bajar { color: var(--crema); text-decoration: none; letter-spacing: .14em; font-size: .9rem; border-bottom: 1px solid rgba(255, 255, 255, .5); padding-bottom: 2px; }
+.portada__bajar {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px;
+  color: var(--crema); text-decoration: none; letter-spacing: .14em; font-size: .9rem;
+  text-decoration-line: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 6px;
+}
 @keyframes latido { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
 
 .aromas, .rituales { min-height: 100svh; display: grid; place-items: center; padding: 90px 18px; }
@@ -223,6 +243,11 @@ main { position: relative; z-index: 10; }
 .ritual__fotos { position: relative; aspect-ratio: 4 / 3; border-radius: 26px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 20px 50px rgba(70, 40, 100, .25); }
 .ritual__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.06; transition: opacity 1.4s var(--curva), scale 6s var(--curva); }
 .ritual__foto.es-visible { opacity: 1; scale: 1; }
+.ritual__foto:not(.cargada), .escena:not(.cargada) {
+  background: linear-gradient(100deg, #e6dcf0 30%, #f6f0fb 50%, #e6dcf0 70%) 0 0 / 300% 100%;
+  animation: silueta 1.6s ease-in-out infinite;
+}
+@keyframes silueta { from { background-position: 100% 0; } to { background-position: 0 0; } }
 .ritual__nombre { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .ritual__datos { color: var(--acento); letter-spacing: .1em; font-weight: 500; transition: color 1.2s var(--curva); }
 .ritual__texto { color: var(--uva-suave); }
@@ -298,7 +323,7 @@ main { position: relative; z-index: 10; }
 .carta__saludo { font-family: var(--letra-mano); font-size: clamp(2rem, 5vw, 2.6rem); font-weight: 600; margin-bottom: 18px; }
 .carta input, .carta select {
   font: inherit; color: var(--acento); background: transparent; border: 0; border-bottom: 2px dashed rgba(138, 104, 184, .45);
-  padding: 0 4px; margin: 0 2px; max-width: 100%; transition: border-color .5s var(--curva);
+  padding: 0 4px; margin: 0 2px; max-width: 100%; min-height: 44px; transition: border-color .5s var(--curva);
 }
 .carta input { width: 9.5em; }
 .carta input[type="date"] { width: 8.2em; font-family: var(--letra); font-size: .7em; }
@@ -307,7 +332,12 @@ main { position: relative; z-index: 10; }
 .carta input::placeholder { color: rgba(75, 53, 102, .35); }
 .carta__firma { text-align: right; margin-top: 10px; }
 .carta__nombre { color: var(--acento); }
+.carta__avisos { list-style: none; margin: 6px 0 0; padding: 0; font-family: var(--letra); font-size: .9rem; line-height: 1.5; color: #b23a5c; }
+.carta__avisos li { padding-left: 1.4em; position: relative; animation: aviso-entra .5s var(--curva); }
+.carta__avisos li::before { content: "✎"; position: absolute; left: 0; }
+@keyframes aviso-entra { from { opacity: 0; translate: 0 -4px; } }
 .carta__enviar { display: block; margin: 24px auto 0; font-family: var(--letra); }
+.carta__enviar.enviando > [aria-hidden] { display: inline-block; animation: latido 1s ease-in-out infinite; }
 .linterna {
   position: absolute; left: 50%; bottom: 40px; width: 34px; height: 44px; margin-left: -17px; opacity: 0; pointer-events: none;
   border-radius: 40% 40% 30% 30%; background: radial-gradient(ellipse at 50% 70%, #fff3c4, #f3a64a 60%, #c86b2a);
@@ -326,6 +356,7 @@ main { position: relative; z-index: 10; }
   color: var(--uva); background: linear-gradient(180deg, transparent, rgba(255, 249, 241, .75) 40%);
 }
 .pie p { margin: 4px 0; }
+.pie a { display: inline-block; padding: 12px 4px; color: inherit; }
 
 /* ---------- Menú: la piedrita y las hojas de loto ---------- */
 .piedrita {
@@ -404,6 +435,12 @@ main { position: relative; z-index: 10; }
 }
 .aviso::backdrop { background: rgba(70, 49, 95, .35); backdrop-filter: blur(4px); }
 .aviso h2 { font-size: 1.9rem; }
+.aviso__resumen { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 16px 0; padding: 14px 18px; text-align: left; border-radius: 16px; background: rgba(138, 104, 184, .1); }
+.aviso__resumen:empty { display: none; }
+.aviso__resumen dt { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; align-self: center; }
+.aviso__resumen dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.aviso__resumen dd:first-of-type::first-letter { text-transform: uppercase; }
+.aviso__nota { font-size: .88rem; opacity: .8; }
 
 /* ---------- Teléfono ---------- */
 @media (max-width: 760px) {
@@ -430,6 +467,7 @@ main { position: relative; z-index: 10; }
   .frasco__vidrio::before { width: 18px; height: 20px; margin-left: -9px; top: -18px; }
   .aromas, .rituales { padding-bottom: 110px; }
   .sonido { top: 12px; right: 12px; padding: 7px 12px; }
+  .reservar { top: 12px; left: 12px; padding: 0 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

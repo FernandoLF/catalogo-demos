@@ -34,6 +34,22 @@ Cada demo debe verse espectacular y servir después como plantilla para un clien
 - Cada idea aprobada se guarda en `docs/ideas/<demo>.md` y sus prompts de imágenes en `docs/prompts/<demo>.md`.
 - Recortes sobre fondo blanco: píxeles ≥ 247 conectados al borde = fondo; cierre, relleno, apertura, alfa difuminado.
 
+## Lista de confianza (UX/UI): toda demo la cumple antes del PR
+Revisar con capturas en escritorio (1440) y teléfono (390). Ejemplo hecho: `sitio/spa`.
+1. **Cada toque se siente:** `:active` que hunde un poco (`scale: .95`); en el teléfono no hay hover.
+2. **Algo está pasando:** si una acción tarda más de ~0.3 s, el botón lo dice («Enviando…») y se desactiva.
+3. **Errores a tiempo:** el aviso sale al **salir** del campo (no con cada letra) y se quita en vivo al corregirlo.
+   Mensajes en palabras del usuario («Revisa tu correo: parece que le falta algo»), nunca técnicos.
+4. **Un solo botón protagonista** por pantalla; los demás, discretos.
+5. **La etiqueta no desaparece:** nada de pedir datos solo con placeholder (en el spa, la frase de la carta es la etiqueta).
+6. **Tamaño de dedo:** todo lo que se toca mide al menos 44×44 px, con espacio entre botones.
+7. **Silueta antes del contenido:** fotos y listas muestran una forma suave mientras cargan.
+8. **Aire:** espacio generoso entre bloques.
+9. **La acción principal siempre a la mano** (comprar, reservar): aparece al bajar, discreta, y se esconde donde ya está.
+10. **Sin resultados, alternativas:** nunca una pantalla vacía; sugerir qué probar.
+11. **Confirmar lo que pasó** con los datos del usuario («Fernando, tu carta va en camino: sábado 9 de enero, 2 personas…»).
+12. **Respetar `prefers-reduced-motion`:** sin animaciones para quien lo pidió.
+
 ## Estado del catálogo
 | Demo | Carpeta | Estado |
 |---|---|---|

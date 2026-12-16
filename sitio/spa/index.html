@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/spa.css?v=3d42ac665d" />
-  <script type="module" src="js/spa.js?v=ac67675f2f"></script>
+  <link rel="stylesheet" href="css/spa.css?v=865ae8d74b" />
+  <script type="module" src="js/spa.js?v=29b5847704"></script>
 </head>
 <body class="spa" data-aroma="lavanda">
   <!-- Entrada: antes de todo, respirar -->
@@ -58,6 +58,7 @@
     <span class="sonido__ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="sonido__texto">Sonido</span>
   </button>
+  <a class="reservar" href="#reserva">Reservar</a>
 
   <main id="contenido">
     <section class="portada" id="inicio">
@@ -155,16 +156,17 @@
       <form class="carta" id="carta" data-demo novalidate>
         <h2 id="reserva-titulo" class="carta__saludo">Querida Casa Bruma:</h2>
         <p class="carta__linea">
-          Me llamo <label class="sr-only" for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" type="text" required autocomplete="name" placeholder="tu nombre" />
-          y quiero llegar el <label class="sr-only" for="c-fecha">Fecha de llegada</label><input id="c-fecha" name="fecha" type="date" required />
+          Me llamo <label class="sr-only" for="c-nombre">Tu nombre</label><input id="c-nombre" aria-describedby="carta-avisos" name="nombre" type="text" required autocomplete="name" placeholder="tu nombre" />
+          y quiero llegar el <label class="sr-only" for="c-fecha">Fecha de llegada</label><input id="c-fecha" aria-describedby="carta-avisos" name="fecha" type="date" required />
           con <label class="sr-only" for="c-personas">Número de personas</label><select id="c-personas" name="personas"><option>1 persona</option><option selected>2 personas</option><option>3 personas</option><option>4 personas</option></select>.
         </p>
         <p class="carta__linea">
           Me encantaría vivir <label class="sr-only" for="c-ritual">Ritual</label><select id="c-ritual" name="ritual"><option>el masaje con piedras</option><option>el temazcal maya</option><option>el facial de lavanda</option><option>el baño de flores</option><option>el yoga en el muelle</option><option>la aromaterapia</option><option>un poco de todo</option></select>.
-          Pueden escribirme a <label class="sr-only" for="c-correo">Tu correo</label><input id="c-correo" name="correo" type="email" required autocomplete="email" placeholder="tu correo" />.
+          Pueden escribirme a <label class="sr-only" for="c-correo">Tu correo</label><input id="c-correo" aria-describedby="carta-avisos" name="correo" type="email" required autocomplete="email" placeholder="tu correo" />.
         </p>
         <p class="carta__firma">Con cariño, <span class="carta__nombre">…</span></p>
-        <button class="boton boton--luz carta__enviar" type="submit">Enviar mi carta <span aria-hidden="true">🏮</span></button>
+        <ul class="carta__avisos" id="carta-avisos" aria-live="polite"></ul>
+        <button class="boton boton--luz carta__enviar" type="submit"><span class="carta__enviar-texto">Enviar mi carta</span> <span aria-hidden="true">🏮</span></button>
         <span class="linterna" aria-hidden="true"></span>
       </form>
     </section>
@@ -197,7 +199,8 @@
 
   <dialog class="aviso" id="aviso-demo" aria-labelledby="aviso-titulo">
     <h2 id="aviso-titulo">🏮 Tu carta va en camino</h2>
-    <p>Esto es una demostración: en el sitio real, tu carta le llega al equipo de Casa Bruma y te responden con la disponibilidad y el precio de tu estadía.</p>
+    <dl class="aviso__resumen" id="aviso-resumen"></dl>
+    <p class="aviso__nota">Esto es una demostración: en el sitio real, tu carta le llega al equipo de Casa Bruma y te responden con la disponibilidad y el precio de tu estadía.</p>
     <form method="dialog"><button class="boton boton--luz" type="submit">Entendido</button></form>
   </dialog>
 </body>
