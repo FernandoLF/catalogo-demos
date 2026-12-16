@@ -48,6 +48,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   iniciarCarta(escena);
   iniciarMenu(escena);
   iniciarApariciones();
+  iniciarReservar();
+  iniciarEsqueletos();
 
   if (quieto) return;
   try {
@@ -281,30 +283,125 @@ function iniciarDia() {
 }
 
 // ---------- Reserva: la carta ----------
+// Qué decir de cada campo cuando falta algo: en palabras de la carta, sin tecnicismos
+const AVISOS = {
+  nombre: () => "Escribe tu nombre para firmar la carta.",
+  fecha: (c) => (c.validity.rangeUnderflow ? "Elige un día a partir de hoy." : "Elige el día de tu llegada."),
+  correo: (c) => (c.validity.typeMismatch ? "Revisa tu correo: parece que le falta algo (ej. nombre@correo.com)." : "Escribe tu correo para poder responderte."),
+};
+
 function iniciarCarta(escena) {
   const carta = document.getElementById("carta");
   const aviso = document.getElementById("aviso-demo");
+  const lista = document.getElementById("carta-avisos");
   if (!(carta instanceof HTMLFormElement)) return;
   const nombre = carta.querySelector("#c-nombre");
+  const fecha = carta.querySelector("#c-fecha");
   const firma = carta.querySelector(".carta__nombre");
+  const boton = carta.querySelector(".carta__enviar");
+  const textoBoton = carta.querySelector(".carta__enviar-texto");
+  const campos = [...carta.querySelectorAll("input[required]")];
   nombre?.addEventListener("input", () => { if (firma) firma.textContent = nombre.value.trim() || "…"; });
+
+  // No se puede llegar ayer: la fecha empieza hoy
+  if (fecha instanceof HTMLInputElement) {
+    const hoy = new Date();
+    hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+    fecha.min = hoy.toISOString().slice(0, 10);
+  }
+
+  // Los avisos salen al terminar un campo (no mientras se escribe) y se van solos apenas se corrige
+  const revisados = new Set();
+  const pintarAvisos = () => {
+    if (!lista) return;
+    lista.replaceChildren(...campos.filter((c) => revisados.has(c) && !c.checkValidity()).map((c) => {
+      const li = document.createElement("li");
+      li.textContent = AVISOS[c.name]?.(c) ?? "Revisa este dato.";
+      return li;
+    }));
+  };
+  const revisar = (c) => {
+    revisados.add(c);
+    c.setAttribute("aria-invalid", String(!c.checkValidity()));
+    pintarAvisos();
+  };
+  for (const c of campos) {
+    c.addEventListener("blur", () => { if (c.value) revisar(c); });
+    c.addEventListener("input", () => { if (revisados.has(c)) revisar(c); });
+  }
+
   carta.addEventListener("submit", (e) => {
     e.preventDefault();
-    let primero = null;
-    for (const campo of carta.querySelectorAll("input")) {
-      const ok = campo.checkValidity();
-      campo.setAttribute("aria-invalid", String(!ok));
-      if (!ok && !primero) primero = campo;
-    }
+    campos.forEach(revisar);
+    const primero = campos.find((c) => !c.checkValidity());
     if (primero) { primero.focus(); return; }
+
+    // Mientras la linterna sube, el botón dice que la carta se está enviando
+    boton?.setAttribute("disabled", "");
+    boton?.classList.add("enviando");
+    if (textoBoton) textoBoton.textContent = "Enviando tu carta…";
     carta.classList.remove("enviada");
     void carta.offsetWidth; // reinicia la animación de la linterna
     carta.classList.add("enviada");
     escena.sonido?.campana();
-    if (aviso instanceof HTMLDialogElement && typeof aviso.showModal === "function") {
-      window.setTimeout(() => aviso.showModal(), quieto ? 0 : 1800);
-    }
+    window.setTimeout(() => {
+      boton?.removeAttribute("disabled");
+      boton?.classList.remove("enviando");
+      if (textoBoton) textoBoton.textContent = "Enviar mi carta";
+      if (aviso instanceof HTMLDialogElement && typeof aviso.showModal === "function") {
+        resumirCarta(carta);
+        aviso.showModal();
+      }
+    }, quieto ? 300 : 1800);
   });
+}
+
+// La confirmación repite lo que la persona pidió, con sus palabras
+function resumirCarta(carta) {
+  const datos = new FormData(carta);
+  const nombre = String(datos.get("nombre") ?? "").trim();
+  const titulo = document.getElementById("aviso-titulo");
+  if (titulo) titulo.textContent = `🏮 ${nombre ? nombre + ", tu" : "Tu"} carta va en camino`;
+  const dia = String(datos.get("fecha") ?? "");
+  const fecha = dia ? new Date(`${dia}T12:00`).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }) : "";
+  const filas = [
+    ["Llegada", fecha],
+    ["Personas", String(datos.get("personas") ?? "")],
+    ["Ritual", String(datos.get("ritual") ?? "")],
+    ["Te respondemos a", String(datos.get("correo") ?? "")],
+  ];
+  document.getElementById("aviso-resumen")?.replaceChildren(...filas.flatMap(([k, v]) => {
+    const dt = document.createElement("dt");
+    dt.textContent = k;
+    const dd = document.createElement("dd");
+    dd.textContent = v;
+    return [dt, dd];
+  }));
+}
+
+// ---------- Reservar siempre a la mano: aparece al bajar y se esconde en la portada y en la carta ----------
+function iniciarReservar() {
+  const boton = document.querySelector(".reservar");
+  const portada = document.getElementById("inicio");
+  const reserva = document.getElementById("reserva");
+  if (!boton || !portada || !reserva || !("IntersectionObserver" in window)) return;
+  const enVista = new Map();
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => enVista.set(e.target, e.isIntersecting));
+    boton.classList.toggle("visible", !enVista.get(portada) && !enVista.get(reserva));
+  }, { threshold: 0.15 });
+  io.observe(portada);
+  io.observe(reserva);
+}
+
+// ---------- Fotos: una silueta suave mientras cargan ----------
+function iniciarEsqueletos() {
+  for (const img of document.querySelectorAll(".ritual__foto, .escena")) {
+    if (!(img instanceof HTMLImageElement)) continue;
+    const listo = () => img.classList.add("cargada");
+    if (img.complete && img.naturalWidth) listo();
+    else img.addEventListener("load", listo, { once: true });
+  }
 }
 
 // ---------- Menú: piedrita y hojas de loto ----------
