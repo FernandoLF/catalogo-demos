@@ -44,9 +44,9 @@ Las partículas (sección 3) van sobre **fondo blanco liso**: yo las recorto. Qu
 | 14 | `fondo-frutos.png` | `Abstract dreamy citrus orchard completely out of focus, warm peach, orange and pink bokeh, soft light, no text` |
 | 15 | `fondo-eucalipto.png` | `Abstract dreamy eucalyptus grove in steam, soft mint green and silver tones, misty, out of focus, no text` |
 
-## 5. «Un día en el retiro» — formato 4:3 (van en la postal; hoy son provisionales)
+## 5. «Un día en el retiro» — formato 4:3 (van en la postal)
 
-Reemplazan `sitio/spa/img/dia/`. Mismo estilo de ensueño lavanda que los rituales.
+Van en `sitio/spa/img/dia/`. Mismo estilo de ensueño lavanda que los rituales.
 
 | # | Archivo | Prompt |
 |---|---|---|
