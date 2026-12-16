@@ -18,6 +18,8 @@ a.demo:hover { transform: translateY(-6px); border-color: #22d3ee; }
 .demo--agencia { background: radial-gradient(circle at 72% 38%, #5aa8f2 0 13%, #1d4f9a 14% 17%, transparent 18%), radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.5) 0 0.6%, transparent 0.8%), linear-gradient(160deg, #ff9a6b, #14336a 45%, #081226); }
 .demo--turismo { background: radial-gradient(circle at 78% 30%, #f2b431 0 7%, transparent 7.5%), linear-gradient(170deg, transparent 0 55%, #5fae5a 55% 70%, #2f8f5b 70%), linear-gradient(180deg, #7cc6f0, #fde7c4 60%); }
 .demo--spa { background: radial-gradient(circle at 50% 36%, #fff8ef 0 8%, rgba(255, 248, 239, 0) 16%), linear-gradient(170deg, transparent 0 58%, #9c86c2 58% 66%, transparent 66%), linear-gradient(180deg, #b59ad6, #f6d3e3 62%, #c9b0e4); }
+.demo--altiplano { background: radial-gradient(circle at 80% 22%, #e0a526 0 6%, transparent 6.5%), linear-gradient(172deg, transparent 0 36%, #11735f 36% 48%, #1b1d1a 48%), linear-gradient(180deg, #f3ede2, #e9e0cf); color: #f3ede2; }
+.demo--altiplano small { color: #d9d2c4; }
 .demo--gimnasio { background: radial-gradient(circle at 50% 42%, #ff5a36 0 9%, rgba(255, 90, 54, 0) 24%), linear-gradient(0deg, transparent 0 48%, rgba(244, 241, 234, .5) 48% 49%, transparent 49%), linear-gradient(180deg, #2a1a16, #14161a 70%); color: #f4f1ea; }
 .demo--pronto { opacity: 0.55; border-style: dashed; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -27,6 +29,11 @@ a.demo:hover { transform: translateY(-6px); border-color: #22d3ee; }
 .niveles h2 { margin-top: 0; }
 .niveles__intro { color: #9fb0d3; max-width: 640px; margin: 0 0 22px; }
 .niveles__intro em { color: #22d3ee; font-style: normal; font-weight: 600; }
+.niveles__negocio { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 16px; padding: 0; border: 0; border-bottom: 1px solid rgba(159, 176, 211, 0.18); }
+.niveles__negocio label { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 4px; cursor: pointer; font-weight: 600; color: #9fb0d3; box-shadow: inset 0 -3px 0 transparent; transition: color 0.3s, box-shadow 0.3s, scale 0.12s; }
+.niveles__negocio label:active { scale: 0.95; }
+.niveles__negocio input:checked + label { color: #e8eefc; box-shadow: inset 0 -3px 0 #22d3ee; }
+.niveles__negocio input:focus-visible + label { outline: 3px solid #22d3ee; outline-offset: 3px; }
 .niveles__selector { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; margin: 0 0 22px; border: 0; border-radius: 999px; background: rgba(6, 13, 31, 0.7); }
 .niveles__selector label { display: inline-flex; align-items: baseline; gap: 8px; min-height: 48px; align-items: center; padding: 0 20px; border-radius: 999px; cursor: pointer; font-weight: 600; color: #c7d3ee; transition: background 0.3s, color 0.3s, scale 0.12s; }
 .niveles__selector label:active { scale: 0.95; }
@@ -36,6 +43,7 @@ a.demo:hover { transform: translateY(-6px); border-color: #22d3ee; }
 .nivel { display: none; grid-template-columns: 1.3fr 1fr; gap: clamp(18px, 4vw, 40px); align-items: center; }
 .nivel img { width: 100%; height: auto; border-radius: 18px; border: 1px solid rgba(159, 176, 211, 0.2); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
 .niveles:has(#nv-landing:checked) .nivel--landing, .niveles:has(#nv-sitio:checked) .nivel--sitio, .niveles:has(#nv-premium:checked) .nivel--premium { display: grid; animation: nivel-entra 0.6s cubic-bezier(.22, .61, .36, 1); }
+.niveles:has(#ng-gimnasio:checked) .nivel--viajes, .niveles:has(#ng-viajes:checked) .nivel--gimnasio { display: none; }
 @keyframes nivel-entra { from { opacity: 0; translate: 0 10px; } }
 .nivel h3 { margin: 0 0 12px; font-size: 1.6rem; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .nivel h3 small { font-size: 0.9rem; font-weight: 400; color: #22d3ee; }
