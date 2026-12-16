@@ -58,7 +58,7 @@ Revisar con capturas en escritorio (1440) y teléfono (390). Ejemplo hecho: `sit
 | Rumbo Quetzal (agencia) | `agencia/` | Hecha |
 | Camino Chapín (turismo) | `turismo/` | Hecha |
 | Casa Bruma (spa y retiro) | `spa/` | Hecha (idea en `docs/ideas/spa.md`) |
-| Gimnasio o yoga | — | Pendiente |
+| Brío (gimnasio, «Tu yo del futuro») | — | Idea aprobada, esperando imágenes (`docs/ideas/gimnasio.md`) |
 | Tienda de café con Supabase (carrito y pedidos) | — | Pendiente |
 
 Pendiente de Fernando: cuenta de Cloudflare Pages para publicar el catálogo (`catalogo-demos.pages.dev`);
