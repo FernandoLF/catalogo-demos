@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="comun/catalogo.css?v=e5fd7d8c8f" />
+  <link rel="stylesheet" href="comun/catalogo.css?v=ce4b6adb19" />
 </head>
 <body>
   <main class="catalogo">
@@ -20,8 +20,15 @@
     </header>
 
     <section class="niveles" id="niveles" aria-labelledby="niveles-titulo">
-      <h2 id="niveles-titulo">El mismo gimnasio, 3 niveles <small>mira qué cambia</small></h2>
+      <h2 id="niveles-titulo">El mismo negocio, 3 niveles <small>mira qué cambia</small></h2>
       <p class="niveles__intro">Todos los niveles llevan nuestro sello: diseño cuidado, movimiento suave y perfectos en el celular. Lo que cambia es cuánto se <em>siente</em>.</p>
+      <fieldset class="niveles__negocio">
+        <legend class="sr-only">Elige un negocio</legend>
+        <input class="sr-only" type="radio" name="negocio" id="ng-gimnasio" checked />
+        <label for="ng-gimnasio"><span aria-hidden="true">💪</span> Gimnasio Brío</label>
+        <input class="sr-only" type="radio" name="negocio" id="ng-viajes" />
+        <label for="ng-viajes"><span aria-hidden="true">🧳</span> Agencia de viajes Altiplano</label>
+      </fieldset>
       <fieldset class="niveles__selector">
         <legend class="sr-only">Elige un nivel</legend>
         <input class="sr-only" type="radio" name="nivel" id="nv-landing" />
@@ -32,7 +39,7 @@
         <label for="nv-premium">★ Premium <small>Q7,500+</small></label>
       </fieldset>
       <div class="niveles__vistas">
-        <article class="nivel nivel--landing">
+        <article class="nivel nivel--landing nivel--gimnasio">
           <img src="comun/img/brio-landing.webp" width="960" height="600" alt="Vista de la landing de Brío: título «Tu primera semana es gratis» y formulario" loading="lazy" />
           <div class="nivel__texto">
             <h3>Landing <small>1 página · 1 objetivo</small></h3>
@@ -46,7 +53,7 @@
             <p class="nivel__botones"><a class="nivel__abrir" href="gimnasio/landing/index.html">Abrir la landing</a> <label class="nivel__subir" for="nv-premium">Mira lo que se siente en ★ Premium →</label></p>
           </div>
         </article>
-        <article class="nivel nivel--sitio">
+        <article class="nivel nivel--sitio nivel--gimnasio">
           <img src="comun/img/brio-sitio.webp" width="960" height="600" alt="Vista del sitio web de Brío: menú con Inicio, Clases, Coaches, Precios y Contacto" loading="lazy" />
           <div class="nivel__texto">
             <h3>Sitio web <small>5 páginas</small></h3>
@@ -60,7 +67,7 @@
             <p class="nivel__botones"><a class="nivel__abrir" href="gimnasio/sitio/index.html">Abrir el sitio web</a> <label class="nivel__subir" for="nv-premium">Mira lo que se siente en ★ Premium →</label></p>
           </div>
         </article>
-        <article class="nivel nivel--premium">
+        <article class="nivel nivel--premium nivel--gimnasio">
           <img src="comun/img/brio-premium.webp" width="960" height="600" alt="Vista de Brío Premium: la silueta de partículas formada en la semana 12" loading="lazy" />
           <div class="nivel__texto">
             <h3>★ Premium <small>la experiencia</small></h3>
@@ -74,6 +81,48 @@
               <li>🧾 Modo receta: mira qué lleva y cuánto cuesta cada parte</li>
             </ul>
             <p class="nivel__botones"><a class="nivel__abrir" href="gimnasio/index.html">Vivir la versión Premium</a></p>
+          </div>
+        </article>
+        <article class="nivel nivel--landing nivel--viajes">
+          <img src="comun/img/altiplano-landing.webp" width="960" height="600" alt="Vista de la landing de Altiplano: la palabra GUATEMALA con el paisaje dentro de las letras" loading="lazy" />
+          <div class="nivel__texto">
+            <h3>Landing <small>1 página · 1 objetivo</small></h3>
+            <ul>
+              <li>GUATEMALA con el paisaje dentro de las letras</li>
+              <li>Destinos, razones y testimonio</li>
+              <li>Cotización con avisos amables y confirmación</li>
+              <li class="falta">Páginas de destinos, tours y nosotros</li>
+              <li class="falta">Experiencia inmersiva</li>
+            </ul>
+            <p class="nivel__botones"><a class="nivel__abrir" href="altiplano/landing/index.html">Abrir la landing</a> <label class="nivel__subir" for="nv-premium">Mira lo que se siente en ★ Premium →</label></p>
+          </div>
+        </article>
+        <article class="nivel nivel--sitio nivel--viajes">
+          <img src="comun/img/altiplano-sitio.webp" width="960" height="600" alt="Vista del sitio web de Altiplano: menú con Inicio, Destinos, Tours, Nosotros y Contacto" loading="lazy" />
+          <div class="nivel__texto">
+            <h3>Sitio web <small>5 páginas</small></h3>
+            <ul>
+              <li>Inicio, Destinos, Tours, Nosotros y Contacto</li>
+              <li>Cada página con su palabra y su paisaje</li>
+              <li>Precios, qué incluye y preguntas frecuentes</li>
+              <li>Todo lo de la landing</li>
+              <li class="falta">Experiencia inmersiva</li>
+            </ul>
+            <p class="nivel__botones"><a class="nivel__abrir" href="altiplano/sitio/index.html">Abrir el sitio web</a> <label class="nivel__subir" for="nv-premium">Mira lo que se siente en ★ Premium →</label></p>
+          </div>
+        </article>
+        <article class="nivel nivel--premium nivel--viajes">
+          <img src="comun/img/altiplano-premium.webp" width="960" height="600" alt="Vista de Altiplano Premium: el lago de Atitlán de fondo y las postales de los demás destinos" loading="lazy" />
+          <div class="nivel__texto">
+            <h3>★ Premium <small>la experiencia</small></h3>
+            <ul>
+              <li>Entras a Guatemala por sus letras con el scroll</li>
+              <li>El paisaje de fondo cambia con cada destino</li>
+              <li>Tarjetas de vidrio en 3D para elegir tus paradas</li>
+              <li>Tu mochila suma días y precio al momento</li>
+              <li>Se suma a las páginas del sitio web</li>
+            </ul>
+            <p class="nivel__botones"><a class="nivel__abrir" href="altiplano/index.html">Vivir la versión Premium</a></p>
           </div>
         </article>
       </div>
@@ -92,6 +141,7 @@
       <li><a class="demo demo--turismo" href="turismo/index.html"><span class="demo__tipo">Sitio web</span><b>Camino Chapín</b><small>Del mapa al camino: recorre Guatemala en 3D, parada por parada</small></a></li>
       <li><a class="demo demo--spa" href="spa/index.html"><span class="demo__tipo">Sitio web</span><b>Casa Bruma</b><small>Respira, toca el lago y elige tu aroma: un spa que se siente</small></a></li>
       <li><a class="demo demo--gimnasio" href="gimnasio/index.html"><span class="demo__tipo">Sitio web</span><b>Brío</b><small>Elige qué quieres sentir y mira a tu yo del futuro: un gimnasio que late</small></a></li>
+      <li><a class="demo demo--altiplano" href="altiplano/index.html"><span class="demo__tipo">Sitio web</span><b>Altiplano</b><small>Entra a Guatemala por sus letras y arma tu viaje con tarjetas de vidrio</small></a></li>
     </ul>
 
     <h2>Tienda en línea <small>desde Q8,000</small></h2>

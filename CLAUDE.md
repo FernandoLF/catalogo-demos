@@ -64,6 +64,7 @@ Revisar con capturas en escritorio (1440) y teléfono (390). Ejemplo hecho: `sit
 | Camino Chapín (turismo) | `turismo/` | Hecha |
 | Casa Bruma (spa y retiro) | `spa/` | Hecha (idea en `docs/ideas/spa.md`) |
 | Brío (gimnasio, «Tu yo del futuro») | `gimnasio/` | Hecha en 3 niveles: Premium (`gimnasio/`), Sitio web (`gimnasio/sitio/`) y Landing (`gimnasio/landing/`); el catálogo los compara (`#niveles`) |
+| Altiplano (agencia de viajes, «la foto dentro de las letras») | `altiplano/` | Hecha en 3 niveles: Premium (`altiplano/`), Sitio web (`altiplano/sitio/`) y Landing (`altiplano/landing/`); también en `#niveles` (idea en `docs/ideas/altiplano.md`) |
 | Tienda de café con Supabase (carrito y pedidos) | — | Pendiente |
 
 Pendiente de Fernando: cuenta de Cloudflare Pages para publicar el catálogo (`catalogo-demos.pages.dev`);
