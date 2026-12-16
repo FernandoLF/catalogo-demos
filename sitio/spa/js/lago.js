@@ -3,7 +3,7 @@
 // Al pasar el dedo o el mouse nacen ondas que se abren despacio; con el aroma "bosque" la lluvia también hace ondas.
 // Encima pasa una bruma lenta por el horizonte y unas linternas suben al cielo.
 
-import * as THREE from "../../vendor/three.module.min.js";
+import * as THREE from "../../vendor/three.module.min.js?v=08fd7545d1";
 
 const ASPECTO_FOTO = 1672 / 941;
 const MAX_ONDAS = 14;

@@ -258,7 +258,7 @@ async function cargarGlobo(globo, destinos) {
   const ahorro = navigator.connection && navigator.connection.saveData;
   if (!canvas || ahorro || !soportaWebGL()) return;
   try {
-    const { iniciarGlobo } = await import("./globo.js?v=ffefb46333");
+    const { iniciarGlobo } = await import("./globo.js?v=c8fbbf5c4a");
     const escena = await iniciarGlobo(canvas, { origen: ORIGEN, destinos, sinMovimiento, parteVuelo: VUELO });
     globo.fijar = escena.fijar;
     if (sinMovimiento) escena.fijar(destinos.length);

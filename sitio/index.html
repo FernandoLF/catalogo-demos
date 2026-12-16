@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="comun/catalogo.css?v=ce4b6adb19" />
+  <link rel="stylesheet" href="comun/catalogo.css?v=cdbb1b4fc8" />
 </head>
 <body>
   <main class="catalogo">
@@ -28,15 +28,17 @@
         <label for="ng-gimnasio"><span aria-hidden="true">💪</span> Gimnasio Brío</label>
         <input class="sr-only" type="radio" name="negocio" id="ng-viajes" />
         <label for="ng-viajes"><span aria-hidden="true">🧳</span> Agencia de viajes Altiplano</label>
+        <input class="sr-only" type="radio" name="negocio" id="ng-cafe" />
+        <label for="ng-cafe"><span aria-hidden="true">☕</span> Tienda de café Cerro Alto</label>
       </fieldset>
       <fieldset class="niveles__selector">
         <legend class="sr-only">Elige un nivel</legend>
         <input class="sr-only" type="radio" name="nivel" id="nv-landing" />
         <label for="nv-landing">Landing <small>Q2,500</small></label>
         <input class="sr-only" type="radio" name="nivel" id="nv-sitio" />
-        <label for="nv-sitio">Sitio web <small>Q4,500</small></label>
+        <label for="nv-sitio"><span class="solo-web">Sitio web</span><span class="solo-tienda">Tienda en línea</span> <small class="solo-web">Q4,500</small><small class="solo-tienda">Q8,000</small></label>
         <input class="sr-only" type="radio" name="nivel" id="nv-premium" checked />
-        <label for="nv-premium">★ Premium <small>Q7,500+</small></label>
+        <label for="nv-premium">★ Premium <small class="solo-web">Q7,500+</small><small class="solo-tienda">a la medida</small></label>
       </fieldset>
       <div class="niveles__vistas">
         <article class="nivel nivel--landing nivel--gimnasio">
@@ -125,6 +127,48 @@
             <p class="nivel__botones"><a class="nivel__abrir" href="altiplano/index.html">Vivir la versión Premium</a></p>
           </div>
         </article>
+        <article class="nivel nivel--landing nivel--cafe">
+          <img src="comun/img/cafe-landing.webp" width="960" height="600" alt="Vista de la landing de Cerro Alto: «El café que crece arriba de las nubes» y la bolsa de Huehuetenango" loading="lazy" />
+          <div class="nivel__texto">
+            <h3>Landing <small>1 página · 1 café</small></h3>
+            <ul>
+              <li>Un café estrella con su finca y sus sabores</li>
+              <li>Pedido para WhatsApp con el total al momento</li>
+              <li>Avisos amables y confirmación con tus datos</li>
+              <li class="falta">Tienda con canasta y pago</li>
+              <li class="falta">Experiencia inmersiva</li>
+            </ul>
+            <p class="nivel__botones"><a class="nivel__abrir" href="cafe/landing/index.html">Abrir la landing</a> <label class="nivel__subir" for="nv-premium">Mira lo que se siente en ★ Premium →</label></p>
+          </div>
+        </article>
+        <article class="nivel nivel--sitio nivel--cafe">
+          <img src="comun/img/cafe-sitio.webp" width="960" height="600" alt="Vista de la tienda en línea de Cerro Alto: filtros por tueste y sabor y las bolsas de cada región" loading="lazy" />
+          <div class="nivel__texto">
+            <h3>Tienda en línea <small>5 páginas</small></h3>
+            <ul>
+              <li>Inicio, Tienda, cada café, Suscripción y Nosotros</li>
+              <li>Filtros por tueste y sabor, con alternativas si no hay</li>
+              <li>Canasta que se guarda y envío gratis desde Q250</li>
+              <li>Pedido con confirmación y fecha de entrega</li>
+              <li class="falta">Experiencia inmersiva</li>
+            </ul>
+            <p class="nivel__botones"><a class="nivel__abrir" href="cafe/sitio/index.html">Abrir la tienda</a> <label class="nivel__subir" for="nv-premium">Mira lo que se siente en ★ Premium →</label></p>
+          </div>
+        </article>
+        <article class="nivel nivel--premium nivel--cafe">
+          <img src="comun/img/cafe-premium.webp" width="960" height="600" alt="Vista de Cerro Alto Premium: el mapa de Guatemala con las regiones del café y la ruta de Huehuetenango al tostador" loading="lazy" />
+          <div class="nivel__texto">
+            <h3>★ Premium <small>la experiencia</small></h3>
+            <ul>
+              <li>Cerros que se abren al bajar, con niebla y cerezas</li>
+              <li>Mapa del cafetal: tocas la región y pruebas su café</li>
+              <li>«Tu café ideal»: 4 preguntas y tu rueda de sabores</li>
+              <li>Arma tu bolsa: tueste, molienda y giro en 3D</li>
+              <li>Se suma a la tienda en línea</li>
+            </ul>
+            <p class="nivel__botones"><a class="nivel__abrir" href="cafe/index.html">Vivir la versión Premium</a></p>
+          </div>
+        </article>
       </div>
       <p class="niveles__nota">Las demás demos de este catálogo están hechas en nivel Premium: así se ve lo máximo que podemos darte.</p>
     </section>
@@ -146,7 +190,7 @@
 
     <h2>Tienda en línea <small>desde Q8,000</small></h2>
     <ul class="demos">
-      <li><span class="demo demo--pronto"><span class="demo__tipo">Tienda en línea</span><b>Café guatemalteco</b><small>Próximamente</small></span></li>
+      <li><a class="demo demo--cafe" href="cafe/index.html"><span class="demo__tipo">Tienda en línea</span><b>Cerro Alto</b><small>Toca el mapa del cafetal, descubre tu café ideal y arma tu bolsa en 3D</small></a></li>
     </ul>
   </main>
 </body>

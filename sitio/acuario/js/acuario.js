@@ -93,7 +93,7 @@ async function cargarPecera() {
   const ahorro = navigator.connection && navigator.connection.saveData;
   if (!canvas || ahorro || !soportaWebGL()) return;
   try {
-    const { iniciarPecera } = await import("./pecera.js?v=4ee4f04655");
+    const { iniciarPecera } = await import("./pecera.js?v=369cd08b8b");
     await iniciarPecera(canvas, { sinMovimiento });
   } catch (error) {
     // Si la pecera falla, la página sigue funcionando con el fondo de agua en CSS

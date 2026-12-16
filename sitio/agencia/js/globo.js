@@ -2,7 +2,7 @@
 // La Tierra gira hacia cada destino; un avioncito sale de Guatemala y dibuja la ruta en el cielo.
 // Texturas de la Tierra: ejemplos de Three.js (licencia MIT), convertidas a WebP.
 
-import * as THREE from "../../vendor/three.module.min.js";
+import * as THREE from "../../vendor/three.module.min.js?v=08fd7545d1";
 
 const R = 1; // radio de la Tierra
 

@@ -1,0 +1,160 @@
+/* Cerro Alto · Premium: portada con cerros en capas, mapa del cafetal, quiz con rueda de sabores y taller 3D. */
+
+/* ---------- 1) Portada ---------- */
+.portada { position: relative; min-height: max(100svh, 680px); display: grid; align-items: center; padding: 110px 0 200px; overflow: clip; }
+.portada__cielo { position: absolute; inset: 0; background: radial-gradient(circle at 74% 34%, #fbe2b0 0, rgba(251, 226, 176, 0) 34%), linear-gradient(180deg, #f3d9c0 0%, #f6efe4 45%, #e3e7dc 100%); }
+.portada__cerezas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.portada__cerros { position: absolute; inset: auto 0 0; width: 100%; height: 72%; z-index: 2; pointer-events: none; overflow: visible; }
+.portada__cerros [data-capa] { will-change: transform; }
+.niebla { fill: #fff; opacity: 0.75; filter: blur(22px); animation: niebla 26s ease-in-out infinite alternate; }
+.niebla--2 { animation-duration: 34s; animation-direction: alternate-reverse; opacity: 0.6; }
+.niebla--3 { animation-duration: 22s; opacity: 0.5; }
+@keyframes niebla { to { translate: 140px 0; } }
+.portada__rejilla { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 30px; align-items: center; }
+.portada__texto { will-change: transform, opacity; }
+.portada__texto h1 { font-size: clamp(2.8rem, 7vw, 6rem); }
+.portada__texto .intro { color: var(--tinta); margin-bottom: 28px; }
+.portada__bolsa { display: grid; place-items: center; perspective: 900px; }
+.portada__bolsa .bolsa { --ancho: clamp(210px, 24vw, 310px); will-change: transform; }
+.portada::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; z-index: 2; background: linear-gradient(180deg, rgba(246, 239, 228, 0), var(--crema)); pointer-events: none; }
+.portada__bajar { position: absolute; left: 50%; bottom: 26px; z-index: 4; translate: -50% 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(246, 239, 228, 0.85); }
+.portada__bajar span { width: 12px; height: 12px; border: solid var(--espresso); border-width: 0 2.5px 2.5px 0; rotate: 45deg; translate: 0 -3px; animation: bajar 2s ease-in-out infinite; }
+@keyframes bajar { 50% { translate: 0 3px; } }
+
+/* ---------- 2) El mapa del cafetal ---------- */
+.mapa__rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 60px); align-items: center; margin-top: 30px; }
+.mapa__lienzo { position: relative; width: min(100%, 560px); justify-self: center; }
+.mapa__svg { width: 100%; height: auto; overflow: visible; }
+.mapa__pais { fill: #e5ecdf; stroke: var(--hoja); stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.mapa__lienzo:not(.dibujado) .mapa__pais { stroke-dashoffset: 1; fill-opacity: 0; }
+.mapa__lienzo .mapa__pais { transition: stroke-dashoffset 2.4s cubic-bezier(.45, .05, .35, 1), fill-opacity 1.2s 1.4s; }
+.mapa__peten { font: italic 18px var(--acento); fill: rgba(46, 91, 69, 0.55); }
+.mapa__lago { fill: #7fb3c4; }
+.volcan { fill: #8a7a68; opacity: 0.35; }
+.mapa__capital { fill: var(--espresso); }
+.mapa__ciudad { font: 700 10px var(--titulo); fill: var(--espresso); letter-spacing: 0.04em; }
+.mapa__ruta { fill: none; stroke: var(--cereza); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0.02 0.025; }
+.mapa__ruta.viaja { animation: ruta 1.4s cubic-bezier(.45, .05, .35, 1) both; }
+@keyframes ruta { from { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: 0; } }
+.mapa__pines { position: absolute; inset: 0; }
+.pin { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.pin__punto { width: 18px; height: 18px; border-radius: 50%; background: var(--sello); box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(35, 21, 14, 0.35); transition: scale 0.4s cubic-bezier(.3, 1.6, .5, 1); }
+.pin__punto::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 2px solid var(--sello); animation: latido 2.4s ease-out infinite; }
+@keyframes latido { from { scale: 0.6; opacity: 0.9; } to { scale: 1.9; opacity: 0; } }
+.pin__nombre { position: absolute; left: 50%; bottom: calc(100% - 4px); translate: -50% 0; padding: 4px 10px; border-radius: 99px; background: var(--espresso); color: var(--crema); font-size: 0.8rem; font-weight: 700; white-space: nowrap; opacity: 0; scale: 0.8; transition: opacity 0.3s, scale 0.3s; pointer-events: none; }
+.pin:hover .pin__nombre, .pin[aria-pressed="true"] .pin__nombre { opacity: 1; scale: 1; }
+.pin[aria-pressed="true"] { z-index: 2; }
+.pin[aria-pressed="true"] .pin__punto { scale: 1.45; }
+.pin:active .pin__punto { scale: 0.9; }
+.mapa__lista { display: none; justify-content: center; margin-top: 14px; }
+.ficha { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; align-items: center; padding: 30px; border-radius: 30px; background: #fff; box-shadow: var(--sombra); overflow: clip; }
+.ficha::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--sello); transition: background 0.5s; }
+.ficha__bolsa { position: relative; display: grid; width: 170px; aspect-ratio: 0.72; perspective: 700px; }
+.ficha__bolsa .bolsa { --ancho: 170px; grid-area: 1 / 1; }
+.ficha__region { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.ficha__historia { color: var(--suave); }
+.ficha.cambia .ficha__texto { animation: ficha-texto 0.5s cubic-bezier(.22, .61, .36, 1); }
+@keyframes ficha-texto { from { opacity: 0; translate: 12px 0; } }
+.bolsa.entra { animation: bolsa-entra 0.7s cubic-bezier(.22, .61, .36, 1) both; }
+.bolsa.sale { animation: bolsa-sale 0.45s cubic-bezier(.55, 0, .75, .2) both; }
+@keyframes bolsa-entra { from { opacity: 0; translate: 0 40px; rotate: 8deg; } }
+@keyframes bolsa-sale { to { opacity: 0; translate: -30px -40px; rotate: -10deg; } }
+
+/* ---------- 3) Tu café ideal ---------- */
+.quiz { background: radial-gradient(circle at 80% 30%, #3b2618 0, var(--espresso) 60%); color: #d9c9b6; }
+.quiz h2, .quiz h3 { color: var(--crema); }
+.quiz .sobre { color: var(--oro); }
+.quiz__rejilla { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
+.quiz__caja { margin-top: 24px; min-height: 360px; }
+.quiz__paso { margin: 0 0 8px; font-weight: 700; color: var(--oro); }
+.quiz__barra { display: block; height: 6px; border-radius: 99px; background: rgba(246, 239, 228, 0.12); overflow: hidden; margin-bottom: 26px; }
+.quiz__barra span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--cereza), var(--oro)); transition: width 0.6s cubic-bezier(.22, .61, .36, 1); }
+.quiz__pregunta { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.quiz__opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.quiz__opciones.entra .respuesta { animation: respuesta 0.5s cubic-bezier(.22, .61, .36, 1) both; }
+.quiz__opciones.entra .respuesta:nth-child(2) { animation-delay: 0.06s; }
+.quiz__opciones.entra .respuesta:nth-child(3) { animation-delay: 0.12s; }
+.quiz__opciones.entra .respuesta:nth-child(4) { animation-delay: 0.18s; }
+@keyframes respuesta { from { opacity: 0; translate: 0 14px; } }
+.respuesta { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 18px; border-radius: 18px; border: 1.5px solid rgba(246, 239, 228, 0.16); background: rgba(246, 239, 228, 0.06); color: var(--crema); font: 600 1rem var(--titulo); text-align: left; cursor: pointer; transition: background 0.25s, border-color 0.25s, scale 0.12s; }
+.respuesta:hover { background: rgba(246, 239, 228, 0.12); border-color: var(--oro); }
+.respuesta:active { scale: 0.96; }
+.respuesta__icono { font-size: 1.6rem; }
+.resultado { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; animation: respuesta 0.6s cubic-bezier(.22, .61, .36, 1); }
+.resultado__bolsa .bolsa { --ancho: 150px; }
+.resultado__coincide { display: inline-block; margin: 0 0 8px; padding: 4px 12px; border-radius: 99px; background: var(--oro); color: var(--espresso); font-weight: 800; font-size: 0.9rem; }
+.resultado__region { font-size: 2.2rem; margin-bottom: 8px; }
+.resultado__por-que { color: #d9c9b6; }
+.quiz .boton--claro { color: var(--crema); box-shadow: inset 0 0 0 2px rgba(246, 239, 228, 0.3); }
+.quiz .volver { color: var(--oro); margin-top: 12px; }
+.rueda { margin: 0; text-align: center; }
+.rueda__svg { width: min(100%, 440px); margin-inline: auto; overflow: visible; }
+.rueda__red polygon { fill: none; stroke: rgba(246, 239, 228, 0.14); }
+.rueda__red line { stroke: rgba(246, 239, 228, 0.14); }
+.rueda__tu { fill: rgba(181, 61, 42, 0.38); stroke: #e0634a; stroke-width: 2.5; stroke-linejoin: round; }
+.rueda__cafe { fill: rgba(199, 151, 66, 0.2); stroke: var(--oro); stroke-width: 2; stroke-dasharray: 6 5; stroke-linejoin: round; }
+.rueda__nombres text { font: 700 14px var(--titulo); fill: var(--crema); }
+.rueda figcaption { display: flex; justify-content: center; gap: 22px; margin-top: 14px; font-weight: 700; font-size: 0.9rem; }
+.rueda__clave::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; vertical-align: -2px; }
+.rueda__clave--tu::before { background: #e0634a; }
+.rueda__clave--cafe::before { background: var(--oro); }
+
+/* ---------- Los 6 cafés ---------- */
+.cafes-premium .cafes { margin-top: 30px; }
+.tarjeta__abrir { border: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.suscribete__caja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.suscribete__caja h2 em { color: var(--oro); }
+
+/* ---------- 4) Arma tu bolsa ---------- */
+.taller { width: min(1000px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 30px; background: var(--crema); color: var(--tinta); box-shadow: var(--sombra); overflow: auto; }
+.taller[open] { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); animation: gracias-entra 0.5s cubic-bezier(.22, .61, .36, 1); }
+.taller::backdrop { background: rgba(35, 21, 14, 0.55); backdrop-filter: blur(5px); }
+.taller__cerrar { position: absolute; top: 14px; right: 14px; z-index: 2; }
+.taller__escena { position: relative; display: grid; place-items: center; min-height: 460px; background: radial-gradient(circle at 50% 78%, color-mix(in srgb, var(--sello) 45%, var(--crema)) 0 30%, color-mix(in srgb, var(--sello) 16%, var(--crema)) 31%); perspective: 900px; }
+.taller__giro { display: grid; place-items: center; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.taller__giro:active { cursor: grabbing; }
+.taller__giro .bolsa { --ancho: clamp(200px, 26vw, 270px); }
+.taller__pista { position: absolute; bottom: 14px; margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--suave); }
+.taller__controles { padding: 34px 30px 30px; }
+.taller__region { font-size: clamp(2rem, 4vw, 2.8rem); }
+.taller__tueste-nombre { margin-left: 8px; padding: 2px 10px; border-radius: 99px; background: var(--espresso); color: var(--crema); font-size: 0.85rem; }
+.tueste { width: 100%; height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.tueste::-webkit-slider-runnable-track { height: 14px; border-radius: 99px; background: linear-gradient(90deg, #b0743d, #8e5530, #6b3d22, #4c2a18, #301a10); }
+.tueste::-moz-range-track { height: 14px; border-radius: 99px; background: linear-gradient(90deg, #b0743d, #8e5530, #6b3d22, #4c2a18, #301a10); }
+.tueste::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -9px; border-radius: 50%; background: var(--crema); border: 4px solid var(--espresso); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
+.tueste::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--crema); border: 4px solid var(--espresso); }
+.tueste__marcas { display: flex; justify-content: space-between; margin: 0; font-size: 0.82rem; color: var(--suave); }
+.granulo { width: 18px; height: 18px; border-radius: 50%; background-color: transparent; }
+.granulo--1 { background: radial-gradient(ellipse 6px 4px at 50% 50%, currentColor 60%, transparent 66%); }
+.granulo--2 { background: radial-gradient(circle, currentColor 0 1.8px, transparent 2.2px) 0 0 / 7px 7px; }
+.granulo--3 { background: radial-gradient(circle, currentColor 0 1.2px, transparent 1.6px) 0 0 / 5px 5px; }
+.granulo--4 { background: radial-gradient(circle, currentColor 0 0.8px, transparent 1.1px) 0 0 / 3px 3px; }
+.taller__comprar { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+
+@media (max-width: 820px) {
+  .portada { padding: 96px 0 170px; align-items: start; }
+  .portada__rejilla, .mapa__rejilla, .quiz__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .portada__bolsa .bolsa { --ancho: 170px; }
+  .portada__cerros { height: 46%; }
+  .mapa__lista { display: flex; }
+  .pin__nombre { display: none; }
+  .pin[aria-pressed="true"] .pin__nombre { display: block; }
+  .ficha { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 26px 20px; }
+  .ficha .notas, .ficha .botones { justify-content: center; }
+  .quiz__opciones { grid-template-columns: minmax(0, 1fr); }
+  .quiz__caja { min-height: 0; }
+  .resultado { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .resultado .botones { justify-content: center; }
+  .rueda__svg { width: min(100%, 320px); }
+  .taller { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .taller[open] { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .taller__escena { min-height: 300px; padding-bottom: 30px; }
+  .taller__giro .bolsa { --ancho: 150px; }
+  .taller__pista { bottom: 8px; }
+  .taller__controles { padding: 22px 20px 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada__cerezas { display: none; }
+  .mapa__lienzo .mapa__pais { stroke-dashoffset: 0; fill-opacity: 1; }
+}

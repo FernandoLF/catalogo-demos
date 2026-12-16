@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerro Alto | Café de altura de Guatemala · Premium · Demo KaFeIA</title>
+  <meta name="description" content="Cerro Alto Premium, demostración de KaFeIA: toca el mapa de Guatemala para elegir tu café, descubre tu café ideal y arma tu bolsa en 3D." />
+  <meta name="theme-color" content="#1d3a2c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:title" content="Cerro Alto | Café de altura de Guatemala · Premium · Demo KaFeIA" />
+  <meta property="og:description" content="Cerro Alto Premium, demostración de KaFeIA: toca el mapa de Guatemala para elegir tu café, descubre tu café ideal y arma tu bolsa en 3D." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/cafe/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/cafe/" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/cerro.css?v=766e54c17c" />
+  <link rel="stylesheet" href="css/premium.css?v=210572b3b8" />
+  <script type="module" src="js/comun.js?v=c8ca3f922f"></script>
+  <script type="module" src="js/canasta.js?v=8aa6c0abb2"></script>
+  <script type="module" src="js/premium.js?v=9f68115291"></script>
+</head>
+<body class="premium">
+  <header class="cabecera">
+    <div class="envoltura">
+      <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#2e5b45" d="M1 35 14 12l7 9 5-6 13 20z" /><path fill="#6f9178" d="M14 12l7 9-4 3-3-5-4 4z" /><ellipse fill="#b53d2a" cx="29" cy="9" rx="4.6" ry="6.2" transform="rotate(32 29 9)" /><path d="M27.4 4.6c2.4 2 2.9 5.6 1 8.4" fill="none" stroke="#f6efe4" stroke-width="1.3" stroke-linecap="round" /></svg> Cerro Alto</a>
+      <button class="menu-boton" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      <nav class="menu" id="menu" aria-label="Principal"><a href="#mapa">El mapa</a><a href="#quiz">Tu café ideal</a><a href="#cafes">Los cafés</a><a href="sitio/nosotros.html">Nosotros</a></nav>
+      <button class="canasta-boton" type="button" data-abrir-canasta aria-label="Abrir tu canasta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.3 11.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg><span class="canasta-boton__cuenta" aria-hidden="true">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="portada" aria-labelledby="titulo">
+      <div class="portada__cielo" aria-hidden="true"></div>
+      <canvas class="portada__cerezas" aria-hidden="true"></canvas>
+      <svg class="portada__cerros" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle class="sol" cx="1060" cy="250" r="78" data-capa="0.05" />
+        <path class="cerro cerro--1" data-capa="0.12" d="M0 420C200 330 320 280 480 340S760 240 940 316 1250 262 1440 344V720H0Z" />
+        <ellipse class="niebla niebla--1" cx="420" cy="420" rx="520" ry="46" data-capa="0.16" />
+        <path class="cerro cerro--2" data-capa="0.22" d="M0 490C160 420 300 392 430 440S700 356 870 418 1180 370 1440 440V720H0Z" />
+        <ellipse class="niebla niebla--2" cx="1040" cy="486" rx="560" ry="52" data-capa="0.28" />
+        <path class="cerro cerro--3" data-capa="0.34" d="M0 560C180 500 330 486 510 532S820 462 1010 520 1300 486 1440 532V720H0Z" />
+        <path class="surcos" data-capa="0.34" d="M560 540C640 518 720 506 820 508M600 560C680 538 770 528 880 532M650 580C730 562 820 552 930 556" />
+        <ellipse class="niebla niebla--3" cx="300" cy="580" rx="480" ry="40" data-capa="0.42" />
+        <path class="cerro cerro--4" data-capa="0.5" d="M0 612C220 566 380 574 560 600S900 552 1100 600 1360 574 1440 596V720H0Z" />
+        <path class="surcos" data-capa="0.5" d="M120 632C220 606 320 600 420 608M160 654C260 630 360 624 470 632" />
+        <path class="cerro cerro--5" data-capa="0.7" d="M0 668C240 634 480 646 720 662S1200 634 1440 656V720H0Z" />
+      </svg>
+      <div class="envoltura portada__rejilla">
+        <div class="portada__texto" data-capa-texto>
+          <p class="sobre">Café de altura · Guatemala</p>
+          <h1 id="titulo">Café que nace <em>arriba de las nubes</em></h1>
+          <p class="intro">Seis regiones, seis sabores. Toca el mapa, descubre cuál es el tuyo y arma tu bolsa como te gusta.</p>
+          <div class="botones"><a class="boton" href="#quiz">Encuentra tu café</a><a class="boton boton--claro" href="#mapa">Ver el mapa</a></div>
+        </div>
+        <div class="portada__bolsa" data-bolsa="antigua" data-inclina></div>
+      </div>
+      <a class="portada__bajar" href="#mapa" aria-label="Bajar al mapa del cafetal"><span aria-hidden="true"></span></a>
+    </section>
+
+    <section class="seccion mapa" id="mapa" aria-labelledby="mapa-titulo">
+      <div class="envoltura">
+        <p class="sobre aparece">El mapa del cafetal</p>
+        <h2 id="mapa-titulo" class="aparece">Toca una región y <em>prueba su café</em></h2>
+        <div class="mapa__rejilla">
+          <div class="mapa__lienzo aparece">
+            <svg class="mapa__svg" viewBox="0 0 427 451" aria-hidden="true">
+              <path class="mapa__pais" d="M28 359 L34 327 L43 305 L30 286 L77 205 L200 205 L201 171 L185 165 L175 142 L139 120 L104 87 L149 87 L149 30 L325 30 L325 109 L323 212 L347 223 L364 230 L378 241 L386 232 L399 219 L407 232 L415 240 L392 257 L370 277 L325 305 L318 325 L306 370 L288 390 L269 407 L234 439 L185 421 L142 417 L94 402 L58 383 L28 359Z" />
+              <text class="mapa__peten" x="236" y="110">Petén</text>
+              <ellipse class="mapa__lago" cx="129" cy="343" rx="9" ry="5" />
+              <path class="volcan" d="M54 313 60 302 66 313z" /><path class="volcan" d="M88 341 94 330 100 341z" /><path class="volcan" d="M123 361 129 350 135 361z" /><path class="volcan" d="M152 371 158 360 164 371z" /><path class="volcan" d="M166 373 172 362 178 373z" /><path class="volcan" d="M180 381 186 370 192 381z" />
+              <circle class="mapa__capital" cx="194" cy="349" r="3.5" /><text class="mapa__ciudad" x="203" y="352">Tostador</text>
+              <path class="mapa__ruta" d="" />
+            </svg>
+            <div class="mapa__pines" role="group" aria-label="Regiones del café"></div>
+          </div>
+          <article class="ficha aparece" aria-live="polite">
+            <div class="ficha__bolsa"></div>
+            <div class="ficha__texto">
+              <p class="sobre ficha__finca"></p>
+              <h3 class="ficha__region">Antigua</h3>
+              <ul class="notas ficha__notas"></ul>
+              <p class="ficha__historia"></p>
+              <div class="botones"><button class="boton" type="button" data-ficha-agregar>Agregar · Q75</button><button class="boton boton--claro" type="button" data-ficha-taller>Arma tu bolsa</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion quiz" id="quiz" aria-labelledby="quiz-titulo">
+      <div class="envoltura quiz__rejilla">
+        <div class="quiz__lado">
+          <p class="sobre">Tu café ideal</p>
+          <h2 id="quiz-titulo">Cuatro preguntas y te decimos <em>cuál es el tuyo</em></h2>
+          <div class="quiz__caja">
+            <p class="quiz__paso" aria-live="polite"></p>
+            <span class="quiz__barra" aria-hidden="true"><span></span></span>
+            <h3 class="quiz__pregunta">¿Cómo te tomas el café?</h3>
+            <div class="quiz__opciones"></div>
+            <div class="resultado" hidden>
+              <div class="resultado__bolsa"></div>
+              <div>
+                <p class="resultado__coincide"></p>
+                <h3 class="resultado__region">Tu café</h3>
+                <p class="resultado__por-que"></p>
+                <div class="botones"><button class="boton" type="button" data-resultado-agregar>Agregar · Q75</button><button class="boton boton--claro" type="button" data-resultado-taller>Arma tu bolsa</button></div>
+                <button class="volver" type="button" data-quiz-otra>↺ Volver a empezar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="rueda" aria-label="Rueda de sabores: se arma con tus respuestas">
+          <svg class="rueda__svg" viewBox="-40 -30 380 360" aria-hidden="true">
+            <g class="rueda__red"></g>
+            <polygon class="rueda__cafe" points="" />
+            <polygon class="rueda__tu" points="" />
+            <g class="rueda__nombres"></g>
+          </svg>
+          <figcaption><span class="rueda__clave rueda__clave--tu">Tu gusto</span> <span class="rueda__clave rueda__clave--cafe" hidden>Tu café</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="seccion cafes-premium" id="cafes" aria-labelledby="cafes-titulo">
+      <div class="envoltura">
+        <p class="sobre aparece">Los 6 cafés</p>
+        <h2 id="cafes-titulo" class="aparece">Elige uno y <em>ármalo a tu gusto</em></h2>
+        <p class="intro aparece">Tueste, molienda y tamaño: la bolsa cambia contigo.</p>
+        <ul class="cafes" data-cafes-premium></ul>
+      </div>
+    </section>
+
+    <section class="seccion seccion--hoja suscribete">
+      <div class="envoltura suscribete__caja aparece">
+        <div>
+          <p class="sobre">Suscripción</p>
+          <h2>Tu café cada mes, <em>10 % menos</em></h2>
+          <p class="intro">Recién tostado el primer lunes del mes. Pausas o cambias de café por WhatsApp cuando quieras.</p>
+        </div>
+        <a class="boton" href="sitio/suscripcion.html">Ver los planes</a>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div class="envoltura">
+      <p><b>Cerro Alto</b> es una tienda imaginaria: una demostración de KaFeIA, versión Premium. Precios de ejemplo.</p>
+      <p>Diseñado y programado por <a href="https://fernandolf.github.io/kafeia/" target="_blank" rel="noopener">KaFeIA</a> · <a href="../index.html#niveles">Comparar los 3 niveles</a></p>
+    </div>
+  </footer>
+  <dialog class="taller" id="taller" aria-labelledby="taller-titulo">
+    <button class="cerrar taller__cerrar" type="button" data-cerrar aria-label="Cerrar">✕</button>
+    <div class="taller__escena">
+      <div class="taller__giro"></div>
+      <p class="taller__pista">Arrastra la bolsa para girarla</p>
+    </div>
+    <div class="taller__controles">
+      <p class="sobre taller__finca"></p>
+      <h2 id="taller-titulo" class="taller__region">Arma tu bolsa</h2>
+      <div class="eleccion">
+        <p class="eleccion__titulo"><label for="taller-tueste">Tueste</label> <output class="taller__tueste-nombre" for="taller-tueste"></output></p>
+        <input class="tueste" id="taller-tueste" type="range" min="0" max="4" step="1" value="2" />
+        <p class="tueste__marcas" aria-hidden="true"><span>Claro · más frutal</span><span>Oscuro · más cuerpo</span></p>
+      </div>
+      <div class="eleccion">
+        <p class="eleccion__titulo">Molienda</p>
+        <div class="chips molienda" data-elige="molienda">
+          <button class="chip" type="button" data-valor="grano" aria-pressed="true"><i class="granulo granulo--1" aria-hidden="true"></i>En grano</button>
+          <button class="chip" type="button" data-valor="prensa" aria-pressed="false"><i class="granulo granulo--2" aria-hidden="true"></i>Prensa</button>
+          <button class="chip" type="button" data-valor="goteo" aria-pressed="false"><i class="granulo granulo--3" aria-hidden="true"></i>Goteo</button>
+          <button class="chip" type="button" data-valor="espresso" aria-pressed="false"><i class="granulo granulo--4" aria-hidden="true"></i>Espresso</button>
+        </div>
+      </div>
+      <div class="eleccion">
+        <p class="eleccion__titulo">Tamaño</p>
+        <div class="chips" data-elige="tamano">
+          <button class="chip" type="button" data-valor="340" aria-pressed="true">340 g · Q75</button>
+          <button class="chip" type="button" data-valor="lb" aria-pressed="false">1 libra · Q135</button>
+        </div>
+      </div>
+      <label class="suscribir"><input type="checkbox" data-suscribir /> <span><b>Recíbelo cada mes</b> y ahorra 10 %</span></label>
+      <div class="taller__comprar">
+        <p class="producto__precio taller__precio"></p>
+        <button class="boton" type="button" data-taller-agregar>Agregar a mi canasta</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="canasta" id="canasta" aria-labelledby="canasta-titulo">
+    <div data-paso="lista">
+      <div class="canasta__cabeza"><h2 id="canasta-titulo">Tu canasta</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar la canasta">✕</button></div>
+      <div class="canasta__envio"><p class="canasta__falta">Envío gratis desde Q250</p><span class="canasta__barra"><span></span></span></div>
+      <div class="canasta__cuerpo">
+        <ul class="canasta__items"></ul>
+        <div class="canasta__vacia">
+          <p aria-hidden="true">☕</p>
+          <h3>Tu canasta está vacía</h3>
+          <p>¿No sabes cuál elegir? Estos dos son los que más se piden:</p>
+          <div class="canasta__sugeridos"></div>
+        </div>
+      </div>
+      <div class="canasta__pie" hidden>
+        <dl class="cuentas"><dt>Subtotal</dt><dd data-subtotal>Q0</dd><dt>Envío</dt><dd data-envio>Gratis</dd><dt class="cuentas__total">Total</dt><dd class="cuentas__total" data-total>Q0</dd></dl>
+        <button class="boton" type="button" data-ir-pagar>Ir a pagar</button>
+      </div>
+    </div>
+    <div data-paso="datos" hidden>
+      <div class="canasta__cabeza"><h2>Tus datos</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar la canasta">✕</button></div>
+      <form class="pago" novalidate>
+        <button class="volver" type="button" data-volver>← Volver a tu canasta</button>
+        <p class="pago__resumen"></p>
+        <div class="campo">
+          <label for="p-nombre">Tu nombre</label>
+          <input id="p-nombre" name="nombre" type="text" required autocomplete="name" aria-describedby="p-e-nombre" />
+          <p class="campo__aviso" id="p-e-nombre" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label for="p-whatsapp">Tu WhatsApp</label>
+          <input id="p-whatsapp" name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9 +\-]{8,15}" aria-describedby="p-e-whatsapp" />
+          <p class="campo__aviso" id="p-e-whatsapp" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label for="p-direccion">Dirección de entrega</label>
+          <input id="p-direccion" name="direccion" type="text" required autocomplete="address-line1" aria-describedby="p-e-direccion" />
+          <p class="campo__aviso" id="p-e-direccion" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label for="p-departamento">Departamento</label>
+          <select id="p-departamento" name="departamento" autocomplete="address-level1"><option>Guatemala</option><option>Sacatepéquez</option><option>Quetzaltenango</option><option>Escuintla</option><option>Otro departamento</option></select>
+        </div>
+        <fieldset class="opciones">
+          <legend class="campo"><span>¿Cómo pagas?</span></legend>
+          <label class="opcion"><input type="radio" name="pago" value="Efectivo al recibir" checked /> Efectivo al recibir</label>
+          <label class="opcion"><input type="radio" name="pago" value="Tarjeta al recibir (POS)" /> Tarjeta al recibir <small>con POS</small></label>
+          <label class="opcion"><input type="radio" name="pago" value="Transferencia" /> Transferencia <small>te mandamos la cuenta</small></label>
+        </fieldset>
+        <button class="boton" type="submit">Confirmar mi pedido</button>
+        <p class="pago__nota">Es una demostración: no se cobra nada ni se envía ningún pedido.</p>
+      </form>
+    </div>
+  </dialog>
+  <dialog class="gracias" id="gracias" aria-labelledby="gracias-titulo">
+    <p class="gracias__icono" aria-hidden="true">📦</p>
+    <h2 id="gracias-titulo">¡Listo! Tu café va en camino</h2>
+    <dl></dl>
+    <p>Esto es una demostración: en la tienda real te llega la confirmación por WhatsApp y por correo.</p>
+    <button class="boton" type="button" data-cerrar>Listo</button>
+  </dialog>
+</body>
+</html>

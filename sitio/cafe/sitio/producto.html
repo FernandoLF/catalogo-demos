@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café de altura | Cerro Alto · Sitio web · Demo KaFeIA</title>
+  <meta name="description" content="Un café de altura de Cerro Alto: su finca, sus notas de sabor y cómo lo quieres. Elige tamaño y molienda y agrégalo a tu canasta." />
+  <meta name="theme-color" content="#f6efe4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:title" content="Café de altura | Cerro Alto · Sitio web · Demo KaFeIA" />
+  <meta property="og:description" content="Un café de altura de Cerro Alto: su finca, sus notas de sabor y cómo lo quieres. Elige tamaño y molienda y agrégalo a tu canasta." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/cafe/sitio/producto.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/cafe/sitio/producto.html" />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/cerro.css?v=766e54c17c" />
+  <script type="module" src="../js/comun.js?v=c8ca3f922f"></script>
+  <script type="module" src="../js/canasta.js?v=8aa6c0abb2"></script>
+  <script type="module" src="../js/sitio.js?v=a5ece701a9"></script>
+</head>
+<body class="sitio">
+  <header class="cabecera">
+    <div class="envoltura">
+      <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#2e5b45" d="M1 35 14 12l7 9 5-6 13 20z" /><path fill="#6f9178" d="M14 12l7 9-4 3-3-5-4 4z" /><ellipse fill="#b53d2a" cx="29" cy="9" rx="4.6" ry="6.2" transform="rotate(32 29 9)" /><path d="M27.4 4.6c2.4 2 2.9 5.6 1 8.4" fill="none" stroke="#f6efe4" stroke-width="1.3" stroke-linecap="round" /></svg> Cerro Alto</a>
+      <button class="menu-boton" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      <nav class="menu" id="menu" aria-label="Principal"><a href="index.html">Inicio</a><a href="tienda.html" aria-current="page">Tienda</a><a href="suscripcion.html">Suscripción</a><a href="nosotros.html">Nosotros</a></nav>
+      <button class="canasta-boton" type="button" data-abrir-canasta aria-label="Abrir tu canasta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.3 11.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg><span class="canasta-boton__cuenta" aria-hidden="true">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="seccion seccion--arriba producto" aria-labelledby="titulo">
+      <div class="envoltura producto__rejilla">
+        <div class="producto__foto" data-producto-bolsa></div>
+        <div class="producto__datos">
+          <p class="producto__miga"><a href="tienda.html">← Todos los cafés</a></p>
+          <p class="sobre" data-producto-finca>Café de altura</p>
+          <h1 id="titulo" data-producto-region>Cerro Alto</h1>
+          <ul class="notas" data-producto-notas></ul>
+          <p class="intro" data-producto-historia></p>
+          <dl class="perfil" data-producto-perfil></dl>
+          <div class="eleccion">
+            <p class="eleccion__titulo">Tamaño</p>
+            <div class="chips" data-elige="tamano">
+              <button class="chip" type="button" data-valor="340" aria-pressed="true">340 g · Q75</button>
+              <button class="chip" type="button" data-valor="lb" aria-pressed="false">1 libra · Q135</button>
+            </div>
+          </div>
+          <div class="eleccion">
+            <p class="eleccion__titulo">Molienda</p>
+            <div class="chips" data-elige="molienda">
+              <button class="chip" type="button" data-valor="grano" aria-pressed="true">En grano</button>
+              <button class="chip" type="button" data-valor="prensa" aria-pressed="false">Prensa francesa</button>
+              <button class="chip" type="button" data-valor="goteo" aria-pressed="false">Goteo</button>
+              <button class="chip" type="button" data-valor="espresso" aria-pressed="false">Espresso</button>
+            </div>
+          </div>
+          <label class="suscribir"><input type="checkbox" data-suscribir /> <span><b>Recíbelo cada mes</b> y ahorra 10 % · pausas cuando quieras</span></label>
+          <div class="producto__comprar">
+            <p class="producto__precio" data-producto-precio>Q75</p>
+            <button class="boton" type="button" data-producto-agregar>Agregar a mi canasta</button>
+          </div>
+          <p class="producto__vistazo">★ En la versión Premium también eliges el <b>tueste</b> y ves la bolsa en 3D. <a href="../index.html#cafes">Probarlo</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="seccion seccion--papel">
+      <div class="envoltura">
+        <h2>También te puede <em>gustar</em></h2>
+        <ul class="cafes" data-cafes="otros"></ul>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div class="envoltura">
+      <p><b>Cerro Alto</b> es una tienda imaginaria: una demostración de KaFeIA, versión sitio web. Precios de ejemplo.</p>
+      <p>Diseñado y programado por <a href="https://fernandolf.github.io/kafeia/" target="_blank" rel="noopener">KaFeIA</a> · <a href="../../index.html#niveles">Comparar los 3 niveles</a></p>
+    </div>
+  </footer>
+  <dialog class="canasta" id="canasta" aria-labelledby="canasta-titulo">
+    <div data-paso="lista">
+      <div class="canasta__cabeza"><h2 id="canasta-titulo">Tu canasta</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar la canasta">✕</button></div>
+      <div class="canasta__envio"><p class="canasta__falta">Envío gratis desde Q250</p><span class="canasta__barra"><span></span></span></div>
+      <div class="canasta__cuerpo">
+        <ul class="canasta__items"></ul>
+        <div class="canasta__vacia">
+          <p aria-hidden="true">☕</p>
+          <h3>Tu canasta está vacía</h3>
+          <p>¿No sabes cuál elegir? Estos dos son los que más se piden:</p>
+          <div class="canasta__sugeridos"></div>
+        </div>
+      </div>
+      <div class="canasta__pie" hidden>
+        <dl class="cuentas"><dt>Subtotal</dt><dd data-subtotal>Q0</dd><dt>Envío</dt><dd data-envio>Gratis</dd><dt class="cuentas__total">Total</dt><dd class="cuentas__total" data-total>Q0</dd></dl>
+        <button class="boton" type="button" data-ir-pagar>Ir a pagar</button>
+      </div>
+    </div>
+    <div data-paso="datos" hidden>
+      <div class="canasta__cabeza"><h2>Tus datos</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar la canasta">✕</button></div>
+      <form class="pago" novalidate>
+        <button class="volver" type="button" data-volver>← Volver a tu canasta</button>
+        <p class="pago__resumen"></p>
+        <div class="campo">
+          <label for="p-nombre">Tu nombre</label>
+          <input id="p-nombre" name="nombre" type="text" required autocomplete="name" aria-describedby="p-e-nombre" />
+          <p class="campo__aviso" id="p-e-nombre" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label for="p-whatsapp">Tu WhatsApp</label>
+          <input id="p-whatsapp" name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9 +\-]{8,15}" aria-describedby="p-e-whatsapp" />
+          <p class="campo__aviso" id="p-e-whatsapp" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label for="p-direccion">Dirección de entrega</label>
+          <input id="p-direccion" name="direccion" type="text" required autocomplete="address-line1" aria-describedby="p-e-direccion" />
+          <p class="campo__aviso" id="p-e-direccion" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label for="p-departamento">Departamento</label>
+          <select id="p-departamento" name="departamento" autocomplete="address-level1"><option>Guatemala</option><option>Sacatepéquez</option><option>Quetzaltenango</option><option>Escuintla</option><option>Otro departamento</option></select>
+        </div>
+        <fieldset class="opciones">
+          <legend class="campo"><span>¿Cómo pagas?</span></legend>
+          <label class="opcion"><input type="radio" name="pago" value="Efectivo al recibir" checked /> Efectivo al recibir</label>
+          <label class="opcion"><input type="radio" name="pago" value="Tarjeta al recibir (POS)" /> Tarjeta al recibir <small>con POS</small></label>
+          <label class="opcion"><input type="radio" name="pago" value="Transferencia" /> Transferencia <small>te mandamos la cuenta</small></label>
+        </fieldset>
+        <button class="boton" type="submit">Confirmar mi pedido</button>
+        <p class="pago__nota">Es una demostración: no se cobra nada ni se envía ningún pedido.</p>
+      </form>
+    </div>
+  </dialog>
+  <dialog class="gracias" id="gracias" aria-labelledby="gracias-titulo">
+    <p class="gracias__icono" aria-hidden="true">📦</p>
+    <h2 id="gracias-titulo">¡Listo! Tu café va en camino</h2>
+    <dl></dl>
+    <p>Esto es una demostración: en la tienda real te llega la confirmación por WhatsApp y por correo.</p>
+    <button class="boton" type="button" data-cerrar>Listo</button>
+  </dialog>
+</body>
+</html>

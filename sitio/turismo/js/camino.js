@@ -2,8 +2,8 @@
 // Caminas en primera persona por una vereda; a los lados están las maquetas de cada destino.
 // Al llegar a una, la cabeza voltea a verla. El cielo cambia de color en cada parada.
 
-import * as THREE from "../../vendor/three.module.min.js";
-import { pintarEscena, pintarArbol, pintarNube, pintarCerros, pintarPapel } from "./papel.js";
+import * as THREE from "../../vendor/three.module.min.js?v=08fd7545d1";
+import { pintarEscena, pintarArbol, pintarNube, pintarCerros, pintarPapel } from "./papel.js?v=9d729dacf1";
 
 // La ilustración de cada parada (papel recortado, sin fondo) y su proporción ancho / alto.
 // Si una parada no tiene imagen, se usa el dibujo hecho con código (papel.js).
