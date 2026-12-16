@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Altiplano | Viajes por Guatemala · Premium · Demo KaFeIA</title>
+  <meta name="description" content="Altiplano Premium, demostración de KaFeIA: entras a Guatemala por sus letras, recorres seis destinos con el paisaje de fondo y armas tu viaje con tarjetas de vidrio." />
+  <meta name="theme-color" content="#f3ede2" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:title" content="Altiplano · Demo KaFeIA" />
+  <meta property="og:description" content="Baja y entra a Guatemala por sus letras: lagos, volcanes, selva y Caribe, con tu viaje armado al final." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/altiplano/" />
+  <meta property="og:image" content="https://catalogo-demos.pages.dev/altiplano/img/atitlan.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/altiplano/" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="img/atitlan.webp" as="image" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/altiplano.css?v=8396af1146" />
+  <link rel="stylesheet" href="css/premium.css?v=deba818ceb" />
+  <script type="module" src="js/comun.js?v=7fadf18a18"></script>
+  <script type="module" src="js/premium.js?v=71339c6baa"></script>
+</head>
+<body class="premium">
+  <header class="cabecera cabecera--flota">
+    <div class="envoltura">
+      <a class="logo" href="index.html"><img src="img/favicon.svg" width="34" height="34" alt="" /> ALTIPLANO</a>
+      <button class="menu-boton" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      <nav class="navegacion" id="navegacion" aria-label="Principal">
+        <a href="#destinos">Destinos</a>
+        <a href="#tours">Tours</a>
+        <a href="sitio/nosotros.html">Nosotros</a>
+        <a href="sitio/contacto.html">Contacto</a>
+        <a class="boton boton--jade" href="#arma">Arma tu viaje</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Entras a Guatemala por sus letras -->
+    <section class="puerta" id="inicio" aria-labelledby="titulo" data-tapa-flotante>
+      <div class="puerta__fijo">
+        <img class="puerta__foto" src="img/atitlan.webp" width="1280" height="895" alt="" />
+        <svg class="puerta__letras" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <mask id="mascara-letras" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="9600" height="8900">
+              <rect x="-4000" y="-4000" width="9600" height="8900" fill="#fff" />
+              <text class="puerta__palabra" x="60" y="560" textLength="1480" lengthAdjust="spacingAndGlyphs" fill="#000">GUATEMALA</text>
+            </mask>
+          </defs>
+          <rect class="puerta__papel" x="-4000" y="-4000" width="9600" height="8900" mask="url(#mascara-letras)" />
+        </svg>
+        <div class="puerta__fuera">
+          <p class="sobre">Explora lo extraordinario</p>
+          <div class="puerta__abajo">
+            <h1 id="titulo">Tierra de volcanes, <em>lagos y mayas</em>.</h1>
+            <p>Seis destinos armados por gente de aquí. Baja y entra por las letras.</p>
+            <p class="puerta__baja" aria-hidden="true">Baja <span>↓</span></p>
+          </div>
+        </div>
+        <div class="puerta__dentro">
+          <p class="sobre">Estás en el lago de Atitlán</p>
+          <p class="puerta__frase">Así se siente llegar.</p>
+          <a class="boton boton--claro" href="#destinos">Ver los 6 destinos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Destinos: el paisaje de fondo cambia con cada tarjeta -->
+    <section class="carrusel" id="destinos" aria-roledescription="carrusel" aria-label="Destinos" data-tapa-flotante>
+      <div class="carrusel__fondos" aria-hidden="true">
+        <img class="carrusel__fondo activo" src="img/antigua.webp" width="1280" height="917" alt="" loading="lazy" />
+        <img class="carrusel__fondo" src="img/atitlan.webp" width="1280" height="895" alt="" loading="lazy" />
+        <img class="carrusel__fondo" src="img/chichicastenango.webp" width="1280" height="910" alt="" loading="lazy" />
+        <img class="carrusel__fondo" src="img/semuc.webp" width="1280" height="912" alt="" loading="lazy" />
+        <img class="carrusel__fondo" src="img/tikal.webp" width="1280" height="927" alt="" loading="lazy" />
+        <img class="carrusel__fondo" src="img/livingston.webp" width="1280" height="881" alt="" loading="lazy" />
+      </div>
+      <div class="carrusel__texto" aria-live="polite">
+        <p class="carrusel__region">Sacatepéquez · 1 día</p>
+        <h2 class="carrusel__nombre">Antigua Guatemala</h2>
+        <p class="carrusel__desc">Calles empedradas, casas de colores y el volcán de Agua cuidando la ciudad.</p>
+        <a class="boton boton--claro" href="#tours" data-ver-tour>Ver el tour</a>
+      </div>
+      <ul class="carrusel__tarjetas">
+        <li><button class="postal" type="button" data-i="0" aria-label="Ver Antigua Guatemala"><img src="img/antigua.webp" width="1280" height="917" alt="" loading="lazy" /><span><small>Sacatepéquez</small>Antigua</span></button></li>
+        <li><button class="postal" type="button" data-i="1" aria-label="Ver Lago de Atitlán"><img src="img/atitlan.webp" width="1280" height="895" alt="" loading="lazy" /><span><small>Sololá</small>Atitlán</span></button></li>
+        <li><button class="postal" type="button" data-i="2" aria-label="Ver Chichicastenango"><img src="img/chichicastenango.webp" width="1280" height="910" alt="" loading="lazy" /><span><small>Quiché</small>Chichicastenango</span></button></li>
+        <li><button class="postal" type="button" data-i="3" aria-label="Ver Semuc Champey"><img src="img/semuc.webp" width="1280" height="912" alt="" loading="lazy" /><span><small>Alta Verapaz</small>Semuc Champey</span></button></li>
+        <li><button class="postal" type="button" data-i="4" aria-label="Ver Tikal"><img src="img/tikal.webp" width="1280" height="927" alt="" loading="lazy" /><span><small>Petén</small>Tikal</span></button></li>
+        <li><button class="postal" type="button" data-i="5" aria-label="Ver Livingston"><img src="img/livingston.webp" width="1280" height="881" alt="" loading="lazy" /><span><small>Izabal</small>Livingston</span></button></li>
+      </ul>
+      <div class="carrusel__controles">
+        <button class="redondo" type="button" data-paso="-1" aria-label="Destino anterior">←</button>
+        <button class="redondo" type="button" data-paso="1" aria-label="Destino siguiente">→</button>
+        <span class="carrusel__barra" aria-hidden="true"><span></span></span>
+        <span class="carrusel__numero" aria-hidden="true">01</span>
+      </div>
+    </section>
+
+    <!-- 3. Tours en vidrio: eliges y armas tu viaje -->
+    <section class="tours" id="tours" aria-labelledby="tours-titulo">
+      <img class="tours__fondo" src="img/antigua.webp" width="1280" height="917" alt="" loading="lazy" />
+      <div class="envoltura">
+        <p class="sobre">Tours privados</p>
+        <h2 id="tours-titulo">Elige tus paradas</h2>
+        <p class="tours__guia">Desliza las tarjetas y agrega las que quieras a tu viaje.</p>
+      </div>
+      <div class="vitrina" aria-live="polite">
+        <ul class="vitrina__cartas"></ul>
+        <div class="vitrina__controles">
+          <button class="redondo" type="button" data-carta="-1" aria-label="Tour anterior">←</button>
+          <span class="vitrina__puntos" aria-hidden="true"></span>
+          <button class="redondo" type="button" data-carta="1" aria-label="Tour siguiente">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tu viaje -->
+    <section class="seccion seccion--papel arma" id="arma" data-tapa-flotante aria-labelledby="arma-titulo">
+      <div class="envoltura cotiza">
+        <div class="cotiza__lado">
+          <p class="sobre">Tu viaje</p>
+          <h2 id="arma-titulo">Tu mochila</h2>
+          <ul class="mochila" aria-live="polite"></ul>
+          <p class="mochila__vacia">Aún no elegiste paradas. ¿Sin idea? El favorito es <button class="enlace" type="button" data-sugerir>Antigua + Atitlán</button>.</p>
+          <p class="mochila__total"><span class="mochila__dias">0 días</span> · <b class="mochila__precio">Q0</b> <small>por persona</small></p>
+        </div>
+        <form class="formulario" data-cotiza novalidate>
+          <input type="hidden" name="destinos" data-etiqueta="Tus paradas" value="Te ayudamos a elegir" />
+          <input type="hidden" name="total" data-etiqueta="Desde" value="Por cotizar" />
+          <div class="campo">
+            <label for="p-nombre">Tu nombre</label>
+            <input id="p-nombre" name="nombre" type="text" required autocomplete="name" aria-describedby="p-e-nombre" />
+            <p class="campo__aviso" id="p-e-nombre" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="p-whatsapp">Tu WhatsApp</label>
+            <input id="p-whatsapp" name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9 +\-]{8,15}" aria-describedby="p-e-whatsapp" />
+            <p class="campo__aviso" id="p-e-whatsapp" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="p-personas">Personas</label>
+            <select id="p-personas" name="personas"><option>1 persona</option><option selected>2 personas</option><option>3 a 5 personas</option><option>6 o más</option></select>
+          </div>
+          <button class="boton boton--jade" type="submit">Quiero mi cotización</button>
+          <p class="formulario__nota">Te escribimos en menos de 2 horas, con precio cerrado y sin compromiso.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion seccion--tinta">
+      <div class="envoltura testimonio">
+        <q>Fuimos con mis papás a Atitlán y Antigua. No tuvimos que pensar en nada: solo disfrutar.</q>
+        <p>Mariela R., viajó en marzo</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <p><b>Altiplano</b> es una agencia imaginaria: una demostración de KaFeIA, versión ★ Premium. Precios de ejemplo.</p>
+      <p>Diseñado y programado por <a href="https://fernandolf.github.io/kafeia/" target="_blank" rel="noopener">KaFeIA</a> · <a href="../index.html#niveles">Comparar los 3 niveles</a></p>
+    </div>
+  </footer>
+  <a class="boton boton--jade flotante" href="#arma">Arma tu viaje <span class="flotante__cuenta" hidden></span></a>
+
+  <dialog class="gracias" id="gracias" aria-labelledby="gracias-titulo">
+    <p class="gracias__icono" aria-hidden="true">🧳</p>
+    <h2 id="gracias-titulo">¡Listo! Ya armamos tu viaje</h2>
+    <dl></dl>
+    <p>Esto es una demostración: en el sitio real, un asesor te escribe por WhatsApp con tu cotización.</p>
+    <button class="boton boton--jade" type="button" data-cerrar>Listo</button>
+  </dialog>
+</body>
+</html>

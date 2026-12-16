@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camino Chapín | Recorre Guatemala parada por parada · Demo KaFeIA</title>
+  <meta name="description" content="Camino Chapín, demostración de KaFeIA: un sitio de turismo donde caminas en 3D por Guatemala y conoces cada destino con su platillo, su idioma y su traje." />
+  <meta name="theme-color" content="#2f8f5b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:title" content="Camino Chapín · Demo KaFeIA" />
+  <meta property="og:description" content="Empieza en el mapa, métete al camino y recorre Antigua, Atitlán, Chichicastenango, Semuc Champey, Tikal y Livingston." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/turismo/" />
+  <meta property="og:image" content="https://catalogo-demos.pages.dev/turismo/img/compartir.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/turismo/" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/turismo.css?v=45b8b58dbb" />
+  <script type="module" src="js/sitio.js?v=fc472ac36c"></script>
+  <script type="module" src="js/inicio.js?v=2e14af101e"></script>
+</head>
+<body class="pagina-inicio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="index.html" aria-label="Camino Chapín, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="marca__cerro" d="M2 34 14 14l7 9 6-7 11 18z" /><path class="marca__vereda" d="M18 34c2-5 8-6 6-12" /></svg>
+      <span>Camino <b>Chapín</b></span>
+    </a>
+    <button class="rotulo" type="button" aria-haspopup="dialog" aria-controls="menu-ruta">
+      <span class="rotulo__luces" aria-hidden="true"></span>
+      <span class="rotulo__texto">¿Para dónde va?</span>
+    </button>
+  </header>
+
+  <!-- Menú: el frente de una camioneta chapina; el rótulo enrollable muestra las paradas -->
+  <dialog class="camioneta" id="menu-ruta" aria-labelledby="menu-titulo">
+    <div class="camioneta__rotulo"><span id="menu-titulo">Ruta: Guatemala · todo el país</span><form method="dialog"><button class="camioneta__cerrar" type="submit" aria-label="Cerrar menú">✕</button></form></div>
+    <div class="camioneta__vidrio">
+      <nav aria-label="Principal">
+        <ol class="rollo">
+          <li><a href="index.html#viaje"><small>Salida</small>El recorrido</a></li>
+          <li><a href="index.html#antigua"><small>Parada 1</small>Antigua Guatemala</a></li>
+          <li><a href="index.html#atitlan"><small>Parada 2</small>Lago de Atitlán</a></li>
+          <li><a href="index.html#chichicastenango"><small>Parada 3</small>Chichicastenango</a></li>
+          <li><a href="index.html#semuc"><small>Parada 4</small>Semuc Champey</a></li>
+          <li><a href="index.html#tikal"><small>Parada 5</small>Tikal</a></li>
+          <li><a href="index.html#livingston"><small>Parada 6</small>Livingston</a></li>
+          <li><a href="tours.html"><small>Boletos</small>Tours</a></li>
+          <li><a href="planifica.html"><small>Arma tu viaje</small>Planifica</a></li>
+        </ol>
+      </nav>
+    </div>
+    <p class="camioneta__ayudante"><span aria-hidden="true">📣</span> ¡Súbase, súbase, que hay lugar!</p>
+    <div class="camioneta__defensa" aria-hidden="true"><span></span><span></span></div>
+  </dialog>
+
+  <main id="contenido">
+    <section class="viaje" id="viaje" aria-label="Recorrido por Guatemala">
+      <div class="viaje__fijo">
+        <canvas class="viaje__lienzo" aria-hidden="true"></canvas>
+
+        <div class="portada">
+          <div class="portada__texto">
+            <p class="sello">Tours por Guatemala desde 2009</p>
+            <h1>Guatemala se recorre <em>a pie</em>, parada por parada.</h1>
+            <p>Seis destinos, seis sabores, seis formas de saludar. Baja y métete al camino: te contamos qué comer, qué idioma escuchar y qué traje vas a ver.</p>
+            <div class="botones">
+              <a class="boton boton--maiz" href="tours.html">Ver tours</a>
+              <a class="boton boton--papel" href="planifica.html">Arma tu viaje</a>
+            </div>
+          </div>
+
+          <figure class="mapa">
+            <img class="mapa__img" src="img/mapa.webp" width="900" height="1200" alt="Mapa ilustrado de Guatemala en papel recortado con Tikal, Semuc Champey, Livingston, Chichicastenango, el lago de Atitlán y Antigua" />
+            <ul class="mapa__pines">
+              <li><a class="pin pin--antigua" href="#antigua"><b>1</b><span>Antigua</span></a></li>
+              <li><a class="pin pin--atitlan" href="#atitlan"><b>2</b><span>Atitlán</span></a></li>
+              <li><a class="pin pin--chichicastenango" href="#chichicastenango"><b>3</b><span>Chichicastenango</span></a></li>
+              <li><a class="pin pin--semuc" href="#semuc"><b>4</b><span>Semuc Champey</span></a></li>
+              <li><a class="pin pin--tikal" href="#tikal"><b>5</b><span>Tikal</span></a></li>
+              <li><a class="pin pin--livingston" href="#livingston"><b>6</b><span>Livingston</span></a></li>
+            </ul>
+          </figure>
+          <p class="portada__baja" aria-hidden="true"><span>Baja para empezar el camino</span></p>
+        </div>
+
+        <div class="paradas">
+          <article class="parada" id="antigua" data-id="antigua" data-lado="izq">
+            <p class="parada__num">Parada 1 · Sacatepéquez</p>
+            <h2>Antigua Guatemala</h2>
+            <p class="parada__lead">Calles empedradas, casas de colores y el volcán de Agua cuidando la ciudad. Patrimonio de la Humanidad.</p>
+            <ul class="fichas">
+              <li class="ficha ficha--platillo"><img class="ficha__plato" src="img/platillos/pepian.webp" alt="" width="360" height="270" loading="lazy" /><small>Platillo</small><b>Pepián</b><span>Recado de semillas y chiles tostados, con pollo y verduras.</span></li>
+              <li class="ficha ficha--idioma"><span class="ficha__icono" aria-hidden="true">🗣️</span><small>Idioma</small><b>Kaqchikel</b><span>Se escucha en los pueblos de alrededor, como San Antonio Aguas Calientes.</span></li>
+              <li class="ficha ficha--traje"><span class="ficha__icono" aria-hidden="true">🧵</span><small>Traje</small><b>Huipil de doble cara</b><span>En San Antonio tejen huipiles que se ven igual por los dos lados.</span></li>
+              <li class="ficha ficha--hacer"><span class="ficha__icono" aria-hidden="true">📍</span><small>Qué hacer</small><b>Arco y Cerro de la Cruz</b><span>Foto en el Arco de Santa Catalina y la ciudad entera desde el cerro.</span></li>
+            </ul>
+          </article>
+
+          <article class="parada" id="atitlan" data-id="atitlan" data-lado="der">
+            <p class="parada__num">Parada 2 · Sololá</p>
+            <h2>Lago de Atitlán</h2>
+            <p class="parada__lead">Un lago entre tres volcanes y pueblos a la orilla que se visitan en lancha.</p>
+            <ul class="fichas">
+              <li class="ficha ficha--platillo"><img class="ficha__plato" src="img/platillos/patin.webp" alt="" width="360" height="270" loading="lazy" /><small>Platillo</small><b>Patín</b><span>Pescaditos del lago en salsa de tomate, envueltos en hoja de maxán.</span></li>
+              <li class="ficha ficha--idioma"><span class="ficha__icono" aria-hidden="true">🗣️</span><small>Idioma</small><b>Tz'utujil</b><span>El idioma de Santiago Atitlán y San Pedro La Laguna.</span></li>
+              <li class="ficha ficha--traje"><span class="ficha__icono" aria-hidden="true">🧵</span><small>Traje</small><b>El tocoyal</b><span>La larga cinta roja que las mujeres de Santiago Atitlán enrollan en la cabeza como una aureola.</span></li>
+              <li class="ficha ficha--hacer"><span class="ficha__icono" aria-hidden="true">📍</span><small>Qué hacer</small><b>Lancha y amanecer</b><span>Salta de pueblo en pueblo y sube al Rostro Maya a ver salir el sol.</span></li>
+            </ul>
+          </article>
+
+          <article class="parada" id="chichicastenango" data-id="chichicastenango" data-lado="izq">
+            <p class="parada__num">Parada 3 · Quiché</p>
+            <h2>Chichicastenango</h2>
+            <p class="parada__lead">El mercado más colorido del país y el pueblo donde se encontró el manuscrito del Popol Vuh.</p>
+            <ul class="fichas">
+              <li class="ficha ficha--platillo"><img class="ficha__plato" src="img/platillos/pulique.webp" alt="" width="360" height="270" loading="lazy" /><small>Platillo</small><b>Pulique</b><span>Caldo espeso de recado de tomate y maíz, con carne y güisquil.</span></li>
+              <li class="ficha ficha--idioma"><span class="ficha__icono" aria-hidden="true">🗣️</span><small>Idioma</small><b>K'iche'</b><span>El idioma maya con más hablantes en Guatemala.</span></li>
+              <li class="ficha ficha--traje"><span class="ficha__icono" aria-hidden="true">🧵</span><small>Traje</small><b>Huipil con soles</b><span>Bordados que salen del cuello como rayos de sol.</span></li>
+              <li class="ficha ficha--hacer"><span class="ficha__icono" aria-hidden="true">📍</span><small>Qué hacer</small><b>Mercado</b><span>Jueves y domingo: textiles, máscaras, flores y el incienso en las gradas de Santo Tomás.</span></li>
+            </ul>
+          </article>
+
+          <article class="parada" id="semuc" data-id="semuc" data-lado="der">
+            <p class="parada__num">Parada 4 · Alta Verapaz</p>
+            <h2>Semuc Champey</h2>
+            <p class="parada__lead">Pozas turquesa escalonadas sobre un puente natural de piedra, en medio de la selva.</p>
+            <ul class="fichas">
+              <li class="ficha ficha--platillo"><img class="ficha__plato" src="img/platillos/kakik.webp" alt="" width="360" height="270" loading="lazy" /><small>Platillo</small><b>Kak'ik</b><span>Caldo rojo de chompipe con chile cobanero y hierbas.</span></li>
+              <li class="ficha ficha--idioma"><span class="ficha__icono" aria-hidden="true">🗣️</span><small>Idioma</small><b>Q'eqchi'</b><span>Uno de los idiomas mayas más hablados, de las Verapaces a Petén.</span></li>
+              <li class="ficha ficha--traje"><span class="ficha__icono" aria-hidden="true">🧵</span><small>Traje</small><b>Huipil blanco</b><span>Huipil de tela fina y corte azul oscuro con pliegues.</span></li>
+              <li class="ficha ficha--hacer"><span class="ficha__icono" aria-hidden="true">📍</span><small>Qué hacer</small><b>Pozas y cuevas</b><span>Nada en las pozas, sube al mirador y entra a las cuevas de K'an'ba con una vela.</span></li>
+            </ul>
+          </article>
+
+          <article class="parada" id="tikal" data-id="tikal" data-lado="izq">
+            <p class="parada__num">Parada 5 · Petén</p>
+            <h2>Tikal</h2>
+            <p class="parada__lead">Templos mayas que salen de la selva, entre monos aulladores y tucanes. Patrimonio de la Humanidad.</p>
+            <ul class="fichas">
+              <li class="ficha ficha--platillo"><img class="ficha__plato" src="img/platillos/pescado-blanco.webp" alt="" width="360" height="270" loading="lazy" /><small>Platillo</small><b>Pescado blanco</b><span>Del lago Petén Itzá, frito y servido con limón.</span></li>
+              <li class="ficha ficha--idioma"><span class="ficha__icono" aria-hidden="true">🗣️</span><small>Idioma</small><b>Itza'</b><span>Se habla en San José Petén; hay escuelas que trabajan para que no se pierda.</span></li>
+              <li class="ficha ficha--traje"><span class="ficha__icono" aria-hidden="true">🐒</span><small>Fauna</small><b>Selva viva</b><span>Monos araña y aulladores, tucanes, pizotes y, con suerte, huellas de jaguar.</span></li>
+              <li class="ficha ficha--hacer"><span class="ficha__icono" aria-hidden="true">📍</span><small>Qué hacer</small><b>Gran Jaguar</b><span>El Templo I en la Gran Plaza y el atardecer desde el Templo IV.</span></li>
+            </ul>
+          </article>
+
+          <article class="parada" id="livingston" data-id="livingston" data-lado="der">
+            <p class="parada__num">Parada 6 · Izabal</p>
+            <h2>Livingston</h2>
+            <p class="parada__lead">El Caribe guatemalteco: solo se llega en lancha, por el mar o por el cañón del Río Dulce.</p>
+            <ul class="fichas">
+              <li class="ficha ficha--platillo"><img class="ficha__plato" src="img/platillos/tapado.webp" alt="" width="360" height="270" loading="lazy" /><small>Platillo</small><b>Tapado</b><span>Caldo de coco con pescado, camarón, cangrejo y plátano verde.</span></li>
+              <li class="ficha ficha--idioma"><span class="ficha__icono" aria-hidden="true">🗣️</span><small>Idioma</small><b>Garífuna</b><span>Su idioma, danza y música son Patrimonio de la Humanidad de la UNESCO.</span></li>
+              <li class="ficha ficha--traje"><span class="ficha__icono" aria-hidden="true">🥁</span><small>Música</small><b>Punta</b><span>Tambores garífunas; el 26 de noviembre se celebra el Día Nacional Garífuna.</span></li>
+              <li class="ficha ficha--hacer"><span class="ficha__icono" aria-hidden="true">📍</span><small>Qué hacer</small><b>Río Dulce</b><span>Lancha por el cañón del río, Siete Altares y Playa Blanca.</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Progreso: una cinta tejida con un nudo por parada -->
+        <nav class="cinta" aria-label="Paradas del recorrido">
+          <ol class="cinta__nudos"></ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="llegada" aria-labelledby="llegada-titulo">
+      <div class="contenedor">
+        <h2 id="llegada-titulo">¿Te subes al camino?</h2>
+        <p>Armamos el recorrido a tu medida: con transporte, guía local en tu idioma y hoteles escogidos uno por uno.</p>
+        <div class="botones">
+          <a class="boton boton--maiz" href="tours.html">Ver tours con precio</a>
+          <a class="boton boton--tinta" href="planifica.html">Arma tu viaje</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><b>Sitio de demostración.</b> Camino Chapín es un negocio ficticio creado para mostrar lo que se puede construir. Precios de ejemplo.</p>
+      <p>Diseñado y programado por <a href="https://fernandolf.github.io/kafeia/" target="_blank" rel="noopener">KaFeIA</a> · <a href="../index.html">Ver más demos</a></p>
+    </div>
+  </footer>
+</body>
+</html>

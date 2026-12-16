@@ -1,0 +1,152 @@
+/* Altiplano ★ Premium: entras por las letras, el paisaje cambia con cada destino y armas tu viaje en vidrio. */
+
+.cabecera--flota { position: fixed; left: 0; right: 0; background: transparent; border-bottom: 0; backdrop-filter: none; transition: background .5s var(--curva), color .5s; }
+.cabecera--flota.con-fondo { background: rgb(243 237 226 / .9); backdrop-filter: blur(12px); border-bottom: 1px solid rgb(27 29 26 / .08); }
+
+/* ---------- 1. La puerta: las letras crecen hasta que entras al paisaje ---------- */
+.puerta { position: relative; height: 300vh; }
+.puerta__fijo { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.puerta__foto {
+  position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; scale: var(--foto-escala, 1.12);
+  animation: deriva 24s ease-in-out infinite alternate;
+}
+@keyframes deriva { from { translate: -1.5% 0; } to { translate: 1.5% -1%; } }
+.puerta__letras { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: var(--origen-x, 50%) var(--origen-y, 50%); will-change: transform; }
+.puerta__papel { fill: var(--crema); }
+.puerta__palabra { font: 400 300px var(--titulo); letter-spacing: -6px; }
+.puerta__fuera { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 100px clamp(18px, 5vw, 60px) 34px; pointer-events: none; }
+.puerta__fuera .sobre { text-align: center; color: var(--tinta); letter-spacing: .45em; }
+.puerta__abajo { grid-row: 3; display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: end; gap: 24px; pointer-events: auto; }
+.puerta__abajo h1 { font-size: clamp(2rem, 4.2vw, 3.6rem); max-width: 620px; }
+.puerta__abajo h1 em { font-style: normal; color: var(--jade); }
+.puerta__abajo p { color: var(--tinta-suave); max-width: 380px; }
+.puerta__baja { display: grid; justify-items: center; font-weight: 700; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
+.puerta__baja span { font-size: 1.4rem; animation: baja 1.8s ease-in-out infinite; }
+@keyframes baja { 50% { translate: 0 6px; } }
+.puerta__dentro {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; color: var(--crema);
+  padding: 20px; opacity: 0; visibility: hidden; transition: opacity .6s var(--curva), visibility 0s .6s;
+  background: radial-gradient(ellipse at center, rgb(27 29 26 / .35), transparent 70%);
+}
+.puerta__dentro.visible { opacity: 1; visibility: visible; transition: opacity .6s var(--curva), visibility 0s; }
+.puerta__dentro .sobre { color: var(--maiz); }
+.puerta__frase { font: 400 clamp(2.6rem, 7vw, 6rem)/1 var(--titulo); text-shadow: 0 6px 40px rgb(0 0 0 / .35); margin-bottom: 14px; }
+
+/* ---------- 2. Carrusel de destinos ---------- */
+.carrusel {
+  position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: 1fr auto;
+  gap: 24px 40px; align-items: end; padding: 110px clamp(18px, 5vw, 60px) 40px; color: var(--crema); overflow: clip; isolation: isolate;
+}
+.carrusel__fondos { position: absolute; inset: 0; z-index: -1; background: var(--tinta); }
+.carrusel__fondos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(15 16 14 / .78), rgb(15 16 14 / .15) 65%), linear-gradient(0deg, rgb(15 16 14 / .6), transparent 40%); }
+.carrusel__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.32; transition: opacity 1.2s var(--curva), scale 8s linear; }
+.carrusel__fondo.activo { opacity: 1; scale: 1.2; }
+.carrusel__texto { align-self: center; max-width: 520px; transition: opacity .45s var(--curva), translate .45s var(--curva); }
+.carrusel__texto.cambiando { opacity: 0; translate: 0 14px; }
+.carrusel__region { font: 700 .78rem var(--texto); letter-spacing: .25em; text-transform: uppercase; color: var(--maiz); margin-bottom: 12px; }
+.carrusel__nombre { font-size: clamp(2.8rem, 6.5vw, 5.6rem); line-height: .95; margin-bottom: 18px; text-transform: uppercase; }
+.carrusel__desc { font-size: 1.05rem; opacity: .9; margin-bottom: 24px; }
+.carrusel__tarjetas { position: relative; align-self: center; height: clamp(240px, 34vw, 380px); list-style: none; margin: 0; padding: 0; }
+.carrusel__tarjetas li {
+  position: absolute; top: 0; left: 0; height: 100%; width: clamp(160px, 15vw, 230px);
+  translate: calc(var(--pos, 0) * (100% + 18px) - 100% - 18px) 0; opacity: var(--opacidad, 1); scale: var(--escala, 1);
+  transition: translate .9s var(--curva), opacity .7s var(--curva), scale .9s var(--curva);
+}
+.postal {
+  all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; height: 100%; border-radius: 18px; overflow: hidden; cursor: pointer;
+  box-shadow: 0 20px 50px rgb(0 0 0 / .4); outline-offset: 4px; -webkit-tap-highlight-color: transparent;
+}
+.postal:focus-visible { outline: 3px solid var(--maiz); }
+.postal:active { scale: .97; }
+.postal img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--curva); }
+.postal:hover img { scale: 1.06; }
+.postal span { position: absolute; left: 0; right: 0; bottom: 0; display: grid; padding: 40px 14px 14px; background: linear-gradient(0deg, rgb(0 0 0 / .75), transparent); font: 400 1.05rem/1.1 var(--titulo); text-transform: uppercase; }
+.postal small { font: 700 .66rem var(--texto); letter-spacing: .14em; color: var(--maiz); margin-bottom: 4px; }
+.carrusel__controles { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+.redondo {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid currentColor; background: transparent;
+  color: inherit; font-size: 1.2rem; cursor: pointer; transition: background .3s, scale .12s; -webkit-tap-highlight-color: transparent;
+}
+.redondo:hover { background: rgb(255 255 255 / .12); }
+.redondo:active { scale: .92; }
+.carrusel__barra { flex: 1; height: 3px; border-radius: 3px; background: rgb(243 237 226 / .25); overflow: hidden; margin: 0 10px; }
+.carrusel__barra span { display: block; height: 100%; width: 100%; background: var(--maiz); transform-origin: left; scale: var(--avance, 0) 1; }
+.carrusel__numero { font: 400 2.4rem var(--titulo); min-width: 2.2ch; text-align: right; }
+
+/* ---------- 3. Tours en vidrio ---------- */
+.tours { position: relative; padding: clamp(80px, 10vw, 120px) 0 60px; color: var(--crema); overflow: clip; isolation: isolate; background: var(--tinta); }
+.tours__fondo { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; z-index: -1; filter: blur(26px) brightness(.55) saturate(1.2); transition: opacity .8s; }
+.tours .sobre { color: var(--maiz); }
+.tours h2 { font-size: clamp(2.2rem, 5vw, 4rem); text-align: center; }
+.tours .envoltura { text-align: center; }
+.tours__guia { opacity: .8; margin-top: 10px; }
+.vitrina { position: relative; margin-top: 30px; perspective: 1400px; }
+.vitrina__cartas { position: relative; height: 560px; list-style: none; margin: 0; padding: 0; transform-style: preserve-3d; }
+.carta {
+  position: absolute; top: 0; left: 50%; width: min(400px, 78vw); height: 100%; margin-left: calc(min(400px, 78vw) / -2);
+  display: grid; grid-template-rows: 46% 1fr; border-radius: 28px; overflow: hidden; cursor: pointer;
+  background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .28); backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 30px 80px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .35);
+  transform: translateX(calc(var(--d, 0) * 74%)) translateZ(calc(var(--ad, 0) * -240px)) rotateY(calc(var(--d, 0) * -26deg));
+  opacity: var(--o, 1); z-index: var(--z, 1); transition: transform .9s var(--curva), opacity .7s var(--curva);
+}
+.carta[data-centro="true"] { cursor: default; }
+.carta:not([data-centro="true"]) .carta__cuerpo { opacity: .25; transition: opacity .6s; }
+.carta:not([data-centro="true"]) img { filter: brightness(.75); }
+.carta img { width: 100%; height: 100%; object-fit: cover; }
+.carta__cuerpo { display: grid; align-content: start; gap: 8px; padding: 20px 22px; text-align: left; }
+.carta__cuerpo small { font: 700 .72rem var(--texto); letter-spacing: .18em; text-transform: uppercase; color: var(--maiz); }
+.carta__cuerpo h3 { font-size: 1.6rem; }
+.carta__cuerpo p { font-size: .92rem; opacity: .85; }
+.carta__pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.carta__pie b { font: 400 1.6rem var(--titulo); }
+.carta__pie b small { font: 500 .75rem var(--texto); letter-spacing: 0; color: var(--crema); opacity: .75; text-transform: none; }
+.agregar {
+  min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--crema); background: transparent; color: var(--crema);
+  font: 700 .85rem var(--texto); cursor: pointer; transition: background .3s, color .3s, scale .12s;
+}
+.agregar:active { scale: .95; }
+.agregar[aria-pressed="true"] { background: var(--maiz); border-color: var(--maiz); color: var(--tinta); }
+.vitrina__controles { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
+.vitrina__puntos { display: flex; gap: 8px; }
+.vitrina__puntos i { width: 8px; height: 8px; border-radius: 4px; background: rgb(243 237 226 / .35); transition: width .4s var(--curva), background .4s; }
+.vitrina__puntos i.activo { width: 26px; background: var(--maiz); }
+
+/* ---------- 4. Tu mochila ---------- */
+.mochila { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
+.mochila li { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 8px; border-radius: 16px; background: #fbf8f2; border: 1px solid rgb(27 29 26 / .08); animation: entra .45s var(--curva); }
+.mochila img { width: 56px; height: 44px; object-fit: cover; border-radius: 10px; }
+.mochila li span { flex: 1; font-weight: 700; }
+.mochila li small { display: block; font-weight: 400; color: var(--tinta-suave); }
+.mochila button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; font-size: 1.1rem; cursor: pointer; color: var(--tinta-suave); }
+.mochila button:hover { background: rgb(27 29 26 / .06); }
+@keyframes entra { from { opacity: 0; translate: 0 8px; } }
+.mochila__vacia { margin-top: 18px; color: var(--tinta-suave); }
+.mochila:not(:empty) + .mochila__vacia { display: none; }
+.enlace { all: unset; color: var(--jade); font-weight: 700; text-decoration: underline; cursor: pointer; }
+.enlace:focus-visible { outline: 3px solid var(--maiz); }
+.mochila__total { margin-top: 18px; font-size: 1.05rem; }
+.mochila__precio { font: 400 1.6rem var(--titulo); }
+.mochila__total small { color: var(--tinta-suave); }
+.flotante__cuenta[hidden] { display: none; }
+.flotante__cuenta { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--maiz); color: var(--tinta); font-size: .8rem; }
+
+@media (max-width: 900px) {
+  .carrusel { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-items: start; padding-top: 96px; }
+  .carrusel__texto { align-self: start; }
+  .carrusel__tarjetas { height: 200px; }
+  .carrusel__tarjetas li { width: 140px; translate: calc((var(--pos, 0) - 1) * (100% + 12px)) 0; }
+  .puerta__abajo { grid-template-columns: 1fr; gap: 10px; }
+  .puerta__baja { justify-items: start; }
+}
+@media (max-width: 760px) {
+    .vitrina__cartas { height: 520px; }
+  .carta { transform: translateX(calc(var(--d, 0) * 92%)) translateZ(calc(var(--ad, 0) * -160px)) rotateY(calc(var(--d, 0) * -18deg)); }
+  .carrusel__numero { font-size: 1.8rem; }
+  .puerta__palabra { letter-spacing: -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .puerta { height: auto; }
+  .puerta__fijo { position: relative; }
+  .puerta__foto { animation: none; }
+}

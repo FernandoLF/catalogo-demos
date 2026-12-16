@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brío | Gimnasio en Ciudad de Guatemala · Demo KaFeIA</title>
+  <meta name="description" content="Brío, demostración de KaFeIA: un gimnasio que te muestra a tu yo del futuro. Elige qué quieres sentir y mira tus 12 semanas, con tu plan y tu precio al final." />
+  <meta name="theme-color" content="#14161a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="Brío · Demo KaFeIA" />
+  <meta property="og:description" content="Elige qué quieres sentir y mira tu silueta cambiar semana a semana. Un gimnasio que te muestra a tu yo del futuro." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/gimnasio/" />
+  <meta property="og:image" content="https://catalogo-demos.pages.dev/gimnasio/img/compartir.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/gimnasio/" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="img/portada.webp" as="image" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/gimnasio.css?v=953564a235" />
+  <script type="module" src="js/gimnasio.js?v=4d53213ea5"></script>
+</head>
+<body class="gimnasio" data-meta="fuerza">
+  <!-- Entrada: tu corazón hoy -->
+  <div class="entrada" id="entrada">
+    <div class="entrada__centro">
+      <p class="entrada__marca">BRÍO</p>
+      <div class="corazon" aria-hidden="true"><span class="corazon__onda"></span><span class="corazon__onda corazon__onda--2"></span><span class="corazon__nucleo">♥</span></div>
+      <p class="entrada__guia"><span data-en="This is how your heart beats today.">Así late tu corazón hoy.</span><br /><span data-en="See how it beats in 12 weeks.">Mira cómo late en 12 semanas.</span></p>
+      <div class="entrada__botones">
+        <button class="boton boton--brasa" type="button" data-entrar="sonido" data-en="Enter with sound">Entrar con sonido</button>
+        <button class="boton boton--borde" type="button" data-entrar="silencio" data-en="In silence">En silencio</button>
+      </div>
+      <p class="entrada__nota" data-en="Heartbeat and breathing in 3D · Best with headphones">Latido y respiración en 3D · Mejor con audífonos</p>
+    </div>
+  </div>
+
+  <canvas class="polvo" aria-hidden="true"></canvas>
+
+  <div class="arriba">
+    <button class="idioma" type="button" aria-label="Read in English" data-en="ES" data-en-aria-label="Ver en español">EN</button>
+    <button class="pulso" type="button" aria-pressed="false" aria-label="Activar sonido">
+      <span class="pulso__corazon" aria-hidden="true">♥</span>
+      <span class="pulso__ppm"><b>64</b> ppm</span>
+    </button>
+  </div>
+  <a class="gratis" href="#plan" data-en="First week free">Primera semana gratis</a>
+
+  <main id="contenido">
+    <!-- 1. ¿Qué quieres sentir? -->
+    <section class="portada" id="inicio" aria-labelledby="portada-titulo">
+      <img class="portada__foto" src="img/portada.webp" width="1920" height="1080" alt="" />
+      <div class="portada__contenido">
+        <p class="sobre" data-en="Gym · Zona 10, Guatemala City">Gimnasio · Zona 10, Ciudad de Guatemala</p>
+        <h1 id="portada-titulo"><span class="marca">BRÍO</span> <span data-en="What do you want to">¿Qué quieres</span> <em data-en="feel">sentir</em><span data-en="?">?</span></h1>
+        <p class="portada__lema" data-en="We don't sell machines. We show you how you'll feel in 12 weeks.">No vendemos máquinas. Te mostramos cómo te vas a sentir en 12 semanas.</p>
+        <div class="metas" role="group" aria-label="Elige tu meta" data-en-aria-label="Pick your goal">
+          <button class="meta" type="button" data-meta="fuerza" aria-pressed="true"><span class="meta__icono" aria-hidden="true">💪</span><b data-en="Strength">Fuerza</b><small data-en="Carry the groceries without a second thought">Cargar las bolsas del súper sin pensarlo</small></button>
+          <button class="meta" type="button" data-meta="energia" aria-pressed="false"><span class="meta__icono" aria-hidden="true">⚡</span><b data-en="Energy">Energía</b><small data-en="Reach Friday still wanting more">Llegar al viernes con ganas</small></button>
+          <button class="meta" type="button" data-meta="peso" aria-pressed="false"><span class="meta__icono" aria-hidden="true">🔥</span><b data-en="Lose weight">Bajar de peso</b><small data-en="Your clothes fit differently">Que tu ropa te quede distinto</small></button>
+          <button class="meta" type="button" data-meta="flexibilidad" aria-pressed="false"><span class="meta__icono" aria-hidden="true">🧘</span><b data-en="Flexibility">Flexibilidad</b><small data-en="Bend down and nothing hurts">Agacharte sin que nada duela</small></button>
+        </div>
+        <a class="boton boton--brasa portada__ir" href="#semanas"><span data-en="See my 12 weeks">Ver mis 12 semanas</span> <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <!-- 2. Tus 12 semanas: la silueta se forma con el scroll -->
+    <section class="semanas" id="semanas" aria-labelledby="semanas-titulo">
+      <div class="semanas__fijo">
+        <div class="semanas__fondos" aria-hidden="true">
+          <img class="semanas__fondo es-visible" src="img/semanas/semana-1.webp" width="1600" height="1067" alt="" loading="lazy" />
+          <img class="semanas__fondo" src="img/semanas/semana-2.webp" width="1600" height="1067" alt="" loading="lazy" />
+          <img class="semanas__fondo" src="img/semanas/semana-3.webp" width="1600" height="1067" alt="" loading="lazy" />
+        </div>
+        <canvas class="silueta" aria-hidden="true"></canvas>
+        <div class="semanas__cuenta">
+          <h2 id="semanas-titulo" class="sobre" data-en="Your future self">Tu yo del futuro</h2>
+          <p class="semanas__numero"><small data-en="Week">Semana</small> <b class="semanas__n">1</b></p>
+          <p class="semanas__frase" aria-live="polite">Aprendes la técnica, sin prisa.</p>
+        </div>
+        <ul class="anillos">
+          <li class="anillo anillo--fuerza"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" pathLength="100" /><circle class="anillo__lleno" cx="22" cy="22" r="19" pathLength="100" /></svg><span><span data-en="Strength">Fuerza</span> <b>0%</b></span></li>
+          <li class="anillo anillo--energia"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" pathLength="100" /><circle class="anillo__lleno" cx="22" cy="22" r="19" pathLength="100" /></svg><span><span data-en="Energy">Energía</span> <b>0%</b></span></li>
+          <li class="anillo anillo--constancia"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" pathLength="100" /><circle class="anillo__lleno" cx="22" cy="22" r="19" pathLength="100" /></svg><span><span data-en="Consistency">Constancia</span> <b>0%</b></span></li>
+        </ul>
+        <p class="semanas__nota" data-en="Illustrative: every body goes at its own pace. What doesn't change is that you come back.">Ilustrativo: cada cuerpo va a su ritmo. Lo que no cambia es que vuelvas.</p>
+      </div>
+    </section>
+
+    <!-- 3. Clases y coaches -->
+    <section class="clases" id="clases" aria-labelledby="clases-titulo">
+      <p class="sobre" data-en="Classes">Clases</p>
+      <h2 id="clases-titulo" data-en="What gets you there">Lo que te lleva ahí</h2>
+      <ul class="tarjetas">
+        <li class="clase" data-clase="fuerza">
+          <img class="foto" src="img/clases/fuerza.webp" width="900" height="675" alt="Mujer levantando una barra con confianza en el gimnasio" data-en-alt="Woman confidently lifting a barbell at the gym" loading="lazy" />
+          <span class="clase__tuya" data-en="For your goal">Para tu meta</span>
+          <h3 data-en="Strength">Fuerza</h3><p data-en="Barbell, dumbbells and technique. Groups of 8, with your load logged.">Barra, mancuernas y técnica. Grupos de 8, con tu carga anotada.</p><p class="clase__dato" data-en="Mon · Wed · Fri · 6:00 and 19:00 · Coach Andrea">Lun · Mié · Vie · 6:00 y 19:00 · Coach Andrea</p>
+        </li>
+        <li class="clase" data-clase="funcional">
+          <img class="foto" src="img/clases/funcional.webp" width="900" height="675" alt="Grupo entrenando con pesas rusas" data-en-alt="Group training with kettlebells" loading="lazy" />
+          <span class="clase__tuya" data-en="For your goal">Para tu meta</span>
+          <h3 data-en="Functional">Funcional</h3><p data-en="45-minute circuits that leave you with energy for the whole day.">Circuitos de 45 minutos que te dejan con energía para todo el día.</p><p class="clase__dato" data-en="Mon to Fri · 6:00, 12:00 and 19:00 · Coach Andrea">Lun a Vie · 6:00, 12:00 y 19:00 · Coach Andrea</p>
+        </li>
+        <li class="clase" data-clase="boxeo">
+          <img class="foto" src="img/clases/boxeo.webp" width="900" height="675" alt="Hombre golpeando un saco de boxeo" data-en-alt="Man hitting a punching bag" loading="lazy" />
+          <span class="clase__tuya" data-en="For your goal">Para tu meta</span>
+          <h3 data-en="Boxing">Boxeo</h3><p data-en="Cardio that doesn't feel like cardio. Let go of the day's stress.">Cardio que no se siente como cardio. Sacas el estrés del día.</p><p class="clase__dato" data-en="Tue · Thu · 19:00 and Sat · 9:00 · Coach Marvin">Mar · Jue · 19:00 y Sáb · 9:00 · Coach Marvin</p>
+        </li>
+        <li class="clase" data-clase="yoga">
+          <img class="foto" src="img/clases/yoga.webp" width="900" height="675" alt="Clase de yoga al amanecer con ventanales" data-en-alt="Sunrise yoga class with large windows" loading="lazy" />
+          <span class="clase__tuya" data-en="For your goal">Para tu meta</span>
+          <h3 data-en="Yoga and mobility">Yoga y movilidad</h3><p data-en="Breathing, a free back and a body that moves without pain.">Respiración, espalda libre y un cuerpo que se mueve sin dolor.</p><p class="clase__dato" data-en="Mon · Wed · Fri · 6:00 and Sat · Sun · 8:00 · Coach Lucía">Lun · Mié · Vie · 6:00 y Sáb · Dom · 8:00 · Coach Lucía</p>
+        </li>
+      </ul>
+
+      <h2 class="coaches__titulo" data-en="Who's with you">Quién te acompaña</h2>
+      <ul class="coaches">
+        <li class="coach"><img class="foto" src="img/coaches/coach-1.webp" width="600" height="800" alt="Andrea, coach de fuerza, sonriendo con los brazos cruzados" data-en-alt="Andrea, strength coach, smiling with her arms crossed" loading="lazy" /><h3>Andrea</h3><p data-en="Strength and functional">Fuerza y funcional</p><q data-en="Nobody starts strong. You start, and you become strong.">Nadie empieza fuerte. Empiezas, y te vuelves fuerte.</q></li>
+        <li class="coach"><img class="foto" src="img/coaches/coach-2.webp" width="600" height="800" alt="Marvin, coach de boxeo, sonriendo" data-en-alt="Marvin, boxing coach, smiling" loading="lazy" /><h3>Marvin</h3><p data-en="Boxing and cardio">Boxeo y cardio</p><q data-en="Here your only rival is yesterday's you.">Aquí el único rival es tu yo de ayer.</q></li>
+        <li class="coach"><img class="foto" src="img/coaches/coach-3.webp" width="600" height="800" alt="Lucía, instructora de yoga, sonriendo en el estudio" data-en-alt="Lucía, yoga instructor, smiling in the studio" loading="lazy" /><h3>Lucía</h3><p data-en="Yoga and mobility">Yoga y movilidad</p><q data-en="Breathe. Your body knows the way.">Respira. Tu cuerpo sabe el camino.</q></li>
+      </ul>
+    </section>
+
+    <!-- 4. Recorre Brío en 3D -->
+    <section class="recorre" id="recorre" aria-labelledby="recorre-titulo">
+      <p class="sobre" data-en="Walk around Brío">Recorre Brío</p>
+      <h2 id="recorre-titulo" data-en="This is your place">Así es tu lugar</h2>
+      <div class="recorre__cuerpo">
+        <div class="recorre__escena">
+          <canvas class="recorre__lienzo" aria-hidden="true"></canvas>
+          <p class="recorre__guia" data-en="Drag to turn · Tap an area">Arrastra para girar · Toca una zona</p>
+        </div>
+        <div class="recorre__info">
+          <div class="zonas" role="group" aria-label="Zonas del gimnasio" data-en-aria-label="Gym areas">
+            <button class="zona" type="button" data-zona="fuerza" aria-pressed="true" data-en="Strength">Fuerza</button>
+            <button class="zona" type="button" data-zona="funcional" aria-pressed="false" data-en="Functional">Funcional</button>
+            <button class="zona" type="button" data-zona="boxeo" aria-pressed="false" data-en="Boxing">Boxeo</button>
+            <button class="zona" type="button" data-zona="yoga" aria-pressed="false" data-en="Yoga">Yoga</button>
+          </div>
+          <article class="zona-ficha" aria-live="polite">
+            <span class="zona-ficha__tuya" data-en="Your goal's area">La zona de tu meta</span>
+            <h3 class="zona-ficha__nombre">Zona de fuerza</h3>
+            <p class="zona-ficha__texto">Tres racks, barras olímpicas y una plataforma para tus levantamientos. Tu carga queda anotada.</p>
+            <p class="zona-ficha__dato">Lun · Mié · Vie · 6:00 y 19:00 · Coach Andrea</p>
+          </article>
+          <p class="recorre__donde" data-en="Zona 10, Guatemala City · Free parking for members">Zona 10, Ciudad de Guatemala · Parqueo gratis para socios</p>
+          <a class="boton boton--borde recorre__llegar" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zona+10+Ciudad+de+Guatemala" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> <span data-en="Get directions">Cómo llegar</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tu plan -->
+    <section class="plan" id="plan" aria-labelledby="plan-titulo">
+      <p class="sobre" data-en="Your plan">Tu plan</p>
+      <h2 id="plan-titulo" data-en="When can you come?">¿Cuándo puedes venir?</h2>
+      <div class="plan__cuerpo">
+        <div class="plan__elegir">
+          <p class="plan__pregunta" id="dias-titulo" data-en="Your days">Tus días</p>
+          <div class="dias" role="group" aria-labelledby="dias-titulo">
+            <button class="dia" type="button" data-dia="1" aria-pressed="true" aria-label="Lunes" data-en="M" data-en-aria-label="Monday">L</button>
+            <button class="dia" type="button" data-dia="2" aria-pressed="false" aria-label="Martes" data-en="T" data-en-aria-label="Tuesday">M</button>
+            <button class="dia" type="button" data-dia="3" aria-pressed="true" aria-label="Miércoles" data-en="W" data-en-aria-label="Wednesday">M</button>
+            <button class="dia" type="button" data-dia="4" aria-pressed="false" aria-label="Jueves" data-en="T" data-en-aria-label="Thursday">J</button>
+            <button class="dia" type="button" data-dia="5" aria-pressed="true" aria-label="Viernes" data-en="F" data-en-aria-label="Friday">V</button>
+            <button class="dia" type="button" data-dia="6" aria-pressed="false" aria-label="Sábado" data-en="S" data-en-aria-label="Saturday">S</button>
+            <button class="dia" type="button" data-dia="0" aria-pressed="false" aria-label="Domingo" data-en="S" data-en-aria-label="Sunday">D</button>
+          </div>
+          <p class="plan__pregunta" id="hora-titulo" data-en="Your time">Tu horario</p>
+          <div class="horas" role="group" aria-labelledby="hora-titulo">
+            <button class="hora" type="button" data-hora="manana" aria-pressed="true" data-en="Morning">Mañana</button>
+            <button class="hora" type="button" data-hora="mediodia" aria-pressed="false" data-en="Midday">Mediodía</button>
+            <button class="hora" type="button" data-hora="noche" aria-pressed="false" data-en="Evening">Noche</button>
+          </div>
+        </div>
+        <article class="ficha" aria-live="polite">
+          <p class="ficha__meta"><span data-en="Plan:">Plan</span> <b class="ficha__nombre">Fuerza</b></p>
+          <ul class="ficha__semana"></ul>
+          <p class="ficha__precio"><b>Q350</b> <span data-en="a month">al mes</span> · <span class="ficha__veces">3 veces por semana</span></p>
+          <p class="ficha__gratis" data-en="Your first week is free. If you don't like it, you pay nothing.">La primera semana es gratis. Si no te gusta, no pagas nada.</p>
+          <button class="boton boton--brasa ficha__empezar" type="button">Empezar el lunes</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p data-en="Brío is an imaginary gym: a demo of what we do.">Brío es un gimnasio imaginario: una demostración de lo que hacemos.</p>
+    <p><span data-en="Designed and built by">Diseñado y programado por</span> <a href="https://fernandolf.github.io/kafeia/" target="_blank" rel="noopener">KaFeIA</a> · <a href="../index.html" data-en="See more demos">Ver más demos</a></p>
+  </footer>
+
+  <!-- Inscripción -->
+  <dialog class="inscripcion" id="inscripcion" aria-labelledby="inscripcion-titulo">
+    <form class="inscripcion__form" id="form-inscripcion" data-demo novalidate>
+      <h2 id="inscripcion-titulo" data-en="Your first week, free">Tu primera semana, gratis</h2>
+      <p class="inscripcion__resumen"></p>
+      <div class="campo">
+        <label for="i-nombre" data-en="Your name">Tu nombre</label>
+        <input id="i-nombre" name="nombre" type="text" required autocomplete="name" aria-describedby="e-nombre" />
+        <p class="campo__aviso" id="e-nombre" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="i-whatsapp" data-en="Your WhatsApp">Tu WhatsApp</label>
+        <input id="i-whatsapp" name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9 +\-]{8,15}" aria-describedby="e-whatsapp" />
+        <p class="campo__aviso" id="e-whatsapp" aria-live="polite"></p>
+      </div>
+      <div class="inscripcion__botones">
+        <button class="boton boton--brasa inscripcion__enviar" type="submit"><span class="inscripcion__texto">Apartar mi lugar</span></button>
+        <button class="boton boton--texto" type="button" data-cerrar data-en="Not now">Ahora no</button>
+      </div>
+    </form>
+    <div class="listo" hidden>
+      <p class="listo__icono" aria-hidden="true">♥</p>
+      <h2 class="listo__titulo">¡Nos vemos el lunes!</h2>
+      <dl class="listo__resumen"></dl>
+      <p class="listo__nota" data-en="This is a demo: on the real site, the coach messages you on WhatsApp to welcome you.">Esto es una demostración: en el sitio real, el coach te escribe por WhatsApp para darte la bienvenida.</p>
+      <button class="boton boton--brasa" type="button" data-cerrar data-en="Done">Listo</button>
+    </div>
+  </dialog>
+</body>
+</html>
