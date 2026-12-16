@@ -20,6 +20,8 @@ a.demo:hover { transform: translateY(-6px); border-color: #22d3ee; }
 .demo--spa { background: radial-gradient(circle at 50% 36%, #fff8ef 0 8%, rgba(255, 248, 239, 0) 16%), linear-gradient(170deg, transparent 0 58%, #9c86c2 58% 66%, transparent 66%), linear-gradient(180deg, #b59ad6, #f6d3e3 62%, #c9b0e4); }
 .demo--altiplano { background: radial-gradient(circle at 80% 22%, #e0a526 0 6%, transparent 6.5%), linear-gradient(172deg, transparent 0 36%, #11735f 36% 48%, #1b1d1a 48%), linear-gradient(180deg, #f3ede2, #e9e0cf); color: #f3ede2; }
 .demo--altiplano small { color: #d9d2c4; }
+.demo--cafe { background: radial-gradient(circle at 78% 26%, #b53d2a 0 5%, transparent 5.5%), linear-gradient(168deg, transparent 0 38%, #6f9178 38% 48%, #2e5b45 48% 60%, #23150e 60%), linear-gradient(180deg, #f3d9c0, #f6efe4); color: #f6efe4; }
+.demo--cafe small { color: #e2d6c5; }
 .demo--gimnasio { background: radial-gradient(circle at 50% 42%, #ff5a36 0 9%, rgba(255, 90, 54, 0) 24%), linear-gradient(0deg, transparent 0 48%, rgba(244, 241, 234, .5) 48% 49%, transparent 49%), linear-gradient(180deg, #2a1a16, #14161a 70%); color: #f4f1ea; }
 .demo--pronto { opacity: 0.55; border-style: dashed; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -43,7 +45,10 @@ a.demo:hover { transform: translateY(-6px); border-color: #22d3ee; }
 .nivel { display: none; grid-template-columns: 1.3fr 1fr; gap: clamp(18px, 4vw, 40px); align-items: center; }
 .nivel img { width: 100%; height: auto; border-radius: 18px; border: 1px solid rgba(159, 176, 211, 0.2); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
 .niveles:has(#nv-landing:checked) .nivel--landing, .niveles:has(#nv-sitio:checked) .nivel--sitio, .niveles:has(#nv-premium:checked) .nivel--premium { display: grid; animation: nivel-entra 0.6s cubic-bezier(.22, .61, .36, 1); }
-.niveles:has(#ng-gimnasio:checked) .nivel--viajes, .niveles:has(#ng-viajes:checked) .nivel--gimnasio { display: none; }
+.niveles:has(#ng-gimnasio:checked) :is(.nivel--viajes, .nivel--cafe), .niveles:has(#ng-viajes:checked) :is(.nivel--gimnasio, .nivel--cafe), .niveles:has(#ng-cafe:checked) :is(.nivel--gimnasio, .nivel--viajes) { display: none; }
+/* La tienda tiene otro precio y otro nombre en el selector de nivel */
+.niveles .solo-tienda, .niveles:has(#ng-cafe:checked) .solo-web { display: none; }
+.niveles:has(#ng-cafe:checked) .solo-tienda { display: inline; }
 @keyframes nivel-entra { from { opacity: 0; translate: 0 10px; } }
 .nivel h3 { margin: 0 0 12px; font-size: 1.6rem; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .nivel h3 small { font-size: 0.9rem; font-weight: 400; color: #22d3ee; }

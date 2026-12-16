@@ -5,7 +5,7 @@
 // El pez grande del inicio mira hacia el mouse y, si tocas la pecera, sopla burbujas.
 // Si un modelo no carga, ese pez se hace con código y la página sigue igual.
 
-import * as THREE from "../../vendor/three.module.min.js";
+import * as THREE from "../../vendor/three.module.min.js?v=08fd7545d1";
 
 const L = 1.6; // medio largo del pez (cabeza en +X)
 const H = 0.74; // medio alto

@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   } catch { /* sin partículas */ }
   try {
-    const { iniciarLago } = await import("./lago.js?v=f51714d9ec");
+    const { iniciarLago } = await import("./lago.js?v=ab0e44d2ea");
     const lienzo = document.getElementById("lago");
     const zona = document.querySelector(".portada");
     if (lienzo && zona) {

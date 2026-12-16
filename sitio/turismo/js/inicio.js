@@ -135,7 +135,7 @@ async function cargarCamino(camino, paradas) {
   const ahorro = navigator.connection && navigator.connection.saveData;
   if (!canvas || ahorro || !soportaWebGL()) return;
   try {
-    const { iniciarCamino } = await import("./camino.js?v=f07ec1b0f5");
+    const { iniciarCamino } = await import("./camino.js?v=a9b40a6334");
     const escena = await iniciarCamino(canvas, { paradas, sinMovimiento, fin: FIN });
     camino.fijar = escena.fijar;
     document.querySelector(".viaje")?.classList.add("viaje--3d");

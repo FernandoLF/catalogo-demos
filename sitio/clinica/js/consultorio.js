@@ -3,7 +3,7 @@
 // La muela está hecha con código (así la caries se puede borrar poco a poco); los doctorcitos son recortes de imágenes
 // que entran por turnos: la asistente con el espejo, el doctor con el taladro y la doctora con el cepillo.
 
-import * as THREE from "../../vendor/three.module.min.js";
+import * as THREE from "../../vendor/three.module.min.js?v=08fd7545d1";
 
 const CARIES = new THREE.Vector3(-0.32, 0.45, 0.72); // al frente, del lado de los doctorcitos // dónde está la caries, en coordenadas de la muela
 
