@@ -44,4 +44,14 @@ Las partículas (sección 3) van sobre **fondo blanco liso**: yo las recorto. Qu
 | 14 | `fondo-frutos.png` | `Abstract dreamy citrus orchard completely out of focus, warm peach, orange and pink bokeh, soft light, no text` |
 | 15 | `fondo-eucalipto.png` | `Abstract dreamy eucalyptus grove in steam, soft mint green and silver tones, misty, out of focus, no text` |
 
+## 5. «Un día en el retiro» — formato 4:3 (van en la postal; hoy son provisionales)
+
+Reemplazan `sitio/spa/img/dia/`. Mismo estilo de ensueño lavanda que los rituales.
+
+| # | Archivo | Prompt |
+|---|---|---|
+| 16 | `desayuno.png` | `Dreamy morning photo of a wooden table by Lake Atitlan at sunrise, tropical fruit bowl, homemade bread, a steaming cup of Guatemalan coffee, volcanoes in lilac mist behind, soft lavender and peach light, no people, no text` |
+| 17 | `lancha.png` | `Dreamy sunset photo of a small wooden boat on calm Lake Atitlan, volcanoes behind, lilac and golden sky reflected on the water, serene, soft pastel tones, no people, no text` |
+| 18 | `fogata.png` | `Dreamy night photo of a small campfire on the shore of Lake Atitlan, two mugs of hot chocolate and cozy blankets, starry violet sky, warm firelight glow on the dock, no people, no text` |
+
 La imagen para compartir en redes la saco yo de la portada.
