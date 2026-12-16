@@ -1,0 +1,478 @@
+/* Casa Bruma · demo de KaFeIA
+   Un spa que se vive: respiras al entrar, tocas el lago y eliges un aroma que cambia la luz, lo que flota y lo que suena.
+   Todo lento y suave: nada aparece de golpe. */
+
+:root {
+  --lila-50: #faf6fd;
+  --lila-100: #f1e8f9;
+  --lila-200: #dfcdf0;
+  --lila-300: #c9b0e4;
+  --lila-400: #b59ad6;
+  --lila-600: #8a68b8;
+  --uva: #46315f;
+  --uva-suave: #6d5788;
+  --rosa: #f6d3e3;
+  --crema: #fff9f1;
+  --oro: #f3c27a;
+  --acento: #8a68b8;
+  --acento-suave: rgba(138, 104, 184, .16);
+  --letra-titulo: "Cormorant Garamond", Georgia, serif;
+  --letra: "Jost", "Segoe UI", system-ui, sans-serif;
+  --letra-mano: "Dancing Script", "Segoe Script", cursive;
+  --curva: cubic-bezier(.22, .61, .36, 1);
+}
+body[data-aroma="bosque"] { --acento: #3f7a5a; --acento-suave: rgba(63, 122, 90, .16); }
+body[data-aroma="frutos"] { --acento: #d06a33; --acento-suave: rgba(208, 106, 51, .16); }
+body[data-aroma="eucalipto"] { --acento: #3f8a80; --acento-suave: rgba(63, 138, 128, .16); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--letra); font-weight: 400; font-size: 17px; line-height: 1.65;
+  color: var(--uva); background: var(--lila-200);
+  -webkit-font-smoothing: antialiased;
+}
+body.spa--respirando { overflow: hidden; }
+h1, h2, h3 { font-family: var(--letra-titulo); font-weight: 600; line-height: 1.1; margin: 0 0 .4em; letter-spacing: .01em; }
+h2 { font-size: clamp(2.3rem, 5vw, 3.4rem); }
+p { margin: 0 0 1em; }
+a { color: var(--acento); transition: color 1.2s var(--curva); }
+img { max-width: 100%; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--uva); outline-offset: 3px; }
+
+.boton {
+  font: 500 1rem var(--letra); letter-spacing: .04em; cursor: pointer;
+  padding: 14px 28px; border-radius: 999px; border: 1px solid transparent;
+  transition: background .6s var(--curva), color .6s var(--curva), box-shadow .6s var(--curva), translate .6s var(--curva);
+}
+.boton:hover { translate: 0 -2px; }
+.boton--luz { background: var(--crema); color: var(--uva); box-shadow: 0 10px 40px rgba(255, 230, 200, .45); }
+.boton--luz:hover { box-shadow: 0 14px 50px rgba(255, 230, 200, .7); }
+/* Cada toque se siente: lo que se presiona se hunde un poquito (también en el teléfono, donde no hay hover) */
+.boton, .frasco, .piedra-ritual, .sonido, .reservar, .hoja, .portada__bajar, .loto__cerrar { -webkit-tap-highlight-color: transparent; }
+.boton:active, .sonido:active, .reservar:active, .portada__bajar:active, .loto__cerrar:active { scale: .95; transition: scale .08s; }
+.frasco:active .frasco__vidrio, .piedrita:active .piedrita__piedra { scale: .92; transition: scale .08s; }
+.piedra-ritual:active, .hoja:active { scale: .95; transition: scale .08s, opacity .9s var(--curva); }
+.boton:disabled { cursor: progress; translate: none; }
+.boton--velo { background: rgba(255, 255, 255, .12); color: var(--crema); border-color: rgba(255, 255, 255, .45); backdrop-filter: blur(6px); }
+
+/* ---------- Entrada: respirar ---------- */
+.entrada {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; text-align: center; color: var(--crema);
+  background: radial-gradient(ellipse at 50% 45%, #b79bd8 0%, #8f72b6 45%, #5b4380 100%);
+  transition: opacity 2.4s var(--curva), visibility 2.4s;
+}
+.entrada__bruma {
+  position: absolute; top: -10%; bottom: -10%; width: 70%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255, 245, 252, .55), rgba(230, 210, 245, .25) 45%, transparent 70%);
+  filter: blur(30px); animation: bruma-vaiven 14s ease-in-out infinite;
+  transition: translate 2.6s var(--curva), opacity 2.6s var(--curva);
+}
+.entrada__bruma--izq { left: -20%; }
+.entrada__bruma--der { right: -20%; animation-delay: -7s; }
+.entrada__centro { position: relative; display: grid; justify-items: center; gap: 18px; padding: 24px; transition: opacity 1.4s var(--curva), scale 2.4s var(--curva); }
+.entrada__marca { font-family: var(--letra-titulo); font-size: 1.3rem; letter-spacing: .4em; text-transform: uppercase; opacity: .85; margin: 0; }
+.esfera { position: relative; width: min(52vw, 240px); aspect-ratio: 1; display: grid; place-items: center; margin: 10px 0; }
+.esfera__halo, .esfera__nucleo { position: absolute; border-radius: 50%; }
+.esfera__halo {
+  inset: -30%; background: radial-gradient(circle, rgba(255, 240, 250, .45), rgba(255, 240, 250, 0) 65%);
+  animation: respirar 10s ease-in-out infinite;
+}
+.esfera__nucleo {
+  inset: 18%;
+  background: radial-gradient(circle at 40% 35%, #fffaf6, #f3e3f7 40%, #cdb2ea 75%, rgba(205, 178, 234, .2));
+  box-shadow: 0 0 60px rgba(255, 240, 250, .7), inset 0 0 30px rgba(255, 255, 255, .6);
+  animation: respirar 10s ease-in-out infinite;
+}
+.entrada__guia { font-family: var(--letra-titulo); font-style: italic; font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0; min-height: 1.3em; transition: opacity .9s var(--curva); }
+.entrada__guia.cambiando { opacity: 0; }
+.entrada__botones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; opacity: 0; animation: aparecer 2s 1.5s var(--curva) forwards; }
+.entrada__nota { font-size: .85rem; opacity: 0; margin: 0; animation: aparecer 2s 2.2s var(--curva) forwards; }
+.entrada.abierta { opacity: 0; visibility: hidden; pointer-events: none; }
+.entrada.abierta .entrada__bruma--izq { translate: -60% 0; opacity: 0; }
+.entrada.abierta .entrada__bruma--der { translate: 60% 0; opacity: 0; }
+.entrada.abierta .entrada__centro { opacity: 0; scale: 1.15; }
+
+/* inhala 4 s (40%) · exhala 6 s */
+@keyframes respirar { 0% { scale: .72; } 40% { scale: 1; } 100% { scale: .72; } }
+@keyframes bruma-vaiven { 0%, 100% { translate: 0 0; } 50% { translate: 6% -3%; } }
+@keyframes aparecer { to { opacity: 1; } }
+
+/* ---------- Escenario fijo ---------- */
+.escenario { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.fondo-aroma {
+  position: absolute; inset: -4%; background-size: cover; background-position: center;
+  opacity: 0; transition: opacity 2.4s var(--curva); filter: saturate(.9);
+}
+.fondo-aroma::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(241, 232, 249, .3), rgba(223, 205, 240, .5)); }
+.fondo-aroma--bosque::after, .fondo-aroma--frutos::after, .fondo-aroma--eucalipto::after { background: linear-gradient(180deg, rgba(241, 232, 249, .12), rgba(223, 205, 240, .3)); }
+.fondo-aroma--lavanda { background-image: url("../img/fondos/lavanda.webp"); }
+.fondo-aroma--bosque { background-image: url("../img/fondos/bosque.webp"); }
+.fondo-aroma--frutos { background-image: url("../img/fondos/frutos.webp"); }
+.fondo-aroma--eucalipto { background-image: url("../img/fondos/eucalipto.webp"); }
+body[data-aroma="lavanda"] .fondo-aroma--lavanda,
+body[data-aroma="bosque"] .fondo-aroma--bosque,
+body[data-aroma="frutos"] .fondo-aroma--frutos,
+body[data-aroma="eucalipto"] .fondo-aroma--eucalipto { opacity: 1; }
+
+/* El lago: la foto queda debajo (si no hay WebGL se ve igual) y el canvas encima le pone el agua viva */
+.lago-foto, .lago { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--lago, 1); }
+.lago { opacity: 0; transition: opacity 1.6s var(--curva); }
+.lago.listo { opacity: var(--lago, 1); transition: none; }
+.capa { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* sin filtros en vivo: el desenfoque del fondo ya viene en la imagen "lejos" */
+.capa--frente { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.bruma-capa { /* el degradado de bruma que se traga a las partículas del fondo */
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(246, 236, 252, .45), transparent 30%, transparent 62%, rgba(236, 222, 248, .5)),
+    radial-gradient(ellipse at 50% 55%, rgba(255, 246, 252, .22), transparent 60%);
+}
+
+/* ---------- Botón de sonido ---------- */
+.sonido {
+  position: fixed; top: 18px; right: 18px; z-index: 40; display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .55);
+  background: rgba(255, 249, 241, .35); backdrop-filter: blur(10px); color: var(--uva);
+  font: 500 .85rem var(--letra); letter-spacing: .06em; cursor: pointer; min-height: 44px;
+}
+.sonido__ondas { display: inline-flex; gap: 3px; align-items: center; height: 16px; }
+.sonido__ondas i { width: 3px; height: 4px; border-radius: 3px; background: currentColor; transition: height .6s var(--curva); }
+.sonido[aria-pressed="true"] .sonido__ondas i { animation: onda-sonido 1.6s ease-in-out infinite; }
+.sonido__ondas i:nth-child(2) { animation-delay: -.4s !important; }
+.sonido__ondas i:nth-child(3) { animation-delay: -.8s !important; }
+.sonido__ondas i:nth-child(4) { animation-delay: -1.2s !important; }
+@keyframes onda-sonido { 0%, 100% { height: 4px; } 50% { height: 15px; } }
+
+/* ---------- Reservar siempre a la mano (discreto: el protagonista sigue siendo cada sección) ---------- */
+.reservar {
+  position: fixed; top: 18px; left: 18px; z-index: 40; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border-radius: 999px; background: var(--uva); color: #fff; text-decoration: none; border: 2px solid var(--acento);
+  font: 500 .85rem var(--letra); letter-spacing: .08em; box-shadow: 0 10px 30px rgba(70, 40, 100, .3);
+  opacity: 0; visibility: hidden; translate: 0 -10px;
+  transition: opacity .6s var(--curva), translate .6s var(--curva), visibility 0s .6s, border-color 1.2s var(--curva);
+}
+.reservar.visible { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .6s var(--curva), translate .6s var(--curva), visibility 0s, border-color 1.2s var(--curva); }
+
+/* ---------- Contenido ---------- */
+main { position: relative; z-index: 10; }
+.sobre { font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--acento); margin-bottom: 10px; transition: color 1.2s var(--curva); }
+
+.portada {
+  min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center;
+  padding: 80px 20px 120px; color: var(--crema); text-shadow: 0 2px 30px rgba(70, 40, 100, .45);
+}
+.portada h1 { font-size: clamp(4rem, 13vw, 9rem); font-weight: 500; letter-spacing: .04em; margin: 0; }
+.portada__lugar { letter-spacing: .3em; text-transform: uppercase; font-size: .8rem; margin-bottom: 8px; }
+.portada__lema { font-family: var(--letra-titulo); font-style: italic; font-size: clamp(1.3rem, 3vw, 1.9rem); }
+.portada__pista { margin-top: 18vh; font-size: .9rem; letter-spacing: .14em; opacity: .9; animation: latido 4s ease-in-out infinite; }
+.portada__bajar {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px;
+  color: var(--crema); text-decoration: none; letter-spacing: .14em; font-size: .9rem;
+  text-decoration-line: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 6px;
+}
+@keyframes latido { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+.aromas, .rituales { min-height: 100svh; display: grid; place-items: center; padding: 90px 18px; }
+.cristal {
+  width: min(760px, 100%); text-align: center; padding: clamp(30px, 5vw, 56px);
+  background: rgba(255, 249, 241, .58); border: 1px solid rgba(255, 255, 255, .7); border-radius: 36px;
+  backdrop-filter: blur(16px) saturate(1.1); box-shadow: 0 30px 80px rgba(70, 40, 100, .18);
+  opacity: 0; translate: 0 40px; transition: opacity 1.6s var(--curva), translate 1.6s var(--curva);
+}
+.cristal--ancho { width: min(1080px, 100%); }
+.cristal.visible { opacity: 1; translate: 0 0; }
+.aromas__intro { max-width: 520px; margin: 0 auto 30px; color: var(--uva-suave); }
+
+/* Frascos de aceite esencial */
+.frascos { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 3vw, 34px); margin-bottom: 26px; }
+.frasco { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 10px; padding: 6px; border-radius: 20px; }
+.frasco:focus-visible { outline: 2px solid var(--uva); outline-offset: 4px; }
+.frasco__vidrio {
+  position: relative; width: 74px; height: 98px; border-radius: 22px 22px 28px 28px;
+  background: radial-gradient(ellipse at 35% 30%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 40%), var(--tinte);
+  box-shadow: inset 0 -12px 20px rgba(0, 0, 0, .12), 0 12px 24px rgba(70, 40, 100, .18);
+  transition: translate .8s var(--curva), box-shadow .8s var(--curva);
+}
+.frasco__vidrio::before { /* gotero */
+  content: ""; position: absolute; left: 50%; top: -22px; width: 22px; height: 24px; margin-left: -11px;
+  border-radius: 10px 10px 4px 4px; background: linear-gradient(90deg, #3b2c4d, #6d5788, #3b2c4d);
+}
+.frasco__vidrio::after { /* la gota que cae al elegirlo */
+  content: ""; position: absolute; left: 50%; bottom: -16px; width: 8px; height: 11px; margin-left: -4px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--tinte); opacity: 0;
+}
+.frasco--lavanda { --tinte: linear-gradient(180deg, #d9c2f0, #9a78c9); }
+.frasco--bosque { --tinte: linear-gradient(180deg, #a9d7b4, #3f7a5a); }
+.frasco--frutos { --tinte: linear-gradient(180deg, #ffd2a6, #e0793a); }
+.frasco--eucalipto { --tinte: linear-gradient(180deg, #c8e6df, #4f8f86); }
+.frasco b { font-weight: 500; letter-spacing: .08em; }
+.frasco:hover .frasco__vidrio { translate: 0 -6px; }
+.frasco[aria-pressed="true"] .frasco__vidrio { translate: 0 -8px; box-shadow: inset 0 -12px 20px rgba(0, 0, 0, .12), 0 0 0 4px var(--crema), 0 0 0 6px var(--acento), 0 18px 34px rgba(70, 40, 100, .25); }
+.frasco[aria-pressed="true"] .frasco__vidrio::after { animation: gota 1.6s var(--curva); }
+@keyframes gota { 0% { opacity: 0; translate: 0 -8px; } 30% { opacity: 1; } 100% { opacity: 0; translate: 0 26px; } }
+.aroma-nota { min-height: 7.5em; transition: opacity .8s var(--curva); }
+.aroma-nota.cambiando { opacity: 0; }
+.aroma-nota__titulo { font-family: var(--letra-titulo); font-size: 1.7rem; font-style: italic; margin-bottom: 6px; }
+.aroma-nota__texto { color: var(--uva-suave); max-width: 520px; margin-inline: auto; }
+
+/* ---------- Rituales: piedras apiladas ---------- */
+.rituales__cuerpo { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(20px, 4vw, 50px); align-items: center; text-align: left; margin-top: 18px; }
+.pila { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; padding: 10px 0; }
+.piedra-ritual {
+  all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: grid; place-items: center;
+  height: 64px; width: var(--ancho, 220px); border-radius: 50% / 46%; rotate: var(--giro, 0deg);
+  background: radial-gradient(ellipse at 40% 30%, #8d8597, #4f475b 60%, #2f2938);
+  box-shadow: inset 0 -8px 14px rgba(0, 0, 0, .35), inset 0 6px 10px rgba(255, 255, 255, .12), 0 8px 14px rgba(40, 20, 60, .3);
+  color: #f6eefb; font-size: .9rem; letter-spacing: .05em; text-align: center; padding: 0 18px;
+  transition: translate .8s var(--curva), box-shadow .8s var(--curva), filter .8s var(--curva);
+}
+.piedra-ritual--1 { --ancho: 250px; --giro: 1deg; }
+.piedra-ritual--2 { --ancho: 226px; --giro: -2deg; }
+.piedra-ritual--3 { --ancho: 206px; --giro: 2deg; }
+.piedra-ritual--4 { --ancho: 186px; --giro: -1deg; }
+.piedra-ritual--5 { --ancho: 170px; --giro: 2.5deg; height: 58px; }
+.piedra-ritual--6 { --ancho: 154px; --giro: -2deg; height: 54px; }
+.piedra-ritual:hover { translate: 6px 0; }
+.piedra-ritual[aria-pressed="true"] {
+  translate: 14px 0; filter: brightness(1.12);
+  box-shadow: inset 0 -8px 14px rgba(0, 0, 0, .35), inset 0 6px 10px rgba(255, 255, 255, .12), 0 0 0 3px var(--crema), 0 0 34px var(--acento);
+}
+.piedra-ritual:focus-visible { outline: 2px solid var(--uva); outline-offset: 4px; }
+.ritual__fotos { position: relative; aspect-ratio: 4 / 3; border-radius: 26px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 20px 50px rgba(70, 40, 100, .25); }
+.ritual__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.06; transition: opacity 1.4s var(--curva), scale 6s var(--curva); }
+.ritual__foto.es-visible { opacity: 1; scale: 1; }
+.ritual__foto:not(.cargada), .escena:not(.cargada) {
+  background: linear-gradient(100deg, #e6dcf0 30%, #f6f0fb 50%, #e6dcf0 70%) 0 0 / 300% 100%;
+  animation: silueta 1.6s ease-in-out infinite;
+}
+@keyframes silueta { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.ritual__nombre { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.ritual__datos { color: var(--acento); letter-spacing: .1em; font-weight: 500; transition: color 1.2s var(--curva); }
+.ritual__texto { color: var(--uva-suave); }
+.ritual__cambia { transition: opacity .7s var(--curva); }
+.ritual.cambiando .ritual__nombre, .ritual.cambiando .ritual__datos, .ritual.cambiando .ritual__texto { opacity: 0; }
+.ritual__nombre, .ritual__datos, .ritual__texto { transition: opacity .7s var(--curva), color 1.2s var(--curva); }
+
+/* ---------- Un día en el retiro ---------- */
+.dia { height: 340vh; position: relative; }
+.dia__fijo { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-items: center; }
+.cielo { position: absolute; inset: 0; overflow: hidden; background: #2a2450; }
+/* La foto real del lago cambia de luz con la hora: filtro + un tinte que la multiplica */
+.cielo__foto {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%;
+  filter: brightness(var(--brillo, 1)) saturate(var(--sat, 1)) hue-rotate(var(--tono, 0deg));
+}
+.cielo__tinte { position: absolute; inset: 0; background: rgb(var(--tinte, 255 255 255)); opacity: var(--tinte-a, 0); mix-blend-mode: multiply; }
+.cielo__estrellas {
+  position: absolute; inset: 0 0 50% 0; opacity: var(--noche, 0); mix-blend-mode: screen;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 32%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 46% 12%, #fff, transparent), radial-gradient(1px 1px at 63% 26%, #fff, transparent),
+    radial-gradient(2px 2px at 78% 14%, #fff, transparent), radial-gradient(1px 1px at 88% 36%, #fff, transparent),
+    radial-gradient(1px 1px at 20% 44%, #fff, transparent), radial-gradient(1.5px 1.5px at 55% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 36% 8%, #fff, transparent), radial-gradient(1.5px 1.5px at 93% 8%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 6%, #fff, transparent), radial-gradient(1.5px 1.5px at 6% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 84% 24%, #fff, transparent), radial-gradient(1px 1px at 40% 22%, #fff, transparent);
+  animation: titilar 5s ease-in-out infinite;
+}
+@keyframes titilar { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.6); } }
+.astro { position: absolute; left: 0; top: 0; border-radius: 50%; translate: var(--x, 0) var(--y, 0); mix-blend-mode: screen; }
+.astro--sol { width: 240px; height: 240px; margin: -120px 0 0 -120px; background: radial-gradient(circle, rgba(255, 246, 216, .95) 0 12%, rgba(255, 214, 150, .45) 26%, rgba(255, 196, 120, 0) 62%); opacity: calc((1 - var(--noche, 0)) * var(--sol, 1)); }
+.astro--luna { width: 52px; height: 52px; margin: -26px 0 0 -26px; background: radial-gradient(circle at 40% 40%, #fffdf6, #e6dcf5 70%); box-shadow: 0 0 50px 14px rgba(230, 220, 255, .4); opacity: var(--noche, 0); }
+.cielo__reflejo { /* el camino de luz de la luna sobre el agua */
+  position: absolute; left: var(--luna-x, 80%); top: 58%; width: 70px; height: 34%; margin-left: -35px; opacity: calc(var(--noche, 0) * .7);
+  background: repeating-linear-gradient(180deg, rgba(240, 232, 255, .55) 0 3px, transparent 3px 11px);
+  mask-image: linear-gradient(180deg, #000, transparent); filter: blur(1px); mix-blend-mode: screen;
+}
+/* La foto de la actividad de la hora, flotando como una postal */
+.escenas {
+  position: absolute; right: clamp(18px, 7vw, 110px); top: 50%; width: min(36vw, 440px); margin: 0; translate: 0 -50%;
+  padding: 12px 12px 46px; background: #fffaf3; border-radius: 6px; rotate: 2.5deg;
+  box-shadow: 0 30px 70px rgba(20, 10, 40, .45); animation: postal 9s ease-in-out infinite;
+}
+.escenas > .escena { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; position: absolute; left: 12px; top: 12px; width: calc(100% - 24px); opacity: 0; transition: opacity 1.4s var(--curva); }
+.escenas > .escena:first-child { position: relative; left: 0; top: 0; width: 100%; }
+.escenas > .escena.es-visible { opacity: 1; }
+.escenas__pie { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: var(--letra-mano); font-size: 1.5rem; color: var(--uva); transition: opacity .7s var(--curva); }
+.escenas__pie.cambiando { opacity: 0; }
+@keyframes postal { 0%, 100% { translate: 0 -50%; rotate: 2.5deg; } 50% { translate: 0 calc(-50% - 10px); rotate: 1.5deg; } }
+.dia__texto {
+  position: relative; margin-left: clamp(18px, 8vw, 120px); width: min(500px, calc(100% - 36px));
+  padding: clamp(26px, 4vw, 44px); border-radius: 30px; background: rgba(255, 249, 241, .84); backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(40, 20, 60, .2);
+}
+.dia__hora { font-family: var(--letra-titulo); font-size: clamp(3rem, 8vw, 4.6rem); line-height: 1; margin: 6px 0 14px; color: var(--acento); font-variant-numeric: tabular-nums; transition: color 1.2s var(--curva); }
+.horario { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.horario li { padding: 8px 12px; border-radius: 14px; color: var(--uva-suave); opacity: .55; transition: opacity .8s var(--curva), background .8s var(--curva), color .8s var(--curva); }
+.horario li b { display: inline-block; min-width: 3.4em; color: var(--uva); font-weight: 500; }
+.horario li.ahora { opacity: 1; background: var(--acento-suave); color: var(--uva); }
+
+/* ---------- Reserva: una carta ---------- */
+.reserva { min-height: 100svh; display: grid; place-items: center; padding: 90px 18px 140px; }
+.carta {
+  position: relative; width: min(720px, 100%); padding: clamp(30px, 6vw, 64px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 30%),
+    repeating-linear-gradient(180deg, transparent 0 42px, rgba(138, 104, 184, .12) 42px 43px),
+    #fffaf3;
+  border-radius: 6px; box-shadow: 0 30px 70px rgba(70, 40, 100, .25); rotate: -1deg;
+  font-family: var(--letra-mano); font-size: clamp(1.35rem, 3.4vw, 1.7rem); line-height: 1.9; color: #4b3566;
+}
+.carta__saludo { font-family: var(--letra-mano); font-size: clamp(2rem, 5vw, 2.6rem); font-weight: 600; margin-bottom: 18px; }
+.carta input, .carta select {
+  font: inherit; color: var(--acento); background: transparent; border: 0; border-bottom: 2px dashed rgba(138, 104, 184, .45);
+  padding: 0 4px; margin: 0 2px; max-width: 100%; min-height: 44px; transition: border-color .5s var(--curva);
+}
+.carta input { width: 9.5em; }
+.carta input[type="date"] { width: 8.2em; font-family: var(--letra); font-size: .7em; }
+.carta input:focus, .carta select:focus { outline: none; border-bottom-color: var(--acento); }
+.carta input[aria-invalid="true"] { border-bottom-color: #d0506e; }
+.carta input::placeholder { color: rgba(75, 53, 102, .35); }
+.carta__firma { text-align: right; margin-top: 10px; }
+.carta__nombre { color: var(--acento); }
+.carta__avisos { list-style: none; margin: 6px 0 0; padding: 0; font-family: var(--letra); font-size: .9rem; line-height: 1.5; color: #b23a5c; }
+.carta__avisos li { padding-left: 1.4em; position: relative; animation: aviso-entra .5s var(--curva); }
+.carta__avisos li::before { content: "✎"; position: absolute; left: 0; }
+@keyframes aviso-entra { from { opacity: 0; translate: 0 -4px; } }
+.carta__enviar { display: block; margin: 24px auto 0; font-family: var(--letra); }
+.carta__enviar.enviando > [aria-hidden] { display: inline-block; animation: latido 1s ease-in-out infinite; }
+.linterna {
+  position: absolute; left: 50%; bottom: 40px; width: 34px; height: 44px; margin-left: -17px; opacity: 0; pointer-events: none;
+  border-radius: 40% 40% 30% 30%; background: radial-gradient(ellipse at 50% 70%, #fff3c4, #f3a64a 60%, #c86b2a);
+  box-shadow: 0 0 40px 14px rgba(255, 190, 110, .55);
+}
+.carta.enviada .linterna { animation: linterna-sube 6s var(--curva) forwards; }
+@keyframes linterna-sube {
+  0% { opacity: 0; translate: 0 0; }
+  12% { opacity: 1; }
+  100% { opacity: 0; translate: 40px -110vh; scale: .45; }
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  position: relative; z-index: 10; text-align: center; padding: 30px 20px 110px; font-size: .9rem;
+  color: var(--uva); background: linear-gradient(180deg, transparent, rgba(255, 249, 241, .75) 40%);
+}
+.pie p { margin: 4px 0; }
+.pie a { display: inline-block; padding: 12px 4px; color: inherit; }
+
+/* ---------- Menú: la piedrita y las hojas de loto ---------- */
+.piedrita {
+  all: unset; position: fixed; left: 50%; bottom: 22px; z-index: 45; width: 64px; height: 44px; margin-left: -32px; cursor: pointer;
+  display: grid; place-items: center;
+}
+.piedrita:focus-visible { outline: 2px solid var(--crema); outline-offset: 6px; border-radius: 20px; }
+.piedrita__piedra {
+  width: 56px; height: 36px; border-radius: 50% / 46%;
+  background: radial-gradient(ellipse at 40% 30%, #9a91a6, #574e64 60%, #352e40);
+  box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .35), inset 0 5px 8px rgba(255, 255, 255, .15), 0 10px 22px rgba(40, 20, 60, .4);
+  animation: flotar 5s ease-in-out infinite; transition: scale .6s var(--curva);
+}
+.piedrita:hover .piedrita__piedra { scale: 1.08; }
+.piedrita__onda {
+  position: absolute; left: 50%; top: 70%; width: 90px; height: 24px; margin: -12px 0 0 -45px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .7); animation: onda-piedra 5s ease-out infinite; z-index: -1;
+}
+@keyframes flotar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes onda-piedra { 0% { scale: .4; opacity: .9; } 100% { scale: 1.6; opacity: 0; } }
+
+.loto {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: transparent; overflow: hidden; color: var(--uva);
+}
+.loto::backdrop { background: rgba(70, 49, 95, .25); backdrop-filter: blur(3px); }
+.loto__agua {
+  position: absolute; left: 50%; bottom: 44px; width: 260vmax; height: 260vmax; margin: 0 0 -130vmax -130vmax; border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, rgba(255, 255, 255, 0) 0 46px, rgba(255, 255, 255, .22) 46px 48px),
+    radial-gradient(circle, rgba(201, 176, 228, .92), rgba(150, 120, 196, .95));
+  scale: 0; transition: scale 1.4s var(--curva);
+}
+.loto__hojas { position: absolute; inset: 0; }
+.hoja {
+  position: absolute; left: var(--x); top: var(--y); width: clamp(110px, 22vmin, 150px); aspect-ratio: 1; margin: calc(clamp(110px, 22vmin, 150px) / -2) 0 0 calc(clamp(110px, 22vmin, 150px) / -2);
+  display: grid; place-items: center; border-radius: 50%; text-decoration: none; color: #f8f3ec;
+  font-family: var(--letra-titulo); font-size: clamp(1.3rem, 3vmin, 1.6rem); font-weight: 600; letter-spacing: .03em;
+  background: radial-gradient(circle at 40% 35%, #8fbf86, #5f9a5c 60%, #477a49);
+  clip-path: polygon(50% 50%, 52.5% 0, 100% 0, 100% 100%, 0 100%, 0 0, 47.5% 0); /* la muesca de la hoja de loto */
+  box-shadow: inset 0 -8px 16px rgba(0, 0, 0, .2);
+  background-image:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .13) 0 1deg, transparent 1deg 30deg),
+    radial-gradient(circle at 40% 35%, #8fbf86, #5f9a5c 60%, #477a49);
+  opacity: 0; scale: .3; rotate: var(--r, 0deg);
+  transition: opacity .9s var(--curva), scale 1.1s var(--curva);
+  text-shadow: 0 1px 6px rgba(0, 40, 0, .4);
+}
+.hoja::after { /* la flor que se asoma al pasar el mouse */
+  content: ""; position: absolute; width: 22px; height: 22px; right: 18%; bottom: 18%; border-radius: 50% 0;
+  background: radial-gradient(circle, #fde8f1, #f3b9d2); rotate: 45deg; scale: 0; transition: scale .6s var(--curva);
+}
+.hoja:hover::after, .hoja:focus-visible::after { scale: 1; }
+.hoja:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; }
+.hoja--1 { --x: 28%; --y: 30%; --r: -12deg; transition-delay: .25s; }
+.hoja--2 { --x: 70%; --y: 24%; --r: 20deg; transition-delay: .35s; }
+.hoja--3 { --x: 50%; --y: 46%; --r: -30deg; transition-delay: .45s; }
+.hoja--4 { --x: 24%; --y: 66%; --r: 14deg; transition-delay: .55s; }
+.hoja--5 { --x: 74%; --y: 64%; --r: -8deg; transition-delay: .65s; }
+.loto.abierto .loto__agua { scale: 1; }
+.loto.abierto .hoja { opacity: 1; scale: 1; animation: mecerse 6s ease-in-out infinite; }
+.hoja--2 { animation-delay: -1.2s !important; } .hoja--3 { animation-delay: -2.4s !important; }
+.hoja--4 { animation-delay: -3.6s !important; } .hoja--5 { animation-delay: -4.8s !important; }
+@keyframes mecerse { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.loto__cerrar {
+  position: absolute; left: 50%; bottom: 26px; width: 52px; height: 52px; margin-left: -26px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .25); color: #fff; font-size: 1.2rem; cursor: pointer;
+  opacity: 0; transition: opacity .8s .5s var(--curva);
+}
+.loto.abierto .loto__cerrar { opacity: 1; }
+
+/* ---------- Aviso de demo ---------- */
+.aviso {
+  max-width: 420px; border: 0; border-radius: 26px; padding: 30px; text-align: center; color: var(--uva);
+  background: var(--crema); box-shadow: 0 30px 80px rgba(40, 20, 60, .35);
+}
+.aviso::backdrop { background: rgba(70, 49, 95, .35); backdrop-filter: blur(4px); }
+.aviso h2 { font-size: 1.9rem; }
+.aviso__resumen { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 16px 0; padding: 14px 18px; text-align: left; border-radius: 16px; background: rgba(138, 104, 184, .1); }
+.aviso__resumen:empty { display: none; }
+.aviso__resumen dt { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; align-self: center; }
+.aviso__resumen dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.aviso__resumen dd:first-of-type::first-letter { text-transform: uppercase; }
+.aviso__nota { font-size: .88rem; opacity: .8; }
+
+/* ---------- Teléfono ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .rituales__cuerpo { grid-template-columns: 1fr; }
+  .pila { flex-direction: row-reverse; flex-wrap: wrap-reverse; justify-content: center; gap: 8px; }
+  .piedra-ritual { height: 50px; width: auto; min-width: 0; padding: 0 16px; font-size: .82rem; }
+  .piedra-ritual[aria-pressed="true"] { translate: 0 -6px; }
+  .piedra-ritual:hover { translate: 0 -3px; }
+  .dia__fijo { align-items: end; padding-bottom: 76px; }
+  .escenas { top: 74px; right: 50%; width: min(64vw, 260px); padding: 8px 8px 34px; translate: 50% 0; animation: none; rotate: -2deg; }
+  .escenas > .escena { left: 8px; top: 8px; width: calc(100% - 16px); }
+  .escenas__pie { font-size: 1.15rem; bottom: 6px; }
+  .dia__texto { margin: 0 auto; padding: 20px 20px 16px; }
+  .dia__texto h2 { font-size: 1.9rem; }
+  .dia__hora { font-size: 2.6rem; margin-bottom: 8px; }
+  .horario li { padding: 4px 10px; font-size: .88rem; line-height: 1.4; }
+  .horario li:not(.ahora):not(.vecina) { display: none; }
+  .carta input { width: 7.5em; }
+  .frascos { flex-wrap: nowrap; gap: 6px; }
+  .frasco { padding: 4px; }
+  .frasco b { font-size: .8rem; letter-spacing: .03em; }
+  .frasco__vidrio { width: 52px; height: 70px; border-radius: 16px 16px 20px 20px; }
+  .frasco__vidrio::before { width: 18px; height: 20px; margin-left: -9px; top: -18px; }
+  .aromas, .rituales { padding-bottom: 110px; }
+  .sonido { top: 12px; right: 12px; padding: 7px 12px; }
+  .reservar { top: 12px; left: 12px; padding: 0 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .cristal { opacity: 1; translate: none; }
+  .entrada__botones, .entrada__nota { opacity: 1; }
+}

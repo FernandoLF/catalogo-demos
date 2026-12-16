@@ -50,6 +50,9 @@ jobs:
       - name: Seguridad y SEO de cada página
         run: python scripts/revisar_sitio.py
 
+      - name: Versiones de CSS y JS al día (que nadie vea una copia vieja)
+        run: python scripts/versionar.py --revisar
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

@@ -40,6 +40,8 @@ class Manejador(SimpleHTTPRequestHandler):
                     if k == "Content-Security-Policy":  # en local no hay https que exigir
                         v = v.replace("; upgrade-insecure-requests", "")
                     self.send_header(k, v)
+        # En local siempre la versión nueva: si no, el navegador muestra CSS o JS viejos después de un cambio
+        self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
 

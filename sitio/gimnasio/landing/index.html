@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brío | Tu primera semana gratis · Landing · Demo KaFeIA</title>
+  <meta name="description" content="Brío, versión landing de la demostración de KaFeIA: una sola página con un solo objetivo, apartar tu primera semana gratis en el gimnasio." />
+  <meta name="theme-color" content="#14161a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:title" content="Brío | Tu primera semana gratis · Landing · Demo KaFeIA" />
+  <meta property="og:description" content="Brío, versión landing de la demostración de KaFeIA: una sola página con un solo objetivo, apartar tu primera semana gratis en el gimnasio." />
+  <meta property="og:url" content="https://catalogo-demos.pages.dev/gimnasio/landing/" />
+  <meta property="og:image" content="https://catalogo-demos.pages.dev/gimnasio/img/compartir.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://catalogo-demos.pages.dev/gimnasio/landing/" />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/niveles.css?v=242468cee9" />
+  <script type="module" src="../js/niveles.js?v=257da293f1"></script>
+</head>
+<body class="landing">
+  <main>
+    <section class="heroe" data-tapa-flotante aria-labelledby="titulo">
+      <img class="heroe__foto" src="../img/portada.webp" width="1920" height="1080" alt="" />
+      <div class="envoltura">
+        <div>
+          <span class="marca-chica">BRÍO</span>
+          <h1 id="titulo">Tu primera semana es <em>gratis</em></h1>
+          <p class="heroe__lema">Entrena con coach en grupos de 8, en zona 10. Sin contrato: si no te gusta, no pagas nada.</p>
+          <p class="cinta"><span>Grupos pequeños</span><span>Coach que te conoce</span><span>De 6:00 a 19:00</span></p>
+        </div>
+        <div id="apartar">
+    <form class="formulario" data-inscripcion data-demo novalidate>
+      <h2>Tu primera semana, gratis</h2>
+      <p>Sin contrato y sin tarjeta. Te escribimos por WhatsApp para darte la bienvenida.</p>
+      <div class="campo">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" type="text" required autocomplete="name" aria-describedby="a-nombre" />
+        <p class="campo__aviso" id="a-nombre" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="f-whatsapp">Tu WhatsApp</label>
+        <input id="f-whatsapp" name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9 +\-]{8,15}" aria-describedby="a-whatsapp" />
+        <p class="campo__aviso" id="a-whatsapp" aria-live="polite"></p>
+      </div>
+      <div class="campo">
+        <label for="f-meta">Lo que quieres sentir</label>
+        <select id="f-meta" name="meta"><option>Fuerza</option><option>Energía</option><option>Bajar de peso</option><option>Flexibilidad</option></select>
+      </div>
+      <button class="boton boton--brasa" type="submit">Quiero mi semana gratis</button>
+    </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="razones">
+      <div class="envoltura">
+        <p class="sobre aparece">Por qué Brío</p>
+        <h2 id="razones" class="aparece">Vienes una vez y te quedas</h2>
+        <ul class="rejilla rejilla--3">
+          <li class="tarjeta aparece"><p class="tarjeta__icono" aria-hidden="true">👥</p><h3>Grupos de 8</h3><p>Nadie se pierde en la multitud: el coach te ve, te corrige y te anima.</p></li>
+          <li class="tarjeta aparece"><p class="tarjeta__icono" aria-hidden="true">📈</p><h3>Tu avance anotado</h3><p>Cada semana sabes cuánto más levantas, corres o te estiras.</p></li>
+          <li class="tarjeta aparece"><p class="tarjeta__icono" aria-hidden="true">⏰</p><h3>A tu hora</h3><p>Clases a las 6:00, 12:00 y 19:00, y los fines de semana por la mañana.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion" aria-label="Fotos de las clases">
+      <div class="envoltura franja">
+        <img class="foto aparece" src="../img/clases/fuerza.webp" width="900" height="675" alt="Clase de fuerza" loading="lazy" />
+        <img class="foto aparece" src="../img/clases/funcional.webp" width="900" height="675" alt="Clase funcional" loading="lazy" />
+        <img class="foto aparece" src="../img/clases/boxeo.webp" width="900" height="675" alt="Clase de boxeo" loading="lazy" />
+        <img class="foto aparece" src="../img/clases/yoga.webp" width="900" height="675" alt="Clase de yoga" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="seccion" aria-label="Palabras de la coach">
+      <div class="envoltura voz aparece">
+        <img class="foto" src="../img/coaches/coach-1.webp" width="600" height="800" alt="Andrea, coach de fuerza" loading="lazy" />
+        <blockquote>«Nadie empieza fuerte. Empiezas, y te vuelves fuerte.»<cite>Andrea · Coach de fuerza</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="seccion cierre" data-tapa-flotante aria-labelledby="cierre">
+      <div class="envoltura aparece">
+        <h2 id="cierre">¿Empezamos el lunes?</h2>
+        <p>Una semana completa, todas las clases, sin pagar nada.</p>
+        <a class="boton boton--brasa" href="#apartar">Apartar mi semana gratis</a>
+      </div>
+    </section>
+  </main>
+  <a class="boton boton--brasa flotante" href="#apartar">Semana gratis</a>
+
+  <footer class="pie">
+    <p>Brío es un gimnasio imaginario. Esta es la versión <b>Landing</b>; mira también la <a href="../index.html">versión Premium</a>.</p>
+    <p>Diseñado y programado por <a href="https://fernandolf.github.io/kafeia/" target="_blank" rel="noopener">KaFeIA</a> · <a href="../../index.html#niveles">Comparar los 3 niveles</a></p>
+  </footer>
+
+  <dialog class="gracias" id="gracias" aria-labelledby="gracias-titulo">
+    <p class="gracias__icono" aria-hidden="true">♥</p>
+    <h2 id="gracias-titulo">¡Nos vemos el lunes!</h2>
+    <dl></dl>
+    <p>Esto es una demostración: en el sitio real, el coach te escribe por WhatsApp para darte la bienvenida.</p>
+    <button class="boton boton--brasa" type="button" data-cerrar>Listo</button>
+  </dialog>
+</body>
+</html>
