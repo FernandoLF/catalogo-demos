@@ -20,4 +20,36 @@ a.demo:hover { transform: translateY(-6px); border-color: #22d3ee; }
 .demo--spa { background: radial-gradient(circle at 50% 36%, #fff8ef 0 8%, rgba(255, 248, 239, 0) 16%), linear-gradient(170deg, transparent 0 58%, #9c86c2 58% 66%, transparent 66%), linear-gradient(180deg, #b59ad6, #f6d3e3 62%, #c9b0e4); }
 .demo--gimnasio { background: radial-gradient(circle at 50% 42%, #ff5a36 0 9%, rgba(255, 90, 54, 0) 24%), linear-gradient(0deg, transparent 0 48%, rgba(244, 241, 234, .5) 48% 49%, transparent 49%), linear-gradient(180deg, #2a1a16, #14161a 70%); color: #f4f1ea; }
 .demo--pronto { opacity: 0.55; border-style: dashed; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* El mismo gimnasio en 3 niveles: interruptor hecho solo con CSS (radios + :has) */
+.niveles { margin-top: 50px; padding: clamp(20px, 4vw, 36px); border-radius: 28px; background: rgba(16, 32, 67, 0.45); border: 1px solid rgba(159, 176, 211, 0.18); }
+.niveles h2 { margin-top: 0; }
+.niveles__intro { color: #9fb0d3; max-width: 640px; margin: 0 0 22px; }
+.niveles__intro em { color: #22d3ee; font-style: normal; font-weight: 600; }
+.niveles__selector { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; margin: 0 0 22px; border: 0; border-radius: 999px; background: rgba(6, 13, 31, 0.7); }
+.niveles__selector label { display: inline-flex; align-items: baseline; gap: 8px; min-height: 48px; align-items: center; padding: 0 20px; border-radius: 999px; cursor: pointer; font-weight: 600; color: #c7d3ee; transition: background 0.3s, color 0.3s, scale 0.12s; }
+.niveles__selector label:active { scale: 0.95; }
+.niveles__selector small { font-weight: 400; font-size: 0.8rem; opacity: 0.8; }
+.niveles__selector input:checked + label { background: linear-gradient(120deg, #22d3ee, #8b5cf6); color: #060d1f; }
+.niveles__selector input:focus-visible + label { outline: 3px solid #22d3ee; outline-offset: 3px; }
+.nivel { display: none; grid-template-columns: 1.3fr 1fr; gap: clamp(18px, 4vw, 40px); align-items: center; }
+.nivel img { width: 100%; height: auto; border-radius: 18px; border: 1px solid rgba(159, 176, 211, 0.2); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+.niveles:has(#nv-landing:checked) .nivel--landing, .niveles:has(#nv-sitio:checked) .nivel--sitio, .niveles:has(#nv-premium:checked) .nivel--premium { display: grid; animation: nivel-entra 0.6s cubic-bezier(.22, .61, .36, 1); }
+@keyframes nivel-entra { from { opacity: 0; translate: 0 10px; } }
+.nivel h3 { margin: 0 0 12px; font-size: 1.6rem; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.nivel h3 small { font-size: 0.9rem; font-weight: 400; color: #22d3ee; }
+.nivel ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 8px; }
+.nivel li::before { content: "✓"; color: #22d3ee; font-weight: 700; margin-right: 10px; }
+.nivel li.falta { color: #6b7a9c; }
+.nivel li.falta::before { content: "🔒"; margin-right: 8px; }
+.nivel__botones { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 0; }
+.nivel__abrir { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #e8eefc; color: #060d1f; font-weight: 700; text-decoration: none; transition: scale 0.12s, translate 0.3s; }
+.nivel__abrir:hover { translate: 0 -2px; }
+.nivel__abrir:active { scale: 0.95; }
+.nivel__subir { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: #22d3ee; font-weight: 600; }
+.nivel--premium .nivel__abrir { background: linear-gradient(120deg, #22d3ee, #8b5cf6); }
+.niveles__nota { margin: 22px 0 0; color: #9fb0d3; font-size: 0.92rem; }
+@media (prefers-reduced-motion: reduce) { .nivel { animation: none !important; } }
+@media (max-width: 820px) { .nivel { grid-template-columns: minmax(0, 1fr); } .niveles__selector { display: flex; border-radius: 22px; } .niveles__selector label { flex: 1; justify-content: center; flex-direction: column; gap: 0; padding: 6px 8px; text-align: center; } }
 @media (max-width: 820px) { .demos { grid-template-columns: minmax(0, 1fr); } .demo { min-height: 150px; } }
